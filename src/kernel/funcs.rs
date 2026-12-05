@@ -486,8 +486,9 @@ pub fn GetFileAttributesEx(file: &str) -> SysResult<WIN32_FILE_ATTRIBUTE_DATA> {
 ///
 /// Returns the value of the variable, and its attributes.
 ///
-/// The calling process must hold the `SeSystemEnvironmentPrivilege` privilege,
-/// enabled in its token, otherwise the function fails with
+/// The calling process must hold the
+/// [`co::SYSTEM_ENVIRONMENT_NAME`](crate::co::SE_PRIV::SYSTEM_ENVIRONMENT_NAME)
+/// privilege, enabled in its token, otherwise the function fails with
 /// [`co::ERROR::PRIVILEGE_NOT_HELD`](crate::co::ERROR::PRIVILEGE_NOT_HELD).
 /// On a system booted with legacy BIOS it always fails with
 /// [`co::ERROR::INVALID_FUNCTION`](crate::co::ERROR::INVALID_FUNCTION). If
@@ -696,7 +697,8 @@ pub fn GetPrivateProfileSection(
 				buf.buf_len() as _,
 				WString::from_str(file_name).as_ptr(),
 			)
-		} + 1 + 1; // plus terminating null count, plus weird extra count
+		} + 1
+			+ 1; // plus terminating null count, plus weird extra count
 
 		if GetLastError() == co::ERROR::FILE_NOT_FOUND {
 			return Err(co::ERROR::FILE_NOT_FOUND);
@@ -753,7 +755,8 @@ pub fn GetPrivateProfileSectionNames(file_name: Option<&str>) -> SysResult<Vec<S
 				buf.buf_len() as _,
 				WString::from_opt_str(file_name).as_ptr(),
 			)
-		} + 1 + 1; // plus terminating null count, plus weird extra count
+		} + 1
+			+ 1; // plus terminating null count, plus weird extra count
 
 		if GetLastError() == co::ERROR::FILE_NOT_FOUND {
 			return Err(co::ERROR::FILE_NOT_FOUND);
