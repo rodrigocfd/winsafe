@@ -22,7 +22,7 @@ impl<'a> MsgSend for PsmAddPage<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::ADDPAGE.into(),
+			msg_id: co::WM::PSM_ADDPAGE.into(),
 			wparam: 0,
 			lparam: self.hpspg.ptr() as _,
 		}
@@ -44,18 +44,18 @@ impl MsgSend for PsmApply {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::APPLY.into(),
+			msg_id: co::WM::PSM_APPLY.into(),
 			wparam: 0,
 			lparam: 0,
 		}
 	}
 }
 
-pub_struct_msg_empty! { PsmCancelToClose: co::PSM::CANCELTOCLOSE.into();
+pub_struct_msg_empty! { PsmCancelToClose: co::WM::PSM_CANCELTOCLOSE.into();
 	/// [`PSM_CANCELTOCLOSE`](https://learn.microsoft.com/en-us/windows/win32/controls/psm-canceltoclose)
 }
 
-pub_struct_msg_empty! { PsmChanged: co::PSM::CHANGED.into();
+pub_struct_msg_empty! { PsmChanged: co::WM::PSM_CHANGED.into();
 	/// [`PSM_CHANGED`](https://learn.microsoft.com/en-us/windows/win32/controls/psm-changed)
 }
 
@@ -77,7 +77,7 @@ impl MsgSend for PsmEnableWizButtons {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::ENABLEWIZBUTTONS.into(),
+			msg_id: co::WM::PSM_ENABLEWIZBUTTONS.into(),
 			wparam: self.btns_to_check.raw() as _,
 			lparam: self.btns_to_enable.raw() as _,
 		}
@@ -99,7 +99,7 @@ impl MsgSend for PsmGetCurrentPageHwnd {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::GETCURRENTPAGEHWND.into(),
+			msg_id: co::WM::PSM_GETCURRENTPAGEHWND.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -121,7 +121,7 @@ impl MsgSend for PsmGetResult {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::GETRESULT.into(),
+			msg_id: co::WM::PSM_GETRESULT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -143,7 +143,7 @@ impl MsgSend for PsmGetTabControl {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::GETTABCONTROL.into(),
+			msg_id: co::WM::PSM_GETTABCONTROL.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -167,7 +167,7 @@ impl<'a> MsgSend for PsmHwndToIndex<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::GETTABCONTROL.into(),
+			msg_id: co::WM::PSM_GETTABCONTROL.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -191,7 +191,7 @@ impl MsgSend for PsmIdToIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::IDTOINDEX.into(),
+			msg_id: co::WM::PSM_IDTOINDEX.into(),
 			wparam: 0,
 			lparam: self.pg_res_id as _,
 		}
@@ -215,7 +215,7 @@ impl MsgSend for PsmIndexToHwnd {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::INDEXTOHWND.into(),
+			msg_id: co::WM::PSM_INDEXTOHWND.into(),
 			wparam: self.pg_index as _,
 			lparam: 0,
 		}
@@ -239,7 +239,7 @@ impl MsgSend for PsmIndexToId {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::INDEXTOID.into(),
+			msg_id: co::WM::PSM_INDEXTOID.into(),
 			wparam: self.pg_index as _,
 			lparam: 0,
 		}
@@ -263,7 +263,7 @@ impl MsgSend for PsmIndexToPage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::INDEXTOPAGE.into(),
+			msg_id: co::WM::PSM_INDEXTOPAGE.into(),
 			wparam: self.pg_index as _,
 			lparam: 0,
 		}
@@ -288,7 +288,7 @@ impl<'a> MsgSend for PsmInsertPage<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::INSERTPAGE.into(),
+			msg_id: co::WM::PSM_INSERTPAGE.into(),
 			wparam: self.index as _,
 			lparam: self.hpage.ptr() as _,
 		}
@@ -312,7 +312,7 @@ impl<'a> MsgSend for PsmIsDialogMessage<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::ISDIALOGMESSAGE.into(),
+			msg_id: co::WM::PSM_ISDIALOGMESSAGE.into(),
 			wparam: 0,
 			lparam: self.msg as *mut _ as _,
 		}
@@ -336,7 +336,7 @@ impl<'a> MsgSend for PsmPageToIndex<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::PAGETOINDEX.into(),
+			msg_id: co::WM::PSM_PAGETOINDEX.into(),
 			wparam: 0,
 			lparam: self.hpspg.ptr() as _,
 		}
@@ -360,7 +360,7 @@ impl MsgSend for PsmPressButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::PRESSBUTTON.into(),
+			msg_id: co::WM::PSM_PRESSBUTTON.into(),
 			wparam: self.index.raw() as _,
 			lparam: 0,
 		}
@@ -385,14 +385,14 @@ impl MsgSend for PsmQuerySiblings {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::QUERYSIBLINGS.into(),
+			msg_id: co::WM::PSM_QUERYSIBLINGS.into(),
 			wparam: self.param1 as _,
 			lparam: self.param2,
 		}
 	}
 }
 
-pub_struct_msg_empty! { PsmRebootSystem: co::PSM::REBOOTSYSTEM.into();
+pub_struct_msg_empty! { PsmRebootSystem: co::WM::PSM_REBOOTSYSTEM.into();
 	/// [`PSM_REBOOTSYSTEM`](https://learn.microsoft.com/en-us/windows/win32/controls/psm-rebootsystem)
 }
 
@@ -411,7 +411,7 @@ impl MsgSend for PsmRecalcPageSizes {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::RECALCPAGESIZES.into(),
+			msg_id: co::WM::PSM_RECALCPAGESIZES.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -436,14 +436,14 @@ impl<'a> MsgSend for PsmRemovePage<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::REMOVEPAGE.into(),
+			msg_id: co::WM::PSM_REMOVEPAGE.into(),
 			wparam: self.index.unwrap_or_default() as _,
 			lparam: self.hpspg.map_or(std::ptr::null_mut(), |h| h.ptr()) as _,
 		}
 	}
 }
 
-pub_struct_msg_empty! { PsmRestartWindows: co::PSM::RESTARTWINDOWS.into();
+pub_struct_msg_empty! { PsmRestartWindows: co::WM::PSM_RESTARTWINDOWS.into();
 	/// [`PSM_RESTARTWINDOWS`](https://learn.microsoft.com/en-us/windows/win32/controls/psm-restartwindows)
 }
 
@@ -465,7 +465,7 @@ impl MsgSend for PsmSetButtonText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETBUTTONTEXT.into(),
+			msg_id: co::WM::PSM_SETBUTTONTEXT.into(),
 			wparam: self.btn.raw() as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -490,7 +490,7 @@ impl<'a> MsgSend for PsmSetCurSel<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETCURSEL.into(),
+			msg_id: co::WM::PSM_SETCURSEL.into(),
 			wparam: self.index.unwrap_or_default() as _,
 			lparam: self.hpspg.map_or(std::ptr::null_mut(), |h| h.ptr()) as _,
 		}
@@ -514,7 +514,7 @@ impl MsgSend for PsmSetCurSelId {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETCURSELID.into(),
+			msg_id: co::WM::PSM_SETCURSELID.into(),
 			wparam: self.id as _,
 			lparam: 0,
 		}
@@ -538,7 +538,7 @@ impl MsgSend for PsmSetFinishText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETFINISHTEXT.into(),
+			msg_id: co::WM::PSM_SETFINISHTEXT.into(),
 			wparam: 0,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -563,7 +563,7 @@ impl MsgSend for PsmSetHeaderSubtitle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETHEADERSUBTITLE.into(),
+			msg_id: co::WM::PSM_SETHEADERSUBTITLE.into(),
 			wparam: self.index as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -588,7 +588,7 @@ impl MsgSend for PsmSetHeaderTitle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETHEADERTITLE.into(),
+			msg_id: co::WM::PSM_SETHEADERTITLE.into(),
 			wparam: self.index as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -612,7 +612,7 @@ impl MsgSend for PsmSetNextText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETNEXTTEXT.into(),
+			msg_id: co::WM::PSM_SETNEXTTEXT.into(),
 			wparam: 0,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -637,7 +637,7 @@ impl MsgSend for PsmSetTitle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETTITLE.into(),
+			msg_id: co::WM::PSM_SETTITLE.into(),
 			wparam: self.incl_prefix_suffix.raw() as _,
 			lparam: self.title.as_ptr() as _,
 		}
@@ -662,7 +662,7 @@ impl MsgSend for PsmSetWizButtons {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SETWIZBUTTONS.into(),
+			msg_id: co::WM::PSM_SETWIZBUTTONS.into(),
 			wparam: self.elev_icon.raw() as _,
 			lparam: self.btns.raw() as _,
 		}
@@ -687,7 +687,7 @@ impl MsgSend for PsmShowWizButtons {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::SHOWWIZBUTTONS.into(),
+			msg_id: co::WM::PSM_SHOWWIZBUTTONS.into(),
 			wparam: self.btns_to_check.raw() as _,
 			lparam: self.btns_to_enable.raw() as _,
 		}
@@ -711,7 +711,7 @@ impl<'a> MsgSend for PsmUnchanged<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PSM::UNCHANGED.into(),
+			msg_id: co::WM::PSM_UNCHANGED.into(),
 			wparam: self.hpspg.ptr() as _,
 			lparam: 0,
 		}

@@ -86,22 +86,6 @@ const_ordinary! { APPCOMMAND: u16;
 	DWM_FLIP3D 54
 }
 
-const_wm! { BM;
-	/// Button control
-	/// [messages](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-messages)
-	/// (`u32`).
-	=>
-	GETCHECK 0x00f0
-	SETCHECK 0x00f1
-	GETSTATE 0x00f2
-	SETSTATE 0x00f3
-	SETSTYLE 0x00f4
-	CLICK 0x00f5
-	GETIMAGE 0x00f6
-	SETIMAGE 0x00f7
-	SETDONTCLICK 0x00f8
-}
-
 const_cmd! { BN;
 	/// Button control `WM_COMMAND`
 	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-notifications)
@@ -194,48 +178,6 @@ const_ordinary! { BST: u32;
 	INDETERMINATE 0x0002
 	PUSHED 0x0004
 	FOCUS 0x0008
-}
-
-const_wm! { CB;
-	/// Combo box control
-	/// [messages](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-combobox-control-reference-messages)
-	/// (`u32`).
-	=>
-	GETEDITSEL 0x0140
-	LIMITTEXT 0x0141
-	SETEDITSEL 0x0142
-	ADDSTRING 0x0143
-	DELETESTRING 0x0144
-	DIR 0x0145
-	GETCOUNT 0x0146
-	GETCURSEL 0x0147
-	GETLBTEXT 0x0148
-	GETLBTEXTLEN 0x0149
-	INSERTSTRING 0x014a
-	RESETCONTENT 0x014b
-	FINDSTRING 0x014c
-	SELECTSTRING 0x014d
-	SETCURSEL 0x014e
-	SHOWDROPDOWN 0x014f
-	GETITEMDATA 0x0150
-	SETITEMDATA 0x0151
-	GETDROPPEDCONTROLRECT 0x0152
-	SETITEMHEIGHT 0x0153
-	GETITEMHEIGHT 0x0154
-	SETEXTENDEDUI 0x0155
-	GETEXTENDEDUI 0x0156
-	GETDROPPEDSTATE 0x0157
-	FINDSTRINGEXACT 0x0158
-	SETLOCALE 0x0159
-	GETLOCALE 0x015a
-	GETTOPINDEX 0x015b
-	SETTOPINDEX 0x015c
-	GETHORIZONTALEXTENT 0x015d
-	SETHORIZONTALEXTENT 0x015e
-	GETDROPPEDWIDTH 0x015f
-	SETDROPPEDWIDTH 0x0160
-	INITSTORAGE 0x0161
-	GETCOMBOBOXINFO 0x0164
 }
 
 const_cmd! { CBN;
@@ -1151,53 +1093,6 @@ const_bitflag! { EIMES: u16;
 	COMPLETECOMPSTRKILLFOCUS 0x0004
 }
 
-const_wm! { EM;
-	/// Edit control
-	/// [messages](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-edit-control-reference-messages)
-	/// (`u32`).
-	=>
-	GETSEL 0x00b0
-	SETSEL 0x00b1
-	GETRECT 0x00b2
-	SETRECT 0x00b3
-	SETRECTNP 0x00b4
-	SCROLL 0x00b5
-	LINESCROLL 0x00b6
-	SCROLLCARET 0x00b7
-	GETMODIFY 0x00b8
-	SETMODIFY 0x00b9
-	GETLINECOUNT 0x00ba
-	LINEINDEX 0x00bb
-	SETHANDLE 0x00bc
-	GETHANDLE 0x00bd
-	GETTHUMB 0x00be
-	LINELENGTH 0x00c1
-	REPLACESEL 0x00c2
-	GETLINE 0x00c4
-	LIMITTEXT 0x00c5
-	CANUNDO 0x00c6
-	UNDO 0x00c7
-	FMTLINES 0x00c8
-	LINEFROMCHAR 0x00c9
-	SETTABSTOPS 0x00cb
-	SETPASSWORDCHAR 0x00cc
-	EMPTYUNDOBUFFER 0x00cd
-	GETFIRSTVISIBLELINE 0x00ce
-	SETREADONLY 0x00cf
-	SETWORDBREAKPROC 0x00d0
-	GETWORDBREAKPROC 0x00d1
-	GETPASSWORDCHAR 0x00d2
-	SETMARGINS 0x00d3
-	GETMARGINS 0x00d4
-	SETLIMITTEXT Self::LIMITTEXT.0
-	GETLIMITTEXT 0x00d5
-	POSFROMCHAR 0x00d6
-	CHARFROMPOS 0x00d7
-	SETIMESTATUS 0x00d8
-	GETIMESTATUS 0x00d9
-	ENABLEFEATURE 0x00da
-}
-
 const_cmd! { EN;
 	/// Edit control `WM_COMMAND`
 	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-edit-control-reference-notifications)
@@ -1640,54 +1535,6 @@ const_ordinary! { LAYOUT: u32;
 	/// Disables any reflection during [`BitBlt`](crate::HDC::BitBlt) and
 	/// [`StretchBlt`](crate::HDC::StretchBlt) operations.
 	BITMAPORIENTATIONPRESERVED 0x0000_0008
-}
-
-const_wm! { LB;
-	/// List box control
-	/// [messages](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-list-box-control-reference-messages)
-	/// (`u32`).
-	=>
-	ADDSTRING 0x0180
-	INSERTSTRING 0x0181
-	DELETESTRING 0x0182
-	SELITEMRANGEEX 0x0183
-	RESETCONTENT 0x0184
-	SETSEL 0x0185
-	SETCURSEL 0x0186
-	GETSEL 0x0187
-	GETCURSEL 0x0188
-	GETTEXT 0x0189
-	GETTEXTLEN 0x018a
-	GETCOUNT 0x018b
-	SELECTSTRING 0x018c
-	DIR 0x018d
-	GETTOPINDEX 0x018e
-	FINDSTRING 0x018f
-	GETSELCOUNT 0x0190
-	GETSELITEMS 0x0191
-	SETTABSTOPS 0x0192
-	GETHORIZONTALEXTENT 0x0193
-	SETHORIZONTALEXTENT 0x0194
-	SETCOLUMNWIDTH 0x0195
-	ADDFILE 0x0196
-	SETTOPINDEX 0x0197
-	GETITEMRECT 0x0198
-	GETITEMDATA 0x0199
-	SETITEMDATA 0x019a
-	SELITEMRANGE 0x019b
-	SETANCHORINDEX 0x019c
-	GETANCHORINDEX 0x019d
-	SETCARETINDEX 0x019e
-	GETCARETINDEX 0x019f
-	SETITEMHEIGHT 0x01a0
-	GETITEMHEIGHT 0x01a1
-	FINDSTRINGEXACT 0x01a2
-	SETLOCALE 0x01a5
-	GETLOCALE 0x01a6
-	SETCOUNT 0x01a7
-	INITSTORAGE 0x01a8
-	ITEMFROMPOINT 0x01a9
-	GETLISTBOXINFO 0x01b2
 }
 
 const_cmd! { LBN;
@@ -3237,10 +3084,35 @@ const_bitflag! { WPF: u32;
 }
 
 const_ordinary! { WM: u32;
-	/// Window message codes (`u32`).
+	/// [Window message](https://learn.microsoft.com/en-us/windows/win32/learnwin32/window-messages)
+	/// codes (`u32`).
 	///
-	/// **Note:** Control-specific messages have their own types, which are
-	/// convertible to `WM`.
+	/// The general codes have `NM` prefix, but the specific control codes have
+	/// their prefixes further added:
+	///
+	/// * [button](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-messages) – `BM`
+	/// * [button 2](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-messages) – `BCM`
+	/// * [combo box](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-combobox-control-reference-messages) – `CB`
+	/// * [ComboBoxEx](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-comboboxex-control-reference-messages) – `CBEM`
+	/// * [edit](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-edit-control-reference-messages) – `EM`
+	/// * [generic](https://learn.microsoft.com/en-us/windows/win32/controls/common-controls-intro) – `CCM`
+	/// * [list box](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-list-box-control-reference-messages) – `LB`
+	/// * [date and time picker](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-date-and-time-picker-control-reference-messages) – `DTM`
+	/// * [header](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-header-control-reference-messages) – `HDM`
+	/// * [IP address](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-ip-address-control-reference-messages) – `IPM`
+	/// * [SysLink](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-syslink-control-reference-messages) – `LM`
+	/// * [list view](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-list-view-control-reference-messages) – `LVM`
+	/// * [month calendar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-month-calendar-control-reference-messages) – `MCM`
+	/// * [progress bar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-progress-bar-control-reference-messages) – `PBM`
+	/// * [property sheet](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-property-sheets-reference-messages) – `PSM`
+	/// * [rebar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-rebar-control-reference-messages) – `RB`
+	/// * [status bar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-status-bars-reference-messages) – `SB`
+	/// * [static](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-static-control-reference-messages) – `STM`
+	/// * [toolbar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-toolbar-control-reference-messages) – `TBM`
+	/// * [tab](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-tab-control-reference-messages) – `TCM`
+	/// * [trackbar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-trackbar-control-reference-messages) – `TRBM`
+	/// * [tree view](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-tree-view-control-reference-messages) – `TVM`
+	/// * [up-down](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-up-down-control-reference-messages) – `UDM`
 	=>
 	NULL 0x0000
 	CREATE 0x0001
@@ -3500,6 +3372,135 @@ const_ordinary! { WM: u32;
 	PENWINLAST 0x038f
 	APP 0x8000
 	USER 0x0400
+
+	BM_GETCHECK 0x00f0
+	BM_SETCHECK 0x00f1
+	BM_GETSTATE 0x00f2
+	BM_SETSTATE 0x00f3
+	BM_SETSTYLE 0x00f4
+	BM_CLICK 0x00f5
+	BM_GETIMAGE 0x00f6
+	BM_SETIMAGE 0x00f7
+	BM_SETDONTCLICK 0x00f8
+
+	CB_GETEDITSEL 0x0140
+	CB_LIMITTEXT 0x0141
+	CB_SETEDITSEL 0x0142
+	CB_ADDSTRING 0x0143
+	CB_DELETESTRING 0x0144
+	CB_DIR 0x0145
+	CB_GETCOUNT 0x0146
+	CB_GETCURSEL 0x0147
+	CB_GETLBTEXT 0x0148
+	CB_GETLBTEXTLEN 0x0149
+	CB_INSERTSTRING 0x014a
+	CB_RESETCONTENT 0x014b
+	CB_FINDSTRING 0x014c
+	CB_SELECTSTRING 0x014d
+	CB_SETCURSEL 0x014e
+	CB_SHOWDROPDOWN 0x014f
+	CB_GETITEMDATA 0x0150
+	CB_SETITEMDATA 0x0151
+	CB_GETDROPPEDCONTROLRECT 0x0152
+	CB_SETITEMHEIGHT 0x0153
+	CB_GETITEMHEIGHT 0x0154
+	CB_SETEXTENDEDUI 0x0155
+	CB_GETEXTENDEDUI 0x0156
+	CB_GETDROPPEDSTATE 0x0157
+	CB_FINDSTRINGEXACT 0x0158
+	CB_SETLOCALE 0x0159
+	CB_GETLOCALE 0x015a
+	CB_GETTOPINDEX 0x015b
+	CB_SETTOPINDEX 0x015c
+	CB_GETHORIZONTALEXTENT 0x015d
+	CB_SETHORIZONTALEXTENT 0x015e
+	CB_GETDROPPEDWIDTH 0x015f
+	CB_SETDROPPEDWIDTH 0x0160
+	CB_INITSTORAGE 0x0161
+	CB_GETCOMBOBOXINFO 0x0164
+
+	EM_GETSEL 0x00b0
+	EM_SETSEL 0x00b1
+	EM_GETRECT 0x00b2
+	EM_SETRECT 0x00b3
+	EM_SETRECTNP 0x00b4
+	EM_SCROLL 0x00b5
+	EM_LINESCROLL 0x00b6
+	EM_SCROLLCARET 0x00b7
+	EM_GETMODIFY 0x00b8
+	EM_SETMODIFY 0x00b9
+	EM_GETLINECOUNT 0x00ba
+	EM_LINEINDEX 0x00bb
+	EM_SETHANDLE 0x00bc
+	EM_GETHANDLE 0x00bd
+	EM_GETTHUMB 0x00be
+	EM_LINELENGTH 0x00c1
+	EM_REPLACESEL 0x00c2
+	EM_GETLINE 0x00c4
+	EM_LIMITTEXT 0x00c5
+	EM_CANUNDO 0x00c6
+	EM_UNDO 0x00c7
+	EM_FMTLINES 0x00c8
+	EM_LINEFROMCHAR 0x00c9
+	EM_SETTABSTOPS 0x00cb
+	EM_SETPASSWORDCHAR 0x00cc
+	EM_EMPTYUNDOBUFFER 0x00cd
+	EM_GETFIRSTVISIBLELINE 0x00ce
+	EM_SETREADONLY 0x00cf
+	EM_SETWORDBREAKPROC 0x00d0
+	EM_GETWORDBREAKPROC 0x00d1
+	EM_GETPASSWORDCHAR 0x00d2
+	EM_SETMARGINS 0x00d3
+	EM_GETMARGINS 0x00d4
+	EM_SETLIMITTEXT Self::EM_LIMITTEXT.0
+	EM_GETLIMITTEXT 0x00d5
+	EM_POSFROMCHAR 0x00d6
+	EM_CHARFROMPOS 0x00d7
+	EM_SETIMESTATUS 0x00d8
+	EM_GETIMESTATUS 0x00d9
+	EM_ENABLEFEATURE 0x00da
+
+	LB_ADDSTRING 0x0180
+	LB_INSERTSTRING 0x0181
+	LB_DELETESTRING 0x0182
+	LB_SELITEMRANGEEX 0x0183
+	LB_RESETCONTENT 0x0184
+	LB_SETSEL 0x0185
+	LB_SETCURSEL 0x0186
+	LB_GETSEL 0x0187
+	LB_GETCURSEL 0x0188
+	LB_GETTEXT 0x0189
+	LB_GETTEXTLEN 0x018a
+	LB_GETCOUNT 0x018b
+	LB_SELECTSTRING 0x018c
+	LB_DIR 0x018d
+	LB_GETTOPINDEX 0x018e
+	LB_FINDSTRING 0x018f
+	LB_GETSELCOUNT 0x0190
+	LB_GETSELITEMS 0x0191
+	LB_SETTABSTOPS 0x0192
+	LB_GETHORIZONTALEXTENT 0x0193
+	LB_SETHORIZONTALEXTENT 0x0194
+	LB_SETCOLUMNWIDTH 0x0195
+	LB_ADDFILE 0x0196
+	LB_SETTOPINDEX 0x0197
+	LB_GETITEMRECT 0x0198
+	LB_GETITEMDATA 0x0199
+	LB_SETITEMDATA 0x019a
+	LB_SELITEMRANGE 0x019b
+	LB_SETANCHORINDEX 0x019c
+	LB_GETANCHORINDEX 0x019d
+	LB_SETCARETINDEX 0x019e
+	LB_GETCARETINDEX 0x019f
+	LB_SETITEMHEIGHT 0x01a0
+	LB_GETITEMHEIGHT 0x01a1
+	LB_FINDSTRINGEXACT 0x01a2
+	LB_SETLOCALE 0x01a5
+	LB_GETLOCALE 0x01a6
+	LB_SETCOUNT 0x01a7
+	LB_INITSTORAGE 0x01a8
+	LB_ITEMFROMPOINT 0x01a9
+	LB_GETLISTBOXINFO 0x01b2
 }
 
 const_ordinary! { WMPN: u16;

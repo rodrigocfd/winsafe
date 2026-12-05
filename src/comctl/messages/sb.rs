@@ -23,7 +23,7 @@ impl<'a> MsgSend for SbGetBorders<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETBORDERS.into(),
+			msg_id: co::WM::SB_GETBORDERS.into(),
 			wparam: 0,
 			lparam: self.borders.as_mut_ptr() as _,
 		}
@@ -47,7 +47,7 @@ impl MsgSend for SbGetIcon {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETICON.into(),
+			msg_id: co::WM::SB_GETICON.into(),
 			wparam: self.part_index as _,
 			lparam: 0,
 		}
@@ -71,7 +71,7 @@ impl<'a> MsgSend for SbGetParts<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETPARTS.into(),
+			msg_id: co::WM::SB_GETPARTS.into(),
 			wparam: self.right_edges.as_ref().map_or(0, |re| re.len()),
 			lparam: self
 				.right_edges
@@ -99,7 +99,7 @@ impl<'a> MsgSend for SbGetRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETRECT.into(),
+			msg_id: co::WM::SB_GETRECT.into(),
 			wparam: self.part_index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -124,7 +124,7 @@ impl<'a> MsgSend for SbGetText<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETTEXT.into(),
+			msg_id: co::WM::SB_GETTEXT.into(),
 			wparam: self.part_index as _,
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -148,7 +148,7 @@ impl MsgSend for SbGetTextLength {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETTEXTLENGTH.into(),
+			msg_id: co::WM::SB_GETTEXTLENGTH.into(),
 			wparam: self.part_index as _,
 			lparam: 0,
 		}
@@ -173,7 +173,7 @@ impl<'a> MsgSend for SbGetTipText<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETTIPTEXT.into(),
+			msg_id: co::WM::SB_GETTIPTEXT.into(),
 			wparam: MAKEDWORD(self.part_index as _, self.text.buf_len() as _) as _,
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -195,7 +195,7 @@ impl MsgSend for SbGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::GETUNICODEFORMAT.into(),
+			msg_id: co::WM::SB_GETUNICODEFORMAT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -217,7 +217,7 @@ impl MsgSend for SbIsSimple {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::ISSIMPLE.into(),
+			msg_id: co::WM::SB_ISSIMPLE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -244,7 +244,7 @@ impl MsgSend for SbSetBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SETBKCOLOR.into(),
+			msg_id: co::WM::SB_SETBKCOLOR.into(),
 			wparam: 0,
 			lparam: self.color.map_or(CLR_DEFAULT, |color| color.into()) as _,
 		}
@@ -269,7 +269,7 @@ impl<'a> MsgSend for SbSetIcon<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SETICON.into(),
+			msg_id: co::WM::SB_SETICON.into(),
 			wparam: self.part_index as _,
 			lparam: self.hicon.map_or(0, |p| p.ptr() as _),
 		}
@@ -293,7 +293,7 @@ impl MsgSend for SbSetMinHeight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SETMINHEIGHT.into(),
+			msg_id: co::WM::SB_SETMINHEIGHT.into(),
 			wparam: self.min_height as _,
 			lparam: 0,
 		}
@@ -317,7 +317,7 @@ impl<'a> MsgSend for SbSetParts<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SETPARTS.into(),
+			msg_id: co::WM::SB_SETPARTS.into(),
 			wparam: self.right_edges.len(),
 			lparam: vec_ptr(self.right_edges) as _,
 		}
@@ -343,7 +343,7 @@ impl MsgSend for SbSetText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SETTEXT.into(),
+			msg_id: co::WM::SB_SETTEXT.into(),
 			wparam: MAKEDWORD(MAKEWORD(self.part_index, 0), self.draw_operation.raw()) as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -366,7 +366,7 @@ impl MsgSend for SbSetTipText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SETTIPTEXT.into(),
+			msg_id: co::WM::SB_SETTIPTEXT.into(),
 			wparam: self.part_index as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -390,7 +390,7 @@ impl MsgSend for SbSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SETUNICODEFORMAT.into(),
+			msg_id: co::WM::SB_SETUNICODEFORMAT.into(),
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}
@@ -412,7 +412,7 @@ impl MsgSend for SbSimple {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::SB::SIMPLE.into(),
+			msg_id: co::WM::SB_SIMPLE.into(),
 			wparam: self.display_simple as _,
 			lparam: 0,
 		}

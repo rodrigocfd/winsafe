@@ -20,7 +20,7 @@ impl MsgSend for McmGetCalendarBorder {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETCALENDARBORDER.into(),
+			msg_id: co::WM::MCM_GETCALENDARBORDER.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -42,7 +42,7 @@ impl MsgSend for McmGetCalendarCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETCALENDARCOUNT.into(),
+			msg_id: co::WM::MCM_GETCALENDARCOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -66,7 +66,7 @@ impl<'a, 'b> MsgSend for McmGetCalendarGridInfo<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETCALENDARGRIDINFO.into(),
+			msg_id: co::WM::MCM_GETCALENDARGRIDINFO.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -88,7 +88,7 @@ impl MsgSend for McmGetCalId {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETCALID.into(),
+			msg_id: co::WM::MCM_GETCALID.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -112,7 +112,7 @@ impl MsgSend for McmGetColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETCOLOR.into(),
+			msg_id: co::WM::MCM_GETCOLOR.into(),
 			wparam: self.which.raw() as _,
 			lparam: 0,
 		}
@@ -134,7 +134,7 @@ impl MsgSend for McmGetCurrentView {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETCURRENTVIEW.into(),
+			msg_id: co::WM::MCM_GETCURRENTVIEW.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -158,7 +158,7 @@ impl<'a> MsgSend for McmGetCurSel<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETCURSEL.into(),
+			msg_id: co::WM::MCM_GETCURSEL.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -180,7 +180,7 @@ impl MsgSend for McmGetFirstDayOfWeek {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETFIRSTDAYOFWEEK.into(),
+			msg_id: co::WM::MCM_GETFIRSTDAYOFWEEK.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -202,7 +202,7 @@ impl MsgSend for McmGetMaxSelCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETMAXSELCOUNT.into(),
+			msg_id: co::WM::MCM_GETMAXSELCOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -224,7 +224,7 @@ impl MsgSend for McmGetMaxTodayWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETMAXTODAYWIDTH.into(),
+			msg_id: co::WM::MCM_GETMAXTODAYWIDTH.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -248,7 +248,7 @@ impl<'a> MsgSend for McmGetMinReqRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETMINREQRECT.into(),
+			msg_id: co::WM::MCM_GETMINREQRECT.into(),
 			wparam: 0,
 			lparam: self.bounds_rect as *mut _ as _,
 		}
@@ -270,7 +270,7 @@ impl MsgSend for McmGetMonthDelta {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETMONTHDELTA.into(),
+			msg_id: co::WM::MCM_GETMONTHDELTA.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -295,7 +295,7 @@ impl<'a> MsgSend for McmGetMonthRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETMONTHRANGE.into(),
+			msg_id: co::WM::MCM_GETMONTHRANGE.into(),
 			wparam: self.scope.raw() as _,
 			lparam: self.limits.as_mut_ptr() as _,
 		}
@@ -319,7 +319,7 @@ impl<'a> MsgSend for McmGetRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETRANGE.into(),
+			msg_id: co::WM::MCM_GETRANGE.into(),
 			wparam: 0,
 			lparam: self.limits.as_mut_ptr() as _,
 		}
@@ -343,7 +343,7 @@ impl<'a> MsgSend for McmGetSelRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETSELRANGE.into(),
+			msg_id: co::WM::MCM_GETSELRANGE.into(),
 			wparam: 0,
 			lparam: self.limits.as_mut_ptr() as _,
 		}
@@ -367,7 +367,7 @@ impl<'a> MsgSend for McmGetToday<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETTODAY.into(),
+			msg_id: co::WM::MCM_GETTODAY.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -389,7 +389,7 @@ impl MsgSend for McmGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::GETUNICODEFORMAT.into(),
+			msg_id: co::WM::MCM_GETUNICODEFORMAT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -413,7 +413,7 @@ impl<'a> MsgSend for McmHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::HITTEST.into(),
+			msg_id: co::WM::MCM_HITTEST.into(),
 			wparam: 0,
 			lparam: self.test_info as *mut _ as _,
 		}
@@ -438,7 +438,7 @@ impl MsgSend for McmSetCalendarBorder {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETCALENDARBORDER.into(),
+			msg_id: co::WM::MCM_SETCALENDARBORDER.into(),
 			wparam: self.border as _,
 			lparam: self.pixels as _,
 		}
@@ -462,7 +462,7 @@ impl MsgSend for McmSetCalId {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETCALID.into(),
+			msg_id: co::WM::MCM_SETCALID.into(),
 			wparam: self.id.raw() as _,
 			lparam: 0,
 		}
@@ -487,7 +487,7 @@ impl MsgSend for McmSetColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETCOLOR.into(),
+			msg_id: co::WM::MCM_SETCOLOR.into(),
 			wparam: self.which.raw() as _,
 			lparam: u32::from(self.color) as _,
 		}
@@ -511,7 +511,7 @@ impl MsgSend for McmSetCurrentView {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETCURRENTVIEW.into(),
+			msg_id: co::WM::MCM_SETCURRENTVIEW.into(),
 			wparam: 0,
 			lparam: self.view.raw() as _,
 		}
@@ -535,7 +535,7 @@ impl<'a> MsgSend for McmSetCurSel<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETCURSEL.into(),
+			msg_id: co::WM::MCM_SETCURSEL.into(),
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -559,7 +559,7 @@ impl<'a> MsgSend for McmSetDayState<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETDAYSTATE.into(),
+			msg_id: co::WM::MCM_SETDAYSTATE.into(),
 			wparam: self.months.len(),
 			lparam: vec_ptr(self.months) as _,
 		}
@@ -583,7 +583,7 @@ impl MsgSend for McmSetFirstDayOfWeek {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETFIRSTDAYOFWEEK.into(),
+			msg_id: co::WM::MCM_SETFIRSTDAYOFWEEK.into(),
 			wparam: 0,
 			lparam: self.first_day as _,
 		}
@@ -607,7 +607,7 @@ impl MsgSend for McmSetMaxSelCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETMAXSELCOUNT.into(),
+			msg_id: co::WM::MCM_SETMAXSELCOUNT.into(),
 			wparam: self.max_days as _,
 			lparam: 0,
 		}
@@ -631,7 +631,7 @@ impl MsgSend for McmSetMonthDelta {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETMONTHDELTA.into(),
+			msg_id: co::WM::MCM_SETMONTHDELTA.into(),
 			wparam: self.num_months as _,
 			lparam: 0,
 		}
@@ -656,7 +656,7 @@ impl<'a> MsgSend for McmSetRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETRANGE.into(),
+			msg_id: co::WM::MCM_SETRANGE.into(),
 			wparam: self.which.raw() as _,
 			lparam: vec_ptr(self.limits) as _,
 		}
@@ -680,7 +680,7 @@ impl<'a> MsgSend for McmSetSelRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETSELRANGE.into(),
+			msg_id: co::WM::MCM_SETSELRANGE.into(),
 			wparam: 0,
 			lparam: vec_ptr(self.limits) as _,
 		}
@@ -704,7 +704,7 @@ impl<'a> MsgSend for McmSetToday<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETTODAY.into(),
+			msg_id: co::WM::MCM_SETTODAY.into(),
 			wparam: 0,
 			lparam: self.today.map_or(0, |today| today as *const _ as _),
 		}
@@ -728,7 +728,7 @@ impl MsgSend for McmSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SETUNICODEFORMAT.into(),
+			msg_id: co::WM::MCM_SETUNICODEFORMAT.into(),
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}
@@ -752,7 +752,7 @@ impl<'a> MsgSend for McmSizeRectToMin<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::MCM::SIZERECTTOMIN.into(),
+			msg_id: co::WM::MCM_SIZERECTTOMIN.into(),
 			wparam: 0,
 			lparam: self.region as *mut _ as _,
 		}

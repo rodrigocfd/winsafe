@@ -27,7 +27,7 @@ impl MsgSend for LbAddFile {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::ADDFILE.into(),
+			msg_id: co::WM::LB_ADDFILE.into(),
 			wparam: 0,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -55,7 +55,7 @@ impl MsgSend for LbAddString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::ADDSTRING.into(),
+			msg_id: co::WM::LB_ADDSTRING.into(),
 			wparam: 0,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -82,7 +82,7 @@ impl MsgSend for LbDeleteString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::DELETESTRING.into(),
+			msg_id: co::WM::LB_DELETESTRING.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -111,7 +111,7 @@ impl MsgSend for LbDir {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::DIR.into(),
+			msg_id: co::WM::LB_DIR.into(),
 			wparam: self.attributes.raw() as _,
 			lparam: self.path.as_ptr() as _,
 		}
@@ -139,7 +139,7 @@ impl MsgSend for LbFindString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::FINDSTRING.into(),
+			msg_id: co::WM::LB_FINDSTRING.into(),
 			wparam: self.preceding_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -167,7 +167,7 @@ impl MsgSend for LbFindStringExact {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::FINDSTRINGEXACT.into(),
+			msg_id: co::WM::LB_FINDSTRINGEXACT.into(),
 			wparam: self.preceding_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -189,7 +189,7 @@ impl MsgSend for LbGetAnchorIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETANCHORINDEX.into(),
+			msg_id: co::WM::LB_GETANCHORINDEX.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -211,7 +211,7 @@ impl MsgSend for LbGetCaretIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETCARETINDEX.into(),
+			msg_id: co::WM::LB_GETCARETINDEX.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -236,7 +236,7 @@ impl MsgSend for LbGetCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETCOUNT.into(),
+			msg_id: co::WM::LB_GETCOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -261,7 +261,7 @@ impl MsgSend for LbGetCurSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETCURSEL.into(),
+			msg_id: co::WM::LB_GETCURSEL.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -283,7 +283,7 @@ impl MsgSend for LbGetHorizontalExtent {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETHORIZONTALEXTENT.into(),
+			msg_id: co::WM::LB_GETHORIZONTALEXTENT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -311,7 +311,7 @@ impl MsgSend for LbGetItemData {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETITEMDATA.into(),
+			msg_id: co::WM::LB_GETITEMDATA.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -338,7 +338,7 @@ impl MsgSend for LbGetItemHeight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETITEMHEIGHT.into(),
+			msg_id: co::WM::LB_GETITEMHEIGHT.into(),
 			wparam: self.index.unwrap_or(0) as _,
 			lparam: 0,
 		}
@@ -366,7 +366,7 @@ impl<'a> MsgSend for LbGetItemRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETITEMRECT.into(),
+			msg_id: co::WM::LB_GETITEMRECT.into(),
 			wparam: self.index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -388,7 +388,7 @@ impl MsgSend for LbGetListBoxInfo {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETLISTBOXINFO.into(),
+			msg_id: co::WM::LB_GETLISTBOXINFO.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -410,7 +410,7 @@ impl MsgSend for LbGetLocale {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETLOCALE.into(),
+			msg_id: co::WM::LB_GETLOCALE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -437,7 +437,7 @@ impl MsgSend for LbGetSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETSEL.into(),
+			msg_id: co::WM::LB_GETSEL.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -462,7 +462,7 @@ impl MsgSend for LbGetSelCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETSELCOUNT.into(),
+			msg_id: co::WM::LB_GETSELCOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -489,7 +489,7 @@ impl<'a> MsgSend for LbGetSelItems<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETSELITEMS.into(),
+			msg_id: co::WM::LB_GETSELITEMS.into(),
 			wparam: self.buffer.len(),
 			lparam: self.buffer.as_mut_ptr() as _,
 		}
@@ -517,7 +517,7 @@ impl<'a> MsgSend for LbGetText<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETTEXT.into(),
+			msg_id: co::WM::LB_GETTEXT.into(),
 			wparam: self.index as _,
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -544,7 +544,7 @@ impl MsgSend for LbGetTextLen {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETTEXTLEN.into(),
+			msg_id: co::WM::LB_GETTEXTLEN.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -569,7 +569,7 @@ impl MsgSend for LbGetTopIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::GETTOPINDEX.into(),
+			msg_id: co::WM::LB_GETTOPINDEX.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -597,7 +597,7 @@ impl MsgSend for LbInitStorage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::INITSTORAGE.into(),
+			msg_id: co::WM::LB_INITSTORAGE.into(),
 			wparam: self.num_items as _,
 			lparam: self.memory_bytes as _,
 		}
@@ -626,7 +626,7 @@ impl MsgSend for LbInsertString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::INSERTSTRING.into(),
+			msg_id: co::WM::LB_INSERTSTRING.into(),
 			wparam: self.insertion_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -650,14 +650,14 @@ impl MsgSend for LbItemFromPoint {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::ITEMFROMPOINT.into(),
+			msg_id: co::WM::LB_ITEMFROMPOINT.into(),
 			wparam: 0,
 			lparam: u32::from(self.coords) as _,
 		}
 	}
 }
 
-pub_struct_msg_empty! { LbResetContent: co::LB::RESETCONTENT.into();
+pub_struct_msg_empty! { LbResetContent: co::WM::LB_RESETCONTENT.into();
 	/// [`LB_RESETCONTENT`](https://learn.microsoft.com/en-us/windows/win32/controls/lb-resetcontent)
 }
 
@@ -683,7 +683,7 @@ impl MsgSend for LbSelectString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SELECTSTRING.into(),
+			msg_id: co::WM::LB_SELECTSTRING.into(),
 			wparam: self.index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.prefix.as_ptr() as _,
 		}
@@ -712,7 +712,7 @@ impl MsgSend for LbSelItemRange {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SELITEMRANGE.into(),
+			msg_id: co::WM::LB_SELITEMRANGE.into(),
 			wparam: self.select as _,
 			lparam: MAKEDWORD(self.first_item, self.last_item) as _,
 		}
@@ -740,7 +740,7 @@ impl MsgSend for LbSelItemRangeEx {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SELITEMRANGEEX.into(),
+			msg_id: co::WM::LB_SELITEMRANGEEX.into(),
 			wparam: self.first_index as _,
 			lparam: self.last_index as _,
 		}
@@ -767,7 +767,7 @@ impl MsgSend for LbSetAnchorIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETANCHORINDEX.into(),
+			msg_id: co::WM::LB_SETANCHORINDEX.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -795,7 +795,7 @@ impl MsgSend for LbSetCaretIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETCARETINDEX.into(),
+			msg_id: co::WM::LB_SETCARETINDEX.into(),
 			wparam: self.index as _,
 			lparam: self.at_least_partially_visible as _,
 		}
@@ -819,7 +819,7 @@ impl MsgSend for LbSetColumnWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETCOLUMNWIDTH.into(),
+			msg_id: co::WM::LB_SETCOLUMNWIDTH.into(),
 			wparam: self.width as _,
 			lparam: 0,
 		}
@@ -847,7 +847,7 @@ impl MsgSend for LbSetCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETCOUNT.into(),
+			msg_id: co::WM::LB_SETCOUNT.into(),
 			wparam: self.new_count as _,
 			lparam: 0,
 		}
@@ -878,7 +878,7 @@ impl MsgSend for LbSetCurSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETCURSEL.into(),
+			msg_id: co::WM::LB_SETCURSEL.into(),
 			wparam: self.index.map_or(-1, |idx| idx as i32) as _,
 			lparam: 0,
 		}
@@ -902,7 +902,7 @@ impl MsgSend for LbSetHorizontalExtent {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETHORIZONTALEXTENT.into(),
+			msg_id: co::WM::LB_SETHORIZONTALEXTENT.into(),
 			wparam: self.width as _,
 			lparam: 0,
 		}
@@ -930,7 +930,7 @@ impl MsgSend for LbSetItemData {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETITEMDATA.into(),
+			msg_id: co::WM::LB_SETITEMDATA.into(),
 			wparam: self.index as _,
 			lparam: self.data,
 		}
@@ -958,7 +958,7 @@ impl MsgSend for LbSetItemHeight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETITEMHEIGHT.into(),
+			msg_id: co::WM::LB_SETITEMHEIGHT.into(),
 			wparam: self.index.unwrap_or(0) as _,
 			lparam: self.height as _,
 		}
@@ -985,7 +985,7 @@ impl MsgSend for LbSetLocale {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETLOCALE.into(),
+			msg_id: co::WM::LB_SETLOCALE.into(),
 			wparam: u32::from(self.locale) as _,
 			lparam: 0,
 		}
@@ -1013,7 +1013,7 @@ impl MsgSend for LbSetSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETSEL.into(),
+			msg_id: co::WM::LB_SETSEL.into(),
 			wparam: self.select as _,
 			lparam: self.index.map_or(-1, |idx| idx as i32) as _,
 		}
@@ -1037,7 +1037,7 @@ impl<'a> MsgSend for LbSetTabStops<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETTABSTOPS.into(),
+			msg_id: co::WM::LB_SETTABSTOPS.into(),
 			wparam: self.tab_stops.len(),
 			lparam: vec_ptr(self.tab_stops) as _,
 		}
@@ -1064,7 +1064,7 @@ impl MsgSend for LbSetTopIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LB::SETTOPINDEX.into(),
+			msg_id: co::WM::LB_SETTOPINDEX.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}

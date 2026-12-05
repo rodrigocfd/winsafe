@@ -21,7 +21,7 @@ impl MsgSend for EmCanUndo {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::CANUNDO.into(),
+			msg_id: co::WM::EM_CANUNDO.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -47,14 +47,14 @@ impl MsgSend for EmCharFromPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::CHARFROMPOS.into(),
+			msg_id: co::WM::EM_CHARFROMPOS.into(),
 			wparam: 0,
 			lparam: u32::from(self.coords) as _,
 		}
 	}
 }
 
-pub_struct_msg_empty! { EmEmptyUndoBuffer: co::EM::EMPTYUNDOBUFFER.into();
+pub_struct_msg_empty! { EmEmptyUndoBuffer: co::WM::EM_EMPTYUNDOBUFFER.into();
 	/// [`EM_EMPTYUNDOBUFFER`](https://learn.microsoft.com/en-us/windows/win32/controls/em-emptyundobuffer)
 }
 
@@ -75,7 +75,7 @@ impl MsgSend for EmFmtLines {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::FMTLINES.into(),
+			msg_id: co::WM::EM_FMTLINES.into(),
 			wparam: self.insert_soft_line_breaks as _,
 			lparam: 0,
 		}
@@ -97,7 +97,7 @@ impl MsgSend for EmGetFirstVisibleLine {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETFIRSTVISIBLELINE.into(),
+			msg_id: co::WM::EM_GETFIRSTVISIBLELINE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -119,7 +119,7 @@ impl MsgSend for EmGetHandle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETHANDLE.into(),
+			msg_id: co::WM::EM_GETHANDLE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -141,7 +141,7 @@ impl MsgSend for EmGetImeStatus {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETIMESTATUS.into(),
+			msg_id: co::WM::EM_GETIMESTATUS.into(),
 			wparam: 0x0001, // EMSIS_COMPOSITIONSTRING
 			lparam: 0,
 		}
@@ -163,7 +163,7 @@ impl MsgSend for EmGetLimitText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETLIMITTEXT.into(),
+			msg_id: co::WM::EM_GETLIMITTEXT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -203,7 +203,7 @@ impl<'a> MsgSend for EmGetLine<'a> {
 			.map(|wchar| *wchar = buf_len as _); // leave room for terminating null
 
 		Wm {
-			msg_id: co::EM::GETLINE.into(),
+			msg_id: co::WM::EM_GETLINE.into(),
 			wparam: self.index as _,
 			lparam: unsafe { self.buffer.as_mut_ptr() } as _,
 		}
@@ -225,7 +225,7 @@ impl MsgSend for EmGetLineCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETLINECOUNT.into(),
+			msg_id: co::WM::EM_GETLINECOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -247,7 +247,7 @@ impl MsgSend for EmGetMargins {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETMARGINS.into(),
+			msg_id: co::WM::EM_GETMARGINS.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -269,7 +269,7 @@ impl MsgSend for EmGetModify {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETMODIFY.into(),
+			msg_id: co::WM::EM_GETMODIFY.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -291,7 +291,7 @@ impl MsgSend for EmGetPasswordChar {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETPASSWORDCHAR.into(),
+			msg_id: co::WM::EM_GETPASSWORDCHAR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -315,7 +315,7 @@ impl<'a> MsgSend for EmGetRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETRECT.into(),
+			msg_id: co::WM::EM_GETRECT.into(),
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -340,7 +340,7 @@ impl<'a, 'b> MsgSend for EmGetSel<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETSEL.into(),
+			msg_id: co::WM::EM_GETSEL.into(),
 			wparam: self.first_index.as_mut().map_or(0, |r| r as *mut _ as _),
 			lparam: self
 				.past_last_index
@@ -365,7 +365,7 @@ impl MsgSend for EmGetThumb {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETTHUMB.into(),
+			msg_id: co::WM::EM_GETTHUMB.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -387,7 +387,7 @@ impl MsgSend for EmGetWordBreakProc {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::GETTHUMB.into(),
+			msg_id: co::WM::EM_GETTHUMB.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -411,7 +411,7 @@ impl MsgSend for EmLimitText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::LIMITTEXT.into(),
+			msg_id: co::WM::EM_LIMITTEXT.into(),
 			wparam: self.max.unwrap_or(0) as _,
 			lparam: 0,
 		}
@@ -435,7 +435,7 @@ impl MsgSend for EmLineFromChar {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::LINEFROMCHAR.into(),
+			msg_id: co::WM::EM_LINEFROMCHAR.into(),
 			wparam: self.char_index.unwrap_or(-1i32 as _) as _,
 			lparam: 0,
 		}
@@ -459,7 +459,7 @@ impl MsgSend for EmLineIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::LINEINDEX.into(),
+			msg_id: co::WM::EM_LINEINDEX.into(),
 			wparam: self.line_index.unwrap_or(-1i32 as _) as _,
 			lparam: 0,
 		}
@@ -483,7 +483,7 @@ impl MsgSend for EmLineLength {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::LINELENGTH.into(),
+			msg_id: co::WM::EM_LINELENGTH.into(),
 			wparam: self.char_index.unwrap_or(-1i32 as _) as _,
 			lparam: 0,
 		}
@@ -508,7 +508,7 @@ impl MsgSend for EmLineScroll {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::LINESCROLL.into(),
+			msg_id: co::WM::EM_LINESCROLL.into(),
 			wparam: self.num_chars as _,
 			lparam: self.num_lines as _,
 		}
@@ -534,7 +534,7 @@ impl MsgSend for EmPosFromChar {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::POSFROMCHAR.into(),
+			msg_id: co::WM::EM_POSFROMCHAR.into(),
 			wparam: self.char_index as _,
 			lparam: 0,
 		}
@@ -559,7 +559,7 @@ impl MsgSend for EmReplaceSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::REPLACESEL.into(),
+			msg_id: co::WM::EM_REPLACESEL.into(),
 			wparam: self.can_be_undone as _,
 			lparam: self.replacement_text.as_ptr() as _,
 		}
@@ -583,14 +583,14 @@ impl MsgSend for EmScroll {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SCROLL.into(),
+			msg_id: co::WM::EM_SCROLL.into(),
 			wparam: self.action.raw() as _,
 			lparam: 0,
 		}
 	}
 }
 
-pub_struct_msg_empty! { EmScrollCaret: co::EM::SCROLLCARET.into();
+pub_struct_msg_empty! { EmScrollCaret: co::WM::EM_SCROLLCARET.into();
 	/// [`EM_SCROLLCARET`](https://learn.microsoft.com/en-us/windows/win32/controls/em-scrollcaret)
 }
 
@@ -611,7 +611,7 @@ impl<'a> MsgSend for EmSetHandle<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETHANDLE.into(),
+			msg_id: co::WM::EM_SETHANDLE.into(),
 			wparam: self.handle.ptr() as _,
 			lparam: 0,
 		}
@@ -635,7 +635,7 @@ impl MsgSend for EmSetImeStatus {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETIMESTATUS.into(),
+			msg_id: co::WM::EM_SETIMESTATUS.into(),
 			wparam: 0x0001, // EMSIS_COMPOSITIONSTRING
 			lparam: self.status.raw() as _,
 		}
@@ -659,7 +659,7 @@ impl MsgSend for EmSetLimitText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETLIMITTEXT.into(),
+			msg_id: co::WM::EM_SETLIMITTEXT.into(),
 			wparam: self.max_chars.unwrap_or(0) as _,
 			lparam: 0,
 		}
@@ -684,7 +684,7 @@ impl MsgSend for EmSetMargins {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETMARGINS.into(),
+			msg_id: co::WM::EM_SETMARGINS.into(),
 			wparam: self.margins.raw() as _,
 			lparam: u32::from(self.size) as _,
 		}
@@ -708,7 +708,7 @@ impl MsgSend for EmSetModify {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETMODIFY.into(),
+			msg_id: co::WM::EM_SETMODIFY.into(),
 			wparam: self.flag as _,
 			lparam: 0,
 		}
@@ -732,7 +732,7 @@ impl MsgSend for EmSetPasswordChar {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETPASSWORDCHAR.into(),
+			msg_id: co::WM::EM_SETPASSWORDCHAR.into(),
 			wparam: self.character.map(|ch| ch as u32).unwrap_or(0) as _,
 			lparam: 0,
 		}
@@ -756,7 +756,7 @@ impl MsgSend for EmSetReadOnly {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETREADONLY.into(),
+			msg_id: co::WM::EM_SETREADONLY.into(),
 			wparam: self.read_only as _,
 			lparam: 0,
 		}
@@ -781,7 +781,7 @@ impl<'a> MsgSend for EmSetRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETRECT.into(),
+			msg_id: co::WM::EM_SETRECT.into(),
 			wparam: self.is_absolute_coords as _,
 			lparam: self.rect.map_or(0, |rect| rect as *const _ as _),
 		}
@@ -806,7 +806,7 @@ impl<'a> MsgSend for EmSetRectNp<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETRECTNP.into(),
+			msg_id: co::WM::EM_SETRECTNP.into(),
 			wparam: self.is_absolute_coords as _,
 			lparam: self.rect.map_or(0, |rect| rect as *const _ as _),
 		}
@@ -831,7 +831,7 @@ impl MsgSend for EmSetSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETSEL.into(),
+			msg_id: co::WM::EM_SETSEL.into(),
 			wparam: self.start as _,
 			lparam: self.end as _,
 		}
@@ -855,7 +855,7 @@ impl<'a> MsgSend for EmSetTabStops<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETTABSTOPS.into(),
+			msg_id: co::WM::EM_SETTABSTOPS.into(),
 			wparam: self.tab_stops.map_or(0, |ts| ts.len() as _),
 			lparam: self.tab_stops.map_or(0, |ts| vec_ptr(ts) as _),
 		}
@@ -879,7 +879,7 @@ impl MsgSend for EmSetWordBreakProc {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::SETWORDBREAKPROC.into(),
+			msg_id: co::WM::EM_SETWORDBREAKPROC.into(),
 			wparam: 0,
 			lparam: self.proc.map_or(0, |proc| proc as _),
 		}
@@ -901,7 +901,7 @@ impl MsgSend for EmUndo {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::EM::UNDO.into(),
+			msg_id: co::WM::EM_UNDO.into(),
 			wparam: 0,
 			lparam: 0,
 		}

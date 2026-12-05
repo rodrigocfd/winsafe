@@ -26,7 +26,7 @@ impl MsgSend for LvmApproximateViewRect {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::APPROXIMATEVIEWRECT.into(),
+			msg_id: co::WM::LVM_APPROXIMATEVIEWRECT.into(),
 			wparam: self.num_items.map_or(-1, |n| n as i32) as _,
 			lparam: MAKEDWORD(
 				self.proposed_x.map_or(-1, |x| x as i32) as _,
@@ -53,14 +53,14 @@ impl MsgSend for LvmArrange {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::ARRANGE.into(),
+			msg_id: co::WM::LVM_ARRANGE.into(),
 			wparam: self.arrangement.raw() as _,
 			lparam: 0,
 		}
 	}
 }
 
-pub_struct_msg_empty! { LvmCancelEditLabel: co::LVM::CANCELEDITLABEL.into();
+pub_struct_msg_empty! { LvmCancelEditLabel: co::WM::LVM_CANCELEDITLABEL.into();
 	/// [`LVM_CANCELEDITLABEL`](https://learn.microsoft.com/en-us/windows/win32/controls/lvm-canceleditlabel)
 }
 
@@ -82,7 +82,7 @@ impl<'a> MsgSend for LvmCreateDragImage<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::CREATEDRAGIMAGE.into(),
+			msg_id: co::WM::LVM_CREATEDRAGIMAGE.into(),
 			wparam: self.index as _,
 			lparam: self.img_location as *mut _ as _,
 		}
@@ -104,7 +104,7 @@ impl MsgSend for LvmDeleteAllItems {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::DELETEALLITEMS.into(),
+			msg_id: co::WM::LVM_DELETEALLITEMS.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -128,7 +128,7 @@ impl MsgSend for LvmDeleteColumn {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::DELETECOLUMN.into(),
+			msg_id: co::WM::LVM_DELETECOLUMN.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -152,7 +152,7 @@ impl MsgSend for LvmDeleteItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::DELETEITEM.into(),
+			msg_id: co::WM::LVM_DELETEITEM.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -176,7 +176,7 @@ impl MsgSend for LvmEditLabel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::EDITLABEL.into(),
+			msg_id: co::WM::LVM_EDITLABEL.into(),
 			wparam: self.index.map_or(-1, |i| i as i32) as _,
 			lparam: 0,
 		}
@@ -200,7 +200,7 @@ impl MsgSend for LvmEnableGroupView {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::ENABLEGROUPVIEW.into(),
+			msg_id: co::WM::LVM_ENABLEGROUPVIEW.into(),
 			wparam: self.enable as _,
 			lparam: 0,
 		}
@@ -225,7 +225,7 @@ impl MsgSend for LvmEnsureVisible {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::ENSUREVISIBLE.into(),
+			msg_id: co::WM::LVM_ENSUREVISIBLE.into(),
 			wparam: self.index as _,
 			lparam: !self.entirely_visible as _,
 		}
@@ -250,7 +250,7 @@ impl<'a, 'b> MsgSend for LvmFindItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::FINDITEM.into(),
+			msg_id: co::WM::LVM_FINDITEM.into(),
 			wparam: self.start_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.lvfindinfo as *const _ as _,
 		}
@@ -272,7 +272,7 @@ impl MsgSend for LvmGetBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETBKCOLOR.into(),
+			msg_id: co::WM::LVM_GETBKCOLOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -296,7 +296,7 @@ impl<'a, 'b> MsgSend for LvmGetBkImage<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETBKIMAGE.into(),
+			msg_id: co::WM::LVM_GETBKIMAGE.into(),
 			wparam: 0,
 			lparam: self.lvbkimage as *mut _ as _,
 		}
@@ -318,7 +318,7 @@ impl MsgSend for LvmGetCallbackMask {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETCALLBACKMASK.into(),
+			msg_id: co::WM::LVM_GETCALLBACKMASK.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -343,7 +343,7 @@ impl<'a, 'b> MsgSend for LvmGetColumn<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETCOLUMN.into(),
+			msg_id: co::WM::LVM_GETCOLUMN.into(),
 			wparam: self.index as _,
 			lparam: self.lvcolumn as *mut _ as _,
 		}
@@ -367,7 +367,7 @@ impl<'a> MsgSend for LvmGetColumnOrderArray<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETCOLUMNORDERARRAY.into(),
+			msg_id: co::WM::LVM_GETCOLUMNORDERARRAY.into(),
 			wparam: self.indexes.len() as _,
 			lparam: self.indexes.as_mut_ptr() as _,
 		}
@@ -391,7 +391,7 @@ impl MsgSend for LvmGetColumnWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETCOLUMNWIDTH.into(),
+			msg_id: co::WM::LVM_GETCOLUMNWIDTH.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -413,7 +413,7 @@ impl MsgSend for LvmGetCountPerPage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETCOUNTPERPAGE.into(),
+			msg_id: co::WM::LVM_GETCOUNTPERPAGE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -435,7 +435,7 @@ impl MsgSend for LvmGetEditControl {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETEDITCONTROL.into(),
+			msg_id: co::WM::LVM_GETEDITCONTROL.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -459,7 +459,7 @@ impl<'a> MsgSend for LvmGetEmptyText<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETEMPTYTEXT.into(),
+			msg_id: co::WM::LVM_GETEMPTYTEXT.into(),
 			wparam: self.text.buf_len(),
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -481,7 +481,7 @@ impl MsgSend for LvmGetExtendedListViewStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETEXTENDEDLISTVIEWSTYLE.into(),
+			msg_id: co::WM::LVM_GETEXTENDEDLISTVIEWSTYLE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -503,7 +503,7 @@ impl MsgSend for LvmGetFocusedGroup {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETFOCUSEDGROUP.into(),
+			msg_id: co::WM::LVM_GETFOCUSEDGROUP.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -527,7 +527,7 @@ impl<'a, 'b> MsgSend for LvmGetFooterInfo<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETFOOTERINFO.into(),
+			msg_id: co::WM::LVM_GETFOOTERINFO.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -552,7 +552,7 @@ impl<'a, 'b> MsgSend for LvmGetFooterItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETFOOTERITEM.into(),
+			msg_id: co::WM::LVM_GETFOOTERITEM.into(),
 			wparam: self.index as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -577,7 +577,7 @@ impl<'a> MsgSend for LvmGetFooterItemRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETFOOTERITEMRECT.into(),
+			msg_id: co::WM::LVM_GETFOOTERITEMRECT.into(),
 			wparam: self.index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -601,7 +601,7 @@ impl<'a> MsgSend for LvmGetFooterRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETFOOTERRECT.into(),
+			msg_id: co::WM::LVM_GETFOOTERRECT.into(),
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -623,7 +623,7 @@ impl MsgSend for LvmGetGroupCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETGROUPCOUNT.into(),
+			msg_id: co::WM::LVM_GETGROUPCOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -648,7 +648,7 @@ impl<'a, 'b, 'c, 'd, 'e, 'f, 'g, 'h> MsgSend for LvmGetGroupInfo<'a, 'b, 'c, 'd,
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETGROUPINFO.into(),
+			msg_id: co::WM::LVM_GETGROUPINFO.into(),
 			wparam: self.id as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -675,7 +675,7 @@ impl<'a, 'b, 'c, 'd, 'e, 'f, 'g, 'h> MsgSend
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETGROUPINFOBYINDEX.into(),
+			msg_id: co::WM::LVM_GETGROUPINFOBYINDEX.into(),
 			wparam: self.index as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -699,7 +699,7 @@ impl<'a> MsgSend for LvmGetGroupMetrics<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETGROUPMETRICS.into(),
+			msg_id: co::WM::LVM_GETGROUPMETRICS.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -727,7 +727,7 @@ impl<'a> MsgSend for LvmGetGroupRect<'a> {
 		self.rect.top = self.flags.raw();
 
 		Wm {
-			msg_id: co::LVM::GETGROUPRECT.into(),
+			msg_id: co::WM::LVM_GETGROUPRECT.into(),
 			wparam: self.id as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -752,7 +752,7 @@ impl MsgSend for LvmGetGroupState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETGROUPSTATE.into(),
+			msg_id: co::WM::LVM_GETGROUPSTATE.into(),
 			wparam: self.id as _,
 			lparam: self.mask.raw() as _,
 		}
@@ -774,7 +774,7 @@ impl MsgSend for LvmGetHeader {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETHEADER.into(),
+			msg_id: co::WM::LVM_GETHEADER.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -796,7 +796,7 @@ impl MsgSend for LvmGetHotCursor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETHOTCURSOR.into(),
+			msg_id: co::WM::LVM_GETHOTCURSOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -818,7 +818,7 @@ impl MsgSend for LvmGetHotItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETHOTITEM.into(),
+			msg_id: co::WM::LVM_GETHOTITEM.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -840,7 +840,7 @@ impl MsgSend for LvmGetHoverTime {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETHOVERTIME.into(),
+			msg_id: co::WM::LVM_GETHOVERTIME.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -864,7 +864,7 @@ impl MsgSend for LvmGetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETIMAGELIST.into(),
+			msg_id: co::WM::LVM_GETIMAGELIST.into(),
 			wparam: self.kind.raw() as _,
 			lparam: 0,
 		}
@@ -888,7 +888,7 @@ impl<'a> MsgSend for LvmGetInsertMark<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETINSERTMARK.into(),
+			msg_id: co::WM::LVM_GETINSERTMARK.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -910,7 +910,7 @@ impl MsgSend for LvmGetInsertMarkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETINSERTMARKCOLOR.into(),
+			msg_id: co::WM::LVM_GETINSERTMARKCOLOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -934,7 +934,7 @@ impl<'a> MsgSend for LvmGetInsertMarkRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETINSERTMARKRECT.into(),
+			msg_id: co::WM::LVM_GETINSERTMARKRECT.into(),
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -958,7 +958,7 @@ impl<'a> MsgSend for LvmGetISearchString<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETISEARCHSTRING.into(),
+			msg_id: co::WM::LVM_GETISEARCHSTRING.into(),
 			wparam: 0,
 			lparam: self
 				.buffer
@@ -985,7 +985,7 @@ impl<'a, 'b> MsgSend for LvmGetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETITEM.into(),
+			msg_id: co::WM::LVM_GETITEM.into(),
 			wparam: 0,
 			lparam: self.lvitem as *mut _ as _,
 		}
@@ -1007,7 +1007,7 @@ impl MsgSend for LvmGetItemCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETITEMCOUNT.into(),
+			msg_id: co::WM::LVM_GETITEMCOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1037,7 +1037,7 @@ impl<'a, 'b> MsgSend for LvmGetItemIndexRect<'a, 'b> {
 		self.rect.left = self.portion.raw() as _;
 
 		Wm {
-			msg_id: co::LVM::GETITEMINDEXRECT.into(),
+			msg_id: co::WM::LVM_GETITEMINDEXRECT.into(),
 			wparam: self.lvitemindex as *const _ as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -1062,7 +1062,7 @@ impl<'a> MsgSend for LvmGetItemPosition<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETITEMPOSITION.into(),
+			msg_id: co::WM::LVM_GETITEMPOSITION.into(),
 			wparam: self.index as _,
 			lparam: self.pos as *mut _ as _,
 		}
@@ -1090,7 +1090,7 @@ impl<'a> MsgSend for LvmGetItemRect<'a> {
 		self.rect.left = self.portion.raw() as _;
 
 		Wm {
-			msg_id: co::LVM::GETITEMRECT.into(),
+			msg_id: co::WM::LVM_GETITEMRECT.into(),
 			wparam: self.index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -1114,7 +1114,7 @@ impl MsgSend for LvmGetItemSpacing {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETITEMSTATE.into(),
+			msg_id: co::WM::LVM_GETITEMSTATE.into(),
 			wparam: self.is_small_icon_view as _,
 			lparam: 0,
 		}
@@ -1139,7 +1139,7 @@ impl MsgSend for LvmGetItemState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETITEMSTATE.into(),
+			msg_id: co::WM::LVM_GETITEMSTATE.into(),
 			wparam: self.index as _,
 			lparam: self.mask.raw() as _,
 		}
@@ -1164,7 +1164,7 @@ impl<'a, 'b> MsgSend for LvmGetItemText<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETITEMTEXT.into(),
+			msg_id: co::WM::LVM_GETITEMTEXT.into(),
 			wparam: self.index as _,
 			lparam: self.lvitem as *mut _ as _,
 		}
@@ -1189,7 +1189,7 @@ impl MsgSend for LvmGetNextItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETNEXTITEM.into(),
+			msg_id: co::WM::LVM_GETNEXTITEM.into(),
 			wparam: self.initial_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.relationship.raw() as _,
 		}
@@ -1214,7 +1214,7 @@ impl<'a> MsgSend for LvmGetNextItemIndex<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETNEXTITEMINDEX.into(),
+			msg_id: co::WM::LVM_GETNEXTITEMINDEX.into(),
 			wparam: self.initial_item as *mut _ as _,
 			lparam: self.relationship.raw() as _,
 		}
@@ -1238,7 +1238,7 @@ impl<'a> MsgSend for LvmGetNumberOfWorkAreas<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETNUMBEROFWORKAREAS.into(),
+			msg_id: co::WM::LVM_GETNUMBEROFWORKAREAS.into(),
 			wparam: 0,
 			lparam: self.num as *mut _ as _,
 		}
@@ -1262,7 +1262,7 @@ impl<'a> MsgSend for LvmGetOrigin<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETORIGIN.into(),
+			msg_id: co::WM::LVM_GETORIGIN.into(),
 			wparam: 0,
 			lparam: self.origin as *mut _ as _,
 		}
@@ -1284,7 +1284,7 @@ impl MsgSend for LvmGetOutlineColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETOUTLINECOLOR.into(),
+			msg_id: co::WM::LVM_GETOUTLINECOLOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1306,7 +1306,7 @@ impl MsgSend for LvmGetSelectedColumn {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETSELECTEDCOLUMN.into(),
+			msg_id: co::WM::LVM_GETSELECTEDCOLUMN.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1328,7 +1328,7 @@ impl MsgSend for LvmGetSelectedCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETSELECTEDCOUNT.into(),
+			msg_id: co::WM::LVM_GETSELECTEDCOUNT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1350,7 +1350,7 @@ impl MsgSend for LvmGetSelectionMark {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETSELECTIONMARK.into(),
+			msg_id: co::WM::LVM_GETSELECTIONMARK.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1374,7 +1374,7 @@ impl MsgSend for LvmGetStringWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETSTRINGWIDTH.into(),
+			msg_id: co::WM::LVM_GETSTRINGWIDTH.into(),
 			wparam: 0,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -1404,7 +1404,7 @@ impl<'a> MsgSend for LvmGetSubItemRect<'a> {
 		self.rect.top = self.subitem_index as _;
 
 		Wm {
-			msg_id: co::LVM::GETSUBITEMRECT.into(),
+			msg_id: co::WM::LVM_GETSUBITEMRECT.into(),
 			wparam: self.item_index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -1426,7 +1426,7 @@ impl MsgSend for LvmGetTextBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETTEXTBKCOLOR.into(),
+			msg_id: co::WM::LVM_GETTEXTBKCOLOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1448,7 +1448,7 @@ impl MsgSend for LvmGetTextColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETTEXTCOLOR.into(),
+			msg_id: co::WM::LVM_GETTEXTCOLOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1472,7 +1472,7 @@ impl<'a, 'b> MsgSend for LvmGetTileInfo<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETTILEINFO.into(),
+			msg_id: co::WM::LVM_GETTILEINFO.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -1496,7 +1496,7 @@ impl<'a> MsgSend for LvmGetTileViewInfo<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETTILEVIEWINFO.into(),
+			msg_id: co::WM::LVM_GETTILEVIEWINFO.into(),
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -1518,7 +1518,7 @@ impl MsgSend for LvmGetTooltips {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETTOOLTIPS.into(),
+			msg_id: co::WM::LVM_GETTOOLTIPS.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1543,7 +1543,7 @@ impl MsgSend for LvmGetTopIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETTOPINDEX.into(),
+			msg_id: co::WM::LVM_GETTOPINDEX.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1565,7 +1565,7 @@ impl MsgSend for LvmGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETUNICODEFORMAT.into(),
+			msg_id: co::WM::LVM_GETUNICODEFORMAT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1587,7 +1587,7 @@ impl MsgSend for LvmGetView {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETVIEW.into(),
+			msg_id: co::WM::LVM_GETVIEW.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1611,7 +1611,7 @@ impl<'a> MsgSend for LvmGetViewRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETVIEWRECT.into(),
+			msg_id: co::WM::LVM_GETVIEWRECT.into(),
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -1635,7 +1635,7 @@ impl<'a> MsgSend for LvmGetWorkAreas<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::GETWORKAREAS.into(),
+			msg_id: co::WM::LVM_GETWORKAREAS.into(),
 			wparam: self.rects.len() as _,
 			lparam: self.rects.as_mut_ptr() as _,
 		}
@@ -1659,7 +1659,7 @@ impl MsgSend for LvmHasGroup {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::HASGROUP.into(),
+			msg_id: co::WM::LVM_HASGROUP.into(),
 			wparam: self.id as _,
 			lparam: 0,
 		}
@@ -1683,7 +1683,7 @@ impl<'a> MsgSend for LvmHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::HITTEST.into(),
+			msg_id: co::WM::LVM_HITTEST.into(),
 			wparam: -1 as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -1708,7 +1708,7 @@ impl<'a, 'b> MsgSend for LvmInsertColumn<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::INSERTCOLUMN.into(),
+			msg_id: co::WM::LVM_INSERTCOLUMN.into(),
 			wparam: self.index as _,
 			lparam: self.column as *const _ as _,
 		}
@@ -1732,7 +1732,7 @@ impl<'a, 'b, 'c, 'd, 'e, 'f, 'g, 'h> MsgSend for LvmInsertGroup<'a, 'b, 'c, 'd, 
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::INSERTGROUP.into(),
+			msg_id: co::WM::LVM_INSERTGROUP.into(),
 			wparam: 0,
 			lparam: self.group as *const _ as _,
 		}
@@ -1758,7 +1758,7 @@ impl<'a, 'b, 'c, 'd, 'e, 'f, 'g, 'h> MsgSend
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::INSERTGROUPSORTED.into(),
+			msg_id: co::WM::LVM_INSERTGROUPSORTED.into(),
 			wparam: 0,
 			lparam: self.group as *const _ as _,
 		}
@@ -1782,7 +1782,7 @@ impl<'a, 'b> MsgSend for LvmInsertItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::INSERTITEM.into(),
+			msg_id: co::WM::LVM_INSERTITEM.into(),
 			wparam: 0,
 			lparam: self.item as *const _ as _,
 		}
@@ -1807,7 +1807,7 @@ impl<'a, 'b> MsgSend for LvmInsertMarkHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::INSERTMARKHITTEST.into(),
+			msg_id: co::WM::LVM_INSERTMARKHITTEST.into(),
 			wparam: &self.point as *const _ as _,
 			lparam: self.insert_mark as *const _ as _,
 		}
@@ -1829,7 +1829,7 @@ impl MsgSend for LvmIsGroupViewEnabled {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::ISGROUPVIEWENABLED.into(),
+			msg_id: co::WM::LVM_ISGROUPVIEWENABLED.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1853,7 +1853,7 @@ impl MsgSend for LvmIsItemVisible {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::ISITEMVISIBLE.into(),
+			msg_id: co::WM::LVM_ISITEMVISIBLE.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -1877,7 +1877,7 @@ impl MsgSend for LvmMapIdToIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::MAPIDTOINDEX.into(),
+			msg_id: co::WM::LVM_MAPIDTOINDEX.into(),
 			wparam: self.id as _,
 			lparam: 0,
 		}
@@ -1901,7 +1901,7 @@ impl MsgSend for LvmMapIndexToId {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::MAPINDEXTOID.into(),
+			msg_id: co::WM::LVM_MAPINDEXTOID.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -1926,14 +1926,14 @@ impl MsgSend for LvmRedrawItems {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::REDRAWITEMS.into(),
+			msg_id: co::WM::LVM_REDRAWITEMS.into(),
 			wparam: self.first_index as _,
 			lparam: self.last_index as _,
 		}
 	}
 }
 
-pub_struct_msg_empty! { LvmRemoveAllGroups: co::LVM::REMOVEALLGROUPS.into();
+pub_struct_msg_empty! { LvmRemoveAllGroups: co::WM::LVM_REMOVEALLGROUPS.into();
 	/// [`LVM_REMOVEALLGROUPS`](https://learn.microsoft.com/en-us/windows/win32/controls/lvm-removeallgroups)
 	/// message, which has no parameters.
 	///
@@ -1957,7 +1957,7 @@ impl MsgSend for LvmRemoveGroup {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::REMOVEGROUP.into(),
+			msg_id: co::WM::LVM_REMOVEGROUP.into(),
 			wparam: self.id as _,
 			lparam: 0,
 		}
@@ -1982,7 +1982,7 @@ impl MsgSend for LvmScroll {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SCROLL.into(),
+			msg_id: co::WM::LVM_SCROLL.into(),
 			wparam: self.horizontal as _,
 			lparam: self.vertical as _,
 		}
@@ -2006,7 +2006,7 @@ impl MsgSend for LvmSetBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETBKCOLOR.into(),
+			msg_id: co::WM::LVM_SETBKCOLOR.into(),
 			wparam: 0,
 			lparam: self.color.map_or(co::CLR::NONE.raw(), |c| c.raw()) as _,
 		}
@@ -2030,7 +2030,7 @@ impl<'a, 'b> MsgSend for LvmSetBkImage<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETBKIMAGE.into(),
+			msg_id: co::WM::LVM_SETBKIMAGE.into(),
 			wparam: 0,
 			lparam: self.lvbkimage as *const _ as _,
 		}
@@ -2054,7 +2054,7 @@ impl MsgSend for LvmSetCallbackMask {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETCALLBACKMASK.into(),
+			msg_id: co::WM::LVM_SETCALLBACKMASK.into(),
 			wparam: self.mask.raw() as _,
 			lparam: 0,
 		}
@@ -2079,7 +2079,7 @@ impl<'a, 'b> MsgSend for LvmSetColumn<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETCOLUMN.into(),
+			msg_id: co::WM::LVM_SETCOLUMN.into(),
 			wparam: self.index as _,
 			lparam: self.lvcolumn as *const _ as _,
 		}
@@ -2103,7 +2103,7 @@ impl<'a> MsgSend for LvmSetColumnOrderArray<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETCOLUMNORDERARRAY.into(),
+			msg_id: co::WM::LVM_SETCOLUMNORDERARRAY.into(),
 			wparam: self.order.len() as _,
 			lparam: vec_ptr(self.order) as _,
 		}
@@ -2128,7 +2128,7 @@ impl MsgSend for LvmSetColumnWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETCOLUMNWIDTH.into(),
+			msg_id: co::WM::LVM_SETCOLUMNWIDTH.into(),
 			wparam: self.index as _,
 			lparam: self.width as _,
 		}
@@ -2153,7 +2153,7 @@ impl MsgSend for LvmSetExtendedListViewStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETEXTENDEDLISTVIEWSTYLE.into(),
+			msg_id: co::WM::LVM_SETEXTENDEDLISTVIEWSTYLE.into(),
 			wparam: self.style.raw() as _,
 			lparam: self.mask.raw() as _,
 		}
@@ -2178,7 +2178,7 @@ impl<'a, 'b, 'c, 'd, 'e, 'f, 'g, 'h> MsgSend for LvmSetGroupInfo<'a, 'b, 'c, 'd,
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETGROUPINFO.into(),
+			msg_id: co::WM::LVM_SETGROUPINFO.into(),
 			wparam: self.id as _,
 			lparam: self.info as *const _ as _,
 		}
@@ -2202,7 +2202,7 @@ impl<'a> MsgSend for LvmSetGroupMetrics<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETGROUPMETRICS.into(),
+			msg_id: co::WM::LVM_SETGROUPMETRICS.into(),
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -2226,7 +2226,7 @@ impl<'a> MsgSend for LvmSetHotCursor<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETHOTCURSOR.into(),
+			msg_id: co::WM::LVM_SETHOTCURSOR.into(),
 			wparam: 0,
 			lparam: self.hcursor.map_or(0, |h| h.ptr() as _),
 		}
@@ -2250,7 +2250,7 @@ impl MsgSend for LvmSetHotItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETHOTITEM.into(),
+			msg_id: co::WM::LVM_SETHOTITEM.into(),
 			wparam: self.index.unwrap_or(0) as _,
 			lparam: 0,
 		}
@@ -2274,7 +2274,7 @@ impl MsgSend for LvmSetHoverTime {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETHOVERTIME.into(),
+			msg_id: co::WM::LVM_SETHOVERTIME.into(),
 			wparam: self.ms.map_or(-1, |ms| ms as i32) as _,
 			lparam: 0,
 		}
@@ -2298,7 +2298,7 @@ impl MsgSend for LvmSetIconSpacing {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETICONSPACING.into(),
+			msg_id: co::WM::LVM_SETICONSPACING.into(),
 			wparam: 0,
 			lparam: u32::from(self.size) as _,
 		}
@@ -2323,7 +2323,7 @@ impl MsgSend for LvmSetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETIMAGELIST.into(),
+			msg_id: co::WM::LVM_SETIMAGELIST.into(),
 			wparam: self.kind.raw() as _,
 			lparam: self.himagelist.as_ref().map_or(0, |h| h.ptr() as _),
 		}
@@ -2347,7 +2347,7 @@ impl<'a, 'b> MsgSend for LvmSetInfoTip<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETINFOTIP.into(),
+			msg_id: co::WM::LVM_SETINFOTIP.into(),
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -2371,7 +2371,7 @@ impl<'a> MsgSend for LvmSetInsertMark<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETINSERTMARK.into(),
+			msg_id: co::WM::LVM_SETINSERTMARK.into(),
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -2395,7 +2395,7 @@ impl MsgSend for LvmSetInsertMarkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETINSERTMARKCOLOR.into(),
+			msg_id: co::WM::LVM_SETINSERTMARKCOLOR.into(),
 			wparam: 0,
 			lparam: u32::from(self.color) as _,
 		}
@@ -2419,7 +2419,7 @@ impl<'a, 'b> MsgSend for LvmSetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETITEM.into(),
+			msg_id: co::WM::LVM_SETITEM.into(),
 			wparam: 0,
 			lparam: self.lvitem as *const _ as _,
 		}
@@ -2444,7 +2444,7 @@ impl MsgSend for LvmSetItemCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETITEMCOUNT.into(),
+			msg_id: co::WM::LVM_SETITEMCOUNT.into(),
 			wparam: self.count as _,
 			lparam: self.behavior.unwrap_or_default().raw() as _,
 		}
@@ -2469,7 +2469,7 @@ impl<'a, 'b, 'c> MsgSend for LvmSetItemIndexState<'a, 'b, 'c> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETITEMINDEXSTATE.into(),
+			msg_id: co::WM::LVM_SETITEMINDEXSTATE.into(),
 			wparam: self.lvitemindex as *const _ as _,
 			lparam: self.lvitem as *const _ as _,
 		}
@@ -2494,7 +2494,7 @@ impl MsgSend for LvmSetItemPosition {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETITEMPOSITION.into(),
+			msg_id: co::WM::LVM_SETITEMPOSITION.into(),
 			wparam: self.index as _,
 			lparam: u32::from(self.position) as _,
 		}
@@ -2519,7 +2519,7 @@ impl MsgSend for LvmSetItemPosition32 {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETITEMPOSITION32.into(),
+			msg_id: co::WM::LVM_SETITEMPOSITION32.into(),
 			wparam: self.index as _,
 			lparam: &self.position as *const _ as _,
 		}
@@ -2544,7 +2544,7 @@ impl<'a, 'b> MsgSend for LvmSetItemState<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETITEMSTATE.into(),
+			msg_id: co::WM::LVM_SETITEMSTATE.into(),
 			wparam: self.index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.lvitem as *const _ as _,
 		}
@@ -2569,7 +2569,7 @@ impl<'a, 'b> MsgSend for LvmSetItemText<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETITEMTEXT.into(),
+			msg_id: co::WM::LVM_SETITEMTEXT.into(),
 			wparam: self.index as _,
 			lparam: self.lvitem as *const _ as _,
 		}
@@ -2593,7 +2593,7 @@ impl MsgSend for LvmSetOutlineColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETOUTLINECOLOR.into(),
+			msg_id: co::WM::LVM_SETOUTLINECOLOR.into(),
 			wparam: 0,
 			lparam: u32::from(self.color) as _,
 		}
@@ -2617,7 +2617,7 @@ impl MsgSend for LvmSetSelectedColumn {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETSELECTEDCOLUMN.into(),
+			msg_id: co::WM::LVM_SETSELECTEDCOLUMN.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -2641,7 +2641,7 @@ impl MsgSend for LvmSetSelectionMark {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETSELECTIONMARK.into(),
+			msg_id: co::WM::LVM_SETSELECTIONMARK.into(),
 			wparam: 0,
 			lparam: self.index.map_or(-1, |idx| idx as i32) as _,
 		}
@@ -2665,7 +2665,7 @@ impl MsgSend for LvmSetTextBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETTEXTBKCOLOR.into(),
+			msg_id: co::WM::LVM_SETTEXTBKCOLOR.into(),
 			wparam: 0,
 			lparam: self.color.map_or(co::CLR::NONE.raw(), |c| c.raw()) as _,
 		}
@@ -2689,7 +2689,7 @@ impl MsgSend for LvmSetTextColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETTEXTCOLOR.into(),
+			msg_id: co::WM::LVM_SETTEXTCOLOR.into(),
 			wparam: 0,
 			lparam: self.color.map_or(co::CLR::NONE.raw(), |c| c.raw()) as _,
 		}
@@ -2713,7 +2713,7 @@ impl<'a, 'b> MsgSend for LvmSetTileInfo<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETTILEINFO.into(),
+			msg_id: co::WM::LVM_SETTILEINFO.into(),
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -2737,7 +2737,7 @@ impl<'a> MsgSend for LvmSetTileViewInfo<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETTILEVIEWINFO.into(),
+			msg_id: co::WM::LVM_SETTILEVIEWINFO.into(),
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -2761,7 +2761,7 @@ impl<'a> MsgSend for LvmSetTooltips<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETTOOLTIPS.into(),
+			msg_id: co::WM::LVM_SETTOOLTIPS.into(),
 			wparam: self.htooltips.map_or(0, |h| h.ptr() as _),
 			lparam: 0,
 		}
@@ -2785,7 +2785,7 @@ impl MsgSend for LvmSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETUNICODEFORMAT.into(),
+			msg_id: co::WM::LVM_SETUNICODEFORMAT.into(),
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}
@@ -2809,7 +2809,7 @@ impl MsgSend for LvmSetView {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETVIEW.into(),
+			msg_id: co::WM::LVM_SETVIEW.into(),
 			wparam: self.view.raw() as _,
 			lparam: 0,
 		}
@@ -2833,7 +2833,7 @@ impl<'a> MsgSend for LvmSetWorkAreas<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SETWORKAREAS.into(),
+			msg_id: co::WM::LVM_SETWORKAREAS.into(),
 			wparam: self.rects.map_or(0, |r| r.len() as _),
 			lparam: self.rects.map_or(0, |r| vec_ptr(r) as _),
 		}
@@ -2858,7 +2858,7 @@ impl MsgSend for LvmSortGroups {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SORTGROUPS.into(),
+			msg_id: co::WM::LVM_SORTGROUPS.into(),
 			wparam: self.callback.map_or(0, |cb| cb as _),
 			lparam: self.param.unwrap_or(0),
 		}
@@ -2883,7 +2883,7 @@ impl MsgSend for LvmSortItems {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SORTITEMS.into(),
+			msg_id: co::WM::LVM_SORTITEMS.into(),
 			wparam: self.param as _,
 			lparam: self.callback as _,
 		}
@@ -2908,7 +2908,7 @@ impl MsgSend for LvmSortItemsEx {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SORTITEMSEX.into(),
+			msg_id: co::WM::LVM_SORTITEMSEX.into(),
 			wparam: self.param as _,
 			lparam: self.callback as _,
 		}
@@ -2932,7 +2932,7 @@ impl<'a> MsgSend for LvmSubItemHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::SUBITEMHITTEST.into(),
+			msg_id: co::WM::LVM_SUBITEMHITTEST.into(),
 			wparam: -1 as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -2956,7 +2956,7 @@ impl MsgSend for LvmUpdate {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::LVM::UPDATE.into(),
+			msg_id: co::WM::LVM_UPDATE.into(),
 			wparam: self.index as _,
 			lparam: 0,
 		}

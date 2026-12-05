@@ -24,7 +24,7 @@ impl<'a> MsgSend for CbGetCueBanner<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::CB::GETCUEBANNER.into(),
+			msg_id: co::WM::CB_GETCUEBANNER.into(),
 			wparam: unsafe { self.buffer.as_mut_ptr() } as _,
 			lparam: self.buffer.buf_len() as _,
 		}
@@ -46,7 +46,7 @@ impl MsgSend for CbGetMinVisible {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::CB::GETMINVISIBLE.into(),
+			msg_id: co::WM::CB_GETMINVISIBLE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -73,7 +73,7 @@ impl MsgSend for CbSetCueBanner {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::CB::SETCUEBANNER.into(),
+			msg_id: co::WM::CB_SETCUEBANNER.into(),
 			wparam: 0,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -97,7 +97,7 @@ impl MsgSend for CbSetMinVisible {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::CB::SETMINVISIBLE.into(),
+			msg_id: co::WM::CB_SETMINVISIBLE.into(),
 			wparam: self.num_items as _,
 			lparam: 0,
 		}

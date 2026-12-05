@@ -22,7 +22,7 @@ impl MsgSend for PbmDeltaPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::DELTAPOS.into(),
+			msg_id: co::WM::PBM_DELTAPOS.into(),
 			wparam: self.advance_amount as _,
 			lparam: 0,
 		}
@@ -47,7 +47,7 @@ impl MsgSend for PbmGetBarColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::GETBARCOLOR.into(),
+			msg_id: co::WM::PBM_GETBARCOLOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -72,7 +72,7 @@ impl MsgSend for PbmGetBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::GETBKCOLOR.into(),
+			msg_id: co::WM::PBM_GETBKCOLOR.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -94,7 +94,7 @@ impl MsgSend for PbmGetPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::GETPOS.into(),
+			msg_id: co::WM::PBM_GETPOS.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -119,7 +119,7 @@ impl<'a> MsgSend for PbmGetRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::GETRANGE.into(),
+			msg_id: co::WM::PBM_GETRANGE.into(),
 			wparam: self.return_low as _,
 			lparam: self.ranges.as_mut().map_or(0, |r| r as *mut _ as _),
 		}
@@ -141,7 +141,7 @@ impl MsgSend for PbmGetState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::GETSTATE.into(),
+			msg_id: co::WM::PBM_GETSTATE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -163,7 +163,7 @@ impl MsgSend for PbmGetStep {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETSTEP.into(),
+			msg_id: co::WM::PBM_SETSTEP.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -190,7 +190,7 @@ impl MsgSend for PbmSetBarColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETBARCOLOR.into(),
+			msg_id: co::WM::PBM_SETBARCOLOR.into(),
 			wparam: self.color.map_or(CLR_DEFAULT, |color| color.into()) as _,
 			lparam: 0,
 		}
@@ -217,7 +217,7 @@ impl MsgSend for PbmSetBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETBKCOLOR.into(),
+			msg_id: co::WM::PBM_SETBKCOLOR.into(),
 			wparam: self.color.map_or(CLR_DEFAULT, |color| color.into()) as _,
 			lparam: 0,
 		}
@@ -242,7 +242,7 @@ impl MsgSend for PbmSetMarquee {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETMARQUEE.into(),
+			msg_id: co::WM::PBM_SETMARQUEE.into(),
 			wparam: self.turn_on as _,
 			lparam: self.time_ms.unwrap_or(0) as _,
 		}
@@ -266,7 +266,7 @@ impl MsgSend for PbmSetPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETPOS.into(),
+			msg_id: co::WM::PBM_SETPOS.into(),
 			wparam: self.position as _,
 			lparam: 0,
 		}
@@ -291,7 +291,7 @@ impl MsgSend for PbmSetRange {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETRANGE.into(),
+			msg_id: co::WM::PBM_SETRANGE.into(),
 			wparam: 0,
 			lparam: MAKEDWORD(self.min, self.max) as _,
 		}
@@ -316,7 +316,7 @@ impl MsgSend for PbmSetRange32 {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETRANGE32.into(),
+			msg_id: co::WM::PBM_SETRANGE32.into(),
 			wparam: self.min as _,
 			lparam: self.max as _,
 		}
@@ -340,7 +340,7 @@ impl MsgSend for PbmSetState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETSTATE.into(),
+			msg_id: co::WM::PBM_SETSTATE.into(),
 			wparam: self.state.raw() as _,
 			lparam: 0,
 		}
@@ -364,7 +364,7 @@ impl MsgSend for PbmSetStep {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::SETSTEP.into(),
+			msg_id: co::WM::PBM_SETSTEP.into(),
 			wparam: self.step as _,
 			lparam: 0,
 		}
@@ -386,7 +386,7 @@ impl MsgSend for PbmStepIt {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::PBM::STEPIT.into(),
+			msg_id: co::WM::PBM_STEPIT.into(),
 			wparam: 0,
 			lparam: 0,
 		}

@@ -22,7 +22,7 @@ impl<'a> MsgSend for UdmGetAccel<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETACCEL.into(),
+			msg_id: co::WM::UDM_GETACCEL.into(),
 			wparam: self.info.len(),
 			lparam: self.info.as_mut_ptr() as _,
 		}
@@ -44,7 +44,7 @@ impl MsgSend for UdmGetBase {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETBASE.into(),
+			msg_id: co::WM::UDM_GETBASE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -66,7 +66,7 @@ impl MsgSend for UdmGetBuddy {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETBUDDY.into(),
+			msg_id: co::WM::UDM_GETBUDDY.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -91,7 +91,7 @@ impl MsgSend for UdmGetPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETPOS.into(),
+			msg_id: co::WM::UDM_GETPOS.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -115,7 +115,7 @@ impl<'a> MsgSend for UdmGetPos32<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETPOS32.into(),
+			msg_id: co::WM::UDM_GETPOS32.into(),
 			wparam: 0,
 			lparam: self.success_flag.as_mut().map_or(0, |f| f as *mut _ as _),
 		}
@@ -137,7 +137,7 @@ impl MsgSend for UdmGetRange {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETRANGE.into(),
+			msg_id: co::WM::UDM_GETRANGE.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -162,7 +162,7 @@ impl<'a, 'b> MsgSend for UdmGetRange32<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETRANGE32.into(),
+			msg_id: co::WM::UDM_GETRANGE32.into(),
 			wparam: self.min as *mut _ as _,
 			lparam: self.max as *mut _ as _,
 		}
@@ -184,7 +184,7 @@ impl MsgSend for UdmGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::GETUNICODEFORMAT.into(),
+			msg_id: co::WM::UDM_GETUNICODEFORMAT.into(),
 			wparam: 0,
 			lparam: 0,
 		}
@@ -208,7 +208,7 @@ impl<'a> MsgSend for UdmSetAccel<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETACCEL.into(),
+			msg_id: co::WM::UDM_SETACCEL.into(),
 			wparam: self.info.len(),
 			lparam: vec_ptr(self.info) as _,
 		}
@@ -232,7 +232,7 @@ impl MsgSend for UdmSetBase {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETBASE.into(),
+			msg_id: co::WM::UDM_SETBASE.into(),
 			wparam: self.base as _,
 			lparam: 0,
 		}
@@ -256,7 +256,7 @@ impl<'a> MsgSend for UdmSetBuddy<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETBUDDY.into(),
+			msg_id: co::WM::UDM_SETBUDDY.into(),
 			wparam: self.hbuddy.ptr() as _,
 			lparam: 0,
 		}
@@ -280,7 +280,7 @@ impl MsgSend for UdmSetPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETPOS.into(),
+			msg_id: co::WM::UDM_SETPOS.into(),
 			wparam: 0,
 			lparam: self.pos as _,
 		}
@@ -304,7 +304,7 @@ impl MsgSend for UdmSetPos32 {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETPOS32.into(),
+			msg_id: co::WM::UDM_SETPOS32.into(),
 			wparam: 0,
 			lparam: self.pos as _,
 		}
@@ -329,7 +329,7 @@ impl MsgSend for UdmSetRange {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETRANGE.into(),
+			msg_id: co::WM::UDM_SETRANGE.into(),
 			wparam: 0,
 			lparam: MAKEDWORD(self.max as _, self.min as _) as _,
 		}
@@ -354,7 +354,7 @@ impl MsgSend for UdmSetRange32 {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETRANGE32.into(),
+			msg_id: co::WM::UDM_SETRANGE32.into(),
 			wparam: self.min as _,
 			lparam: self.max as _,
 		}
@@ -378,7 +378,7 @@ impl MsgSend for UdmSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::UDM::SETUNICODEFORMAT.into(),
+			msg_id: co::WM::UDM_SETUNICODEFORMAT.into(),
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}
