@@ -22,7 +22,7 @@ impl<'a> MsgSend for TcmAdjustRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_ADJUSTRECT.into(),
+			msg_id: co::WM::TCM_ADJUSTRECT,
 			wparam: self.display_rect as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -44,7 +44,7 @@ impl MsgSend for TcmDeleteAllItems {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_DELETEALLITEMS.into(),
+			msg_id: co::WM::TCM_DELETEALLITEMS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -68,7 +68,7 @@ impl MsgSend for TcmDeleteItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_DELETEITEM.into(),
+			msg_id: co::WM::TCM_DELETEITEM,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -92,7 +92,7 @@ impl MsgSend for TcmDeselectAll {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_DESELECTALL.into(),
+			msg_id: co::WM::TCM_DESELECTALL,
 			wparam: self.except_current as _,
 			lparam: 0,
 		}
@@ -114,7 +114,7 @@ impl MsgSend for TcmGetCurFocus {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETCURFOCUS.into(),
+			msg_id: co::WM::TCM_GETCURFOCUS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -136,7 +136,7 @@ impl MsgSend for TcmGetCurSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETCURSEL.into(),
+			msg_id: co::WM::TCM_GETCURSEL,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -158,7 +158,7 @@ impl MsgSend for TcmGetExtendedStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETEXTENDEDSTYLE.into(),
+			msg_id: co::WM::TCM_GETEXTENDEDSTYLE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -180,7 +180,7 @@ impl MsgSend for TcmGetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETIMAGELIST.into(),
+			msg_id: co::WM::TCM_GETIMAGELIST,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -205,7 +205,7 @@ impl<'a, 'b> MsgSend for TcmGetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETITEM.into(),
+			msg_id: co::WM::TCM_GETITEM,
 			wparam: self.index as _,
 			lparam: self.item as *mut _ as _,
 		}
@@ -227,7 +227,7 @@ impl MsgSend for TcmGetItemCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETITEMCOUNT.into(),
+			msg_id: co::WM::TCM_GETITEMCOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -252,7 +252,7 @@ impl<'a> MsgSend for TcmGetItemRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETITEMRECT.into(),
+			msg_id: co::WM::TCM_GETITEMRECT,
 			wparam: self.index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -274,7 +274,7 @@ impl MsgSend for TcmGetRowCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETROWCOUNT.into(),
+			msg_id: co::WM::TCM_GETROWCOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -296,7 +296,7 @@ impl MsgSend for TcmGetTooltips {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETTOOLTIPS.into(),
+			msg_id: co::WM::TCM_GETTOOLTIPS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -318,7 +318,7 @@ impl MsgSend for TcmGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_GETUNICODEFORMAT.into(),
+			msg_id: co::WM::TCM_GETUNICODEFORMAT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -343,7 +343,7 @@ impl MsgSend for TcmHighlightItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_HIGHLIGHTITEM.into(),
+			msg_id: co::WM::TCM_HIGHLIGHTITEM,
 			wparam: self.index as _,
 			lparam: MAKEDWORD(self.highlight as _, 0) as _,
 		}
@@ -367,7 +367,7 @@ impl<'a> MsgSend for TcmHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_HITTEST.into(),
+			msg_id: co::WM::TCM_HITTEST,
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -392,7 +392,7 @@ impl<'a, 'b> MsgSend for TcmInsertItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_INSERTITEM.into(),
+			msg_id: co::WM::TCM_INSERTITEM,
 			wparam: self.index as _,
 			lparam: self.item as *const _ as _,
 		}
@@ -416,7 +416,7 @@ impl MsgSend for TcmRemoveImage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_REMOVEIMAGE.into(),
+			msg_id: co::WM::TCM_REMOVEIMAGE,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -440,7 +440,7 @@ impl MsgSend for TcmSetCurFocus {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETCURFOCUS.into(),
+			msg_id: co::WM::TCM_SETCURFOCUS,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -464,7 +464,7 @@ impl MsgSend for TcmSetCurSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETCURSEL.into(),
+			msg_id: co::WM::TCM_SETCURSEL,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -489,7 +489,7 @@ impl MsgSend for TcmSetExtendedStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETEXTENDEDSTYLE.into(),
+			msg_id: co::WM::TCM_SETEXTENDEDSTYLE,
 			wparam: self.mask.raw() as _,
 			lparam: self.style.raw() as _,
 		}
@@ -513,7 +513,7 @@ impl MsgSend for TcmSetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETIMAGELIST.into(),
+			msg_id: co::WM::TCM_SETIMAGELIST,
 			wparam: 0,
 			lparam: self.himagelist.as_ref().map_or(0, |h| h.ptr() as _),
 		}
@@ -538,7 +538,7 @@ impl<'a, 'b> MsgSend for TcmSetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETITEM.into(),
+			msg_id: co::WM::TCM_SETITEM,
 			wparam: self.index as _,
 			lparam: self.item as *const _ as _,
 		}
@@ -562,7 +562,7 @@ impl MsgSend for TcmSetItemExtra {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETITEMEXTRA.into(),
+			msg_id: co::WM::TCM_SETITEMEXTRA,
 			wparam: self.num_bytes as _,
 			lparam: 0,
 		}
@@ -587,7 +587,7 @@ impl MsgSend for TcmSetItemSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETITEMSIZE.into(),
+			msg_id: co::WM::TCM_SETITEMSIZE,
 			wparam: 0,
 			lparam: MAKEDWORD(self.width, self.height) as _,
 		}
@@ -611,7 +611,7 @@ impl MsgSend for TcmSetMinTabWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETMINTABWIDTH.into(),
+			msg_id: co::WM::TCM_SETMINTABWIDTH,
 			wparam: 0,
 			lparam: self.min_width.map_or(-1, |w| w as _),
 		}
@@ -636,7 +636,7 @@ impl MsgSend for TcmSetPadding {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETPADDING.into(),
+			msg_id: co::WM::TCM_SETPADDING,
 			wparam: 0,
 			lparam: MAKEDWORD(self.horizontal, self.vertical) as _,
 		}
@@ -660,7 +660,7 @@ impl<'a> MsgSend for TcmSetTooltips<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETTOOLTIPS.into(),
+			msg_id: co::WM::TCM_SETTOOLTIPS,
 			wparam: self.htooltips.map_or(0, |h| h.ptr() as _),
 			lparam: 0,
 		}
@@ -684,7 +684,7 @@ impl MsgSend for TcmSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TCM_SETUNICODEFORMAT.into(),
+			msg_id: co::WM::TCM_SETUNICODEFORMAT,
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}

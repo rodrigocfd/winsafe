@@ -24,7 +24,7 @@ impl<'a> MsgSend for EmGetCueBanner<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::EM_GETCUEBANNER.into(),
+			msg_id: co::WM::EM_GETCUEBANNER,
 			wparam: unsafe { self.buffer.as_mut_ptr() } as _,
 			lparam: self.buffer.buf_len() as _,
 		}
@@ -46,7 +46,7 @@ impl MsgSend for EmHideBalloonTip {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::EM_HIDEBALLOONTIP.into(),
+			msg_id: co::WM::EM_HIDEBALLOONTIP,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -71,7 +71,7 @@ impl MsgSend for EmSetCueBanner {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::EM_SETCUEBANNER.into(),
+			msg_id: co::WM::EM_SETCUEBANNER,
 			wparam: self.show_even_with_focus as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -95,7 +95,7 @@ impl<'a, 'b, 'c> MsgSend for EmShowBalloonTip<'a, 'b, 'c> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::EM_SHOWBALLOONTIP.into(),
+			msg_id: co::WM::EM_SHOWBALLOONTIP,
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}

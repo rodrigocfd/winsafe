@@ -6,7 +6,7 @@ use crate::msg::*;
 use crate::prelude::*;
 use crate::user::privs::*;
 
-pub_struct_msg_empty! { DtmCloseMonthCal: co::WM::DTM_CLOSEMONTHCAL.into();
+pub_struct_msg_empty! { DtmCloseMonthCal: co::WM::DTM_CLOSEMONTHCAL;
 	/// [`DTM_CLOSEMONTHCAL`](https://learn.microsoft.com/en-us/windows/win32/controls/dtm-closemonthcal)
 }
 
@@ -27,7 +27,7 @@ impl<'a> MsgSend for DtmGetDateTimePickerInfo<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETDATETIMEPICKERINFO.into(),
+			msg_id: co::WM::DTM_GETDATETIMEPICKERINFO,
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -51,7 +51,7 @@ impl<'a> MsgSend for DtmGetIdealSize<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETIDEALSIZE.into(),
+			msg_id: co::WM::DTM_GETIDEALSIZE,
 			wparam: 0,
 			lparam: self.size as *mut _ as _,
 		}
@@ -75,7 +75,7 @@ impl MsgSend for DtmGetMcColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETMCCOLOR.into(),
+			msg_id: co::WM::DTM_GETMCCOLOR,
 			wparam: self.color_index.raw() as _,
 			lparam: 0,
 		}
@@ -97,7 +97,7 @@ impl MsgSend for DtmGetMcStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETMCSTYLE.into(),
+			msg_id: co::WM::DTM_GETMCSTYLE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -119,7 +119,7 @@ impl MsgSend for DtmGetMonthCal {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETMONTHCAL.into(),
+			msg_id: co::WM::DTM_GETMONTHCAL,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -143,7 +143,7 @@ impl<'a> MsgSend for DtmGetRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETRANGE.into(),
+			msg_id: co::WM::DTM_GETRANGE,
 			wparam: 0,
 			lparam: self.system_times as *mut _ as _,
 		}
@@ -172,7 +172,7 @@ impl<'a> MsgSend for DtmGetSystemTime<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETSYSTEMTIME.into(),
+			msg_id: co::WM::DTM_GETSYSTEMTIME,
 			wparam: 0,
 			lparam: self.system_time as *mut _ as _,
 		}
@@ -196,7 +196,7 @@ impl MsgSend for DtmSetFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_SETFORMAT.into(),
+			msg_id: co::WM::DTM_SETFORMAT,
 			wparam: 0,
 			lparam: self.format_string.as_ref().map_or(0, |ws| ws.as_ptr() as _),
 		}
@@ -221,7 +221,7 @@ impl MsgSend for DtmSetMcColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_SETMCCOLOR.into(),
+			msg_id: co::WM::DTM_SETMCCOLOR,
 			wparam: self.color_index.raw() as _,
 			lparam: u32::from(self.color) as _,
 		}
@@ -245,7 +245,7 @@ impl MsgSend for DtmSetMcStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_SETMCSTYLE.into(),
+			msg_id: co::WM::DTM_SETMCSTYLE,
 			wparam: 0,
 			lparam: self.style.raw() as _,
 		}
@@ -270,7 +270,7 @@ impl<'a> MsgSend for DtmSetRange<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_SETRANGE.into(),
+			msg_id: co::WM::DTM_SETRANGE,
 			wparam: self.valid.raw() as _,
 			lparam: self.system_times as *mut _ as _,
 		}
@@ -294,7 +294,7 @@ impl<'a> MsgSend for DtmSetSystemTime<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_SETSYSTEMTIME.into(),
+			msg_id: co::WM::DTM_SETSYSTEMTIME,
 			wparam: self
 				.system_time
 				.map_or(co::GDT::NONE.raw(), |_| co::GDT::VALID.raw()) as _,

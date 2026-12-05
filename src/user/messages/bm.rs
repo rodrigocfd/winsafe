@@ -4,7 +4,7 @@ use crate::macros::*;
 use crate::msg::*;
 use crate::prelude::*;
 
-pub_struct_msg_empty! { BmClick: co::WM::BM_CLICK.into();
+pub_struct_msg_empty! { BmClick: co::WM::BM_CLICK;
 	/// [`BM_CLICK`](https://learn.microsoft.com/en-us/windows/win32/controls/bm-click)
 }
 
@@ -23,7 +23,7 @@ impl MsgSend for BmGetCheck {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_GETCHECK.into(),
+			msg_id: co::WM::BM_GETCHECK,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -51,7 +51,7 @@ impl MsgSend for BmGetImage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_GETIMAGE.into(),
+			msg_id: co::WM::BM_GETIMAGE,
 			wparam: self.img_type.raw() as _,
 			lparam: 0,
 		}
@@ -73,7 +73,7 @@ impl MsgSend for BmGetState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_GETSTATE.into(),
+			msg_id: co::WM::BM_GETSTATE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -97,7 +97,7 @@ impl MsgSend for BmSetCheck {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_SETCHECK.into(),
+			msg_id: co::WM::BM_SETCHECK,
 			wparam: self.state.raw() as _,
 			lparam: 0,
 		}
@@ -121,7 +121,7 @@ impl MsgSend for BmSetDontClick {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_SETDONTCLICK.into(),
+			msg_id: co::WM::BM_SETDONTCLICK,
 			wparam: self.dont_click as _,
 			lparam: 0,
 		}
@@ -152,7 +152,7 @@ impl MsgSend for BmSetImage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_SETIMAGE.into(),
+			msg_id: co::WM::BM_SETIMAGE,
 			wparam: match self.image {
 				BmpIcon::Bmp(_) => co::IMAGE_TYPE::BITMAP,
 				BmpIcon::Icon(_) => co::IMAGE_TYPE::ICON,
@@ -180,7 +180,7 @@ impl MsgSend for BmSetState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_SETSTATE.into(),
+			msg_id: co::WM::BM_SETSTATE,
 			wparam: self.highlight as _,
 			lparam: 0,
 		}
@@ -205,7 +205,7 @@ impl MsgSend for BmSetStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BM_SETSTYLE.into(),
+			msg_id: co::WM::BM_SETSTYLE,
 			wparam: self.style.raw() as _,
 			lparam: self.redraw as _,
 		}

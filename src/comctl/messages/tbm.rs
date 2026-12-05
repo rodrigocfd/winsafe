@@ -21,7 +21,7 @@ impl MsgSend for TbmClearSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_CLEARSEL.into(),
+			msg_id: co::WM::TRBM_CLEARSEL,
 			wparam: self.redraw as _,
 			lparam: 0,
 		}
@@ -45,7 +45,7 @@ impl MsgSend for TbmClearTics {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_CLEARTICS.into(),
+			msg_id: co::WM::TRBM_CLEARTICS,
 			wparam: self.redraw as _,
 			lparam: 0,
 		}
@@ -69,7 +69,7 @@ impl MsgSend for TbmGetBuddy {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETBUDDY.into(),
+			msg_id: co::WM::TRBM_GETBUDDY,
 			wparam: self.left_above as _,
 			lparam: 0,
 		}
@@ -93,7 +93,7 @@ impl<'a> MsgSend for TbmGetChannelRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETCHANNELRECT.into(),
+			msg_id: co::WM::TRBM_GETCHANNELRECT,
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -115,7 +115,7 @@ impl MsgSend for TbmGetLineSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETLINESIZE.into(),
+			msg_id: co::WM::TRBM_GETLINESIZE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -137,7 +137,7 @@ impl MsgSend for TbmGetNumTics {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETNUMTICS.into(),
+			msg_id: co::WM::TRBM_GETNUMTICS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -159,7 +159,7 @@ impl MsgSend for TbmGetPageSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETPAGESIZE.into(),
+			msg_id: co::WM::TRBM_GETPAGESIZE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -181,7 +181,7 @@ impl MsgSend for TbmGetPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETPOS.into(),
+			msg_id: co::WM::TRBM_GETPOS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -203,7 +203,7 @@ impl MsgSend for TbmGetRangeMax {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETRANGEMAX.into(),
+			msg_id: co::WM::TRBM_GETRANGEMAX,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -225,7 +225,7 @@ impl MsgSend for TbmGetRangeMin {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETRANGEMIN.into(),
+			msg_id: co::WM::TRBM_GETRANGEMIN,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -247,7 +247,7 @@ impl MsgSend for TbmGetSelEnd {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETSELEND.into(),
+			msg_id: co::WM::TRBM_GETSELEND,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -269,7 +269,7 @@ impl MsgSend for TbmGetSelStart {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETSELSTART.into(),
+			msg_id: co::WM::TRBM_GETSELSTART,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -291,7 +291,7 @@ impl MsgSend for TbmGetThumbLength {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETTHUMBLENGTH.into(),
+			msg_id: co::WM::TRBM_GETTHUMBLENGTH,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -315,7 +315,7 @@ impl<'a> MsgSend for TbmGetThumbRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETTHUMBRECT.into(),
+			msg_id: co::WM::TRBM_GETTHUMBRECT,
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -339,7 +339,7 @@ impl MsgSend for TbmGetTic {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETTIC.into(),
+			msg_id: co::WM::TRBM_GETTIC,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -363,7 +363,7 @@ impl MsgSend for TbmGetTicPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETTICPOS.into(),
+			msg_id: co::WM::TRBM_GETTICPOS,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -385,7 +385,7 @@ impl MsgSend for TbmGetTooltips {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETTOOLTIPS.into(),
+			msg_id: co::WM::TRBM_GETTOOLTIPS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -407,7 +407,7 @@ impl MsgSend for TbmGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_GETUNICODEFORMAT.into(),
+			msg_id: co::WM::TRBM_GETUNICODEFORMAT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -432,7 +432,7 @@ impl<'a> MsgSend for TbmSetBuddy<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETBUDDY.into(),
+			msg_id: co::WM::TRBM_SETBUDDY,
 			wparam: self.left_above as _,
 			lparam: self.hwnd_buddy.ptr() as _,
 		}
@@ -456,7 +456,7 @@ impl MsgSend for TbmSetLineSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETLINESIZE.into(),
+			msg_id: co::WM::TRBM_SETLINESIZE,
 			wparam: 0,
 			lparam: self.size as _,
 		}
@@ -480,7 +480,7 @@ impl MsgSend for TbmSetPageSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETPAGESIZE.into(),
+			msg_id: co::WM::TRBM_SETPAGESIZE,
 			wparam: 0,
 			lparam: self.page_size as _,
 		}
@@ -505,7 +505,7 @@ impl MsgSend for TbmSetPos {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETPOS.into(),
+			msg_id: co::WM::TRBM_SETPOS,
 			wparam: self.redraw as _,
 			lparam: self.pos as _,
 		}
@@ -529,7 +529,7 @@ impl MsgSend for TbmSetPosNotify {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETPOSNOTIFY.into(),
+			msg_id: co::WM::TRBM_SETPOSNOTIFY,
 			wparam: 0,
 			lparam: self.pos as _,
 		}
@@ -555,7 +555,7 @@ impl MsgSend for TbmSetRange {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETRANGE.into(),
+			msg_id: co::WM::TRBM_SETRANGE,
 			wparam: self.redraw as _,
 			lparam: MAKEDWORD(self.min_pos, self.max_pos) as _,
 		}
@@ -580,7 +580,7 @@ impl MsgSend for TbmSetRangeMax {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETRANGEMAX.into(),
+			msg_id: co::WM::TRBM_SETRANGEMAX,
 			wparam: self.redraw as _,
 			lparam: self.max as _,
 		}
@@ -605,7 +605,7 @@ impl MsgSend for TbmSetRangeMin {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETRANGEMIN.into(),
+			msg_id: co::WM::TRBM_SETRANGEMIN,
 			wparam: self.redraw as _,
 			lparam: self.min as _,
 		}
@@ -631,7 +631,7 @@ impl MsgSend for TbmSetSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETSEL.into(),
+			msg_id: co::WM::TRBM_SETSEL,
 			wparam: self.redraw as _,
 			lparam: MAKEDWORD(self.start_pos, self.end_pos) as _,
 		}
@@ -656,7 +656,7 @@ impl MsgSend for TbmSetSelEnd {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETSELEND.into(),
+			msg_id: co::WM::TRBM_SETSELEND,
 			wparam: self.redraw as _,
 			lparam: self.end as _,
 		}
@@ -681,7 +681,7 @@ impl MsgSend for TbmSetSelStart {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETSELSTART.into(),
+			msg_id: co::WM::TRBM_SETSELSTART,
 			wparam: self.redraw as _,
 			lparam: self.start as _,
 		}
@@ -705,7 +705,7 @@ impl MsgSend for TbmSetThumbLength {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETTHUMBLENGTH.into(),
+			msg_id: co::WM::TRBM_SETTHUMBLENGTH,
 			wparam: self.length as _,
 			lparam: 0,
 		}
@@ -729,7 +729,7 @@ impl MsgSend for TbmSetTic {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETTIC.into(),
+			msg_id: co::WM::TRBM_SETTIC,
 			wparam: 0,
 			lparam: self.pos as _,
 		}
@@ -753,7 +753,7 @@ impl MsgSend for TbmSetTicFreq {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETTICFREQ.into(),
+			msg_id: co::WM::TRBM_SETTICFREQ,
 			wparam: self.freq as _,
 			lparam: 0,
 		}
@@ -777,7 +777,7 @@ impl MsgSend for TbmSetTipSide {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETTIPSIDE.into(),
+			msg_id: co::WM::TRBM_SETTIPSIDE,
 			wparam: self.location.raw() as _,
 			lparam: 0,
 		}
@@ -801,7 +801,7 @@ impl<'a> MsgSend for TbmSetTooltips<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETTOOLTIPS.into(),
+			msg_id: co::WM::TRBM_SETTOOLTIPS,
 			wparam: self.htooltips.map_or(0, |h| h.ptr() as _),
 			lparam: 0,
 		}
@@ -825,7 +825,7 @@ impl MsgSend for TbmSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TRBM_SETUNICODEFORMAT.into(),
+			msg_id: co::WM::TRBM_SETUNICODEFORMAT,
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}

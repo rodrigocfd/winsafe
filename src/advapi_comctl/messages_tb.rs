@@ -21,7 +21,7 @@ impl<'a, 'b> MsgSend for TbSaveRestore<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SAVERESTORE.into(),
+			msg_id: co::WM::TBM_SAVERESTORE,
 			wparam: self.save as _,
 			lparam: self.info as *const _ as _,
 		}

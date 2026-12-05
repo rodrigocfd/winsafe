@@ -25,7 +25,7 @@ impl<'a> MsgSend for TbAddBitmap<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ADDBITMAP.into(),
+			msg_id: co::WM::TBM_ADDBITMAP,
 			wparam: self.num_images as _,
 			lparam: self.info as *const _ as _,
 		}
@@ -49,7 +49,7 @@ impl<'a, 'b> MsgSend for TbAddButtons<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ADDBUTTONS.into(),
+			msg_id: co::WM::TBM_ADDBUTTONS,
 			wparam: self.buttons.len() as _,
 			lparam: self.buttons.as_mut_ptr() as _,
 		}
@@ -73,7 +73,7 @@ impl MsgSend for TbAddString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ADDSTRING.into(),
+			msg_id: co::WM::TBM_ADDSTRING,
 			wparam: match &self.texts {
 				ResStrs::Res(_, hinst) => hinst.ptr() as _,
 				ResStrs::Strs(_) => 0,
@@ -86,7 +86,7 @@ impl MsgSend for TbAddString {
 	}
 }
 
-pub_struct_msg_empty! { TbAutoSize: co::WM::TBM_AUTOSIZE.into();
+pub_struct_msg_empty! { TbAutoSize: co::WM::TBM_AUTOSIZE;
 	/// [`TB_AUTOSIZE`](https://learn.microsoft.com/en-us/windows/win32/controls/tb-autosize)
 }
 
@@ -105,7 +105,7 @@ impl MsgSend for TbButtonCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_BUTTONCOUNT.into(),
+			msg_id: co::WM::TBM_BUTTONCOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -129,7 +129,7 @@ impl MsgSend for TbButtonStructSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_BUTTONSTRUCTSIZE.into(),
+			msg_id: co::WM::TBM_BUTTONSTRUCTSIZE,
 			wparam: self.size as _,
 			lparam: 0,
 		}
@@ -154,7 +154,7 @@ impl MsgSend for TbChangeBitmap {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_CHANGEBITMAP.into(),
+			msg_id: co::WM::TBM_CHANGEBITMAP,
 			wparam: self.btn_cmd_id as _,
 			lparam: self.image.into(),
 		}
@@ -179,7 +179,7 @@ impl MsgSend for TbCheckButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_CHECKBUTTON.into(),
+			msg_id: co::WM::TBM_CHECKBUTTON,
 			wparam: self.btn_cmd_id as _,
 			lparam: self.check as _,
 		}
@@ -203,14 +203,14 @@ impl MsgSend for TbCommandToIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_COMMANDTOINDEX.into(),
+			msg_id: co::WM::TBM_COMMANDTOINDEX,
 			wparam: self.btn_cmd_id as _,
 			lparam: 0,
 		}
 	}
 }
 
-pub_struct_msg_empty! { TbCustomize: co::WM::TBM_CUSTOMIZE.into();
+pub_struct_msg_empty! { TbCustomize: co::WM::TBM_CUSTOMIZE;
 	/// [`TB_CUSTOMIZE`](https://learn.microsoft.com/en-us/windows/win32/controls/tb-customize)
 }
 
@@ -231,7 +231,7 @@ impl MsgSend for TbDeleteButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_CHECKBUTTON.into(),
+			msg_id: co::WM::TBM_CHECKBUTTON,
 			wparam: self.btn_index as _,
 			lparam: 0,
 		}
@@ -256,7 +256,7 @@ impl MsgSend for TbEnableButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ENABLEBUTTON.into(),
+			msg_id: co::WM::TBM_ENABLEBUTTON,
 			wparam: self.btn_cmd_id as _,
 			lparam: self.enable as _,
 		}
@@ -278,7 +278,7 @@ impl MsgSend for TbGetAnchorHighlight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETANCHORHIGHLIGHT.into(),
+			msg_id: co::WM::TBM_GETANCHORHIGHLIGHT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -302,7 +302,7 @@ impl MsgSend for TbGetBitmap {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETBITMAP.into(),
+			msg_id: co::WM::TBM_GETBITMAP,
 			wparam: self.btn_cmd_id as _,
 			lparam: 0,
 		}
@@ -324,7 +324,7 @@ impl MsgSend for TbGetBitmapFlags {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETBITMAPFLAGS.into(),
+			msg_id: co::WM::TBM_GETBITMAPFLAGS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -349,7 +349,7 @@ impl<'a, 'b> MsgSend for TbGetButton<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETBUTTON.into(),
+			msg_id: co::WM::TBM_GETBUTTON,
 			wparam: self.btn_index as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -374,7 +374,7 @@ impl<'a, 'b> MsgSend for TbGetButtonInfo<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETBUTTONINFO.into(),
+			msg_id: co::WM::TBM_GETBUTTONINFO,
 			wparam: self.btn_cmd_id as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -396,7 +396,7 @@ impl MsgSend for TbGetButtonSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETBUTTONSIZE.into(),
+			msg_id: co::WM::TBM_GETBUTTONSIZE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -421,7 +421,7 @@ impl<'a> MsgSend for TbGetButtonText<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETBUTTONTEXT.into(),
+			msg_id: co::WM::TBM_GETBUTTONTEXT,
 			wparam: self.btn_cmd_id as _,
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -445,7 +445,7 @@ impl<'a> MsgSend for TbGetColorScheme<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETCOLORSCHEME.into(),
+			msg_id: co::WM::TBM_GETCOLORSCHEME,
 			wparam: 0,
 			lparam: self.scheme as *mut _ as _,
 		}
@@ -467,7 +467,7 @@ impl MsgSend for TbGetDisabledImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETDISABLEDIMAGELIST.into(),
+			msg_id: co::WM::TBM_GETDISABLEDIMAGELIST,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -489,7 +489,7 @@ impl MsgSend for TbGetExtendedStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETEXTENDEDSTYLE.into(),
+			msg_id: co::WM::TBM_GETEXTENDEDSTYLE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -511,7 +511,7 @@ impl MsgSend for TbGetHotImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETHOTIMAGELIST.into(),
+			msg_id: co::WM::TBM_GETHOTIMAGELIST,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -533,7 +533,7 @@ impl MsgSend for TbGetHotItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETHOTITEM.into(),
+			msg_id: co::WM::TBM_GETHOTITEM,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -558,7 +558,7 @@ impl<'a> MsgSend for TbGetIdealSize<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETIDEALSIZE.into(),
+			msg_id: co::WM::TBM_GETIDEALSIZE,
 			wparam: self.get_height as _,
 			lparam: self.size as *mut _ as _,
 		}
@@ -580,7 +580,7 @@ impl MsgSend for TbGetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETIMAGELIST.into(),
+			msg_id: co::WM::TBM_GETIMAGELIST,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -602,7 +602,7 @@ impl MsgSend for TbGetImageListCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETIMAGELISTCOUNT.into(),
+			msg_id: co::WM::TBM_GETIMAGELISTCOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -626,7 +626,7 @@ impl<'a> MsgSend for TbGetInsertMark<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETINSERTMARK.into(),
+			msg_id: co::WM::TBM_GETINSERTMARK,
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -648,7 +648,7 @@ impl MsgSend for TbGetInsertMarkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETINSERTMARKCOLOR.into(),
+			msg_id: co::WM::TBM_GETINSERTMARKCOLOR,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -673,7 +673,7 @@ impl<'a> MsgSend for TbGetItemDropdownRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETITEMDROPDOWNRECT.into(),
+			msg_id: co::WM::TBM_GETITEMDROPDOWNRECT,
 			wparam: self.item_index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -698,7 +698,7 @@ impl<'a> MsgSend for TbGetItemRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETITEMRECT.into(),
+			msg_id: co::WM::TBM_GETITEMRECT,
 			wparam: self.btn_index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -722,7 +722,7 @@ impl<'a> MsgSend for TbGetMaxSize<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETMAXSIZE.into(),
+			msg_id: co::WM::TBM_GETMAXSIZE,
 			wparam: 0,
 			lparam: self.size as *mut _ as _,
 		}
@@ -746,7 +746,7 @@ impl<'a> MsgSend for TbGetMetrics<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETMETRICS.into(),
+			msg_id: co::WM::TBM_GETMETRICS,
 			wparam: 0,
 			lparam: self.metrics as *mut _ as _,
 		}
@@ -770,7 +770,7 @@ impl<'a> MsgSend for TbGetObject<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETOBJECT.into(),
+			msg_id: co::WM::TBM_GETOBJECT,
 			wparam: &IDropTarget::IID as *const _ as _,
 			lparam: &self.obj.ptr() as *const _ as _,
 		}
@@ -792,7 +792,7 @@ impl MsgSend for TbGetPadding {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETPADDING.into(),
+			msg_id: co::WM::TBM_GETPADDING,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -814,7 +814,7 @@ impl MsgSend for TbGetPressedImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETPRESSEDIMAGELIST.into(),
+			msg_id: co::WM::TBM_GETPRESSEDIMAGELIST,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -839,7 +839,7 @@ impl<'a> MsgSend for TbGetRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETRECT.into(),
+			msg_id: co::WM::TBM_GETRECT,
 			wparam: self.cmd_id as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -861,7 +861,7 @@ impl MsgSend for TbGetRows {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETROWS.into(),
+			msg_id: co::WM::TBM_GETROWS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -885,7 +885,7 @@ impl MsgSend for TbGetState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETSTATE.into(),
+			msg_id: co::WM::TBM_GETSTATE,
 			wparam: self.cmd_id as _,
 			lparam: 0,
 		}
@@ -910,7 +910,7 @@ impl<'a> MsgSend for TbGetString<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETSTRING.into(),
+			msg_id: co::WM::TBM_GETSTRING,
 			wparam: MAKEDWORD(self.text.buf_len() as _, self.index) as _,
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -932,7 +932,7 @@ impl MsgSend for TbGetStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETSTYLE.into(),
+			msg_id: co::WM::TBM_GETSTYLE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -954,7 +954,7 @@ impl MsgSend for TbGetTextRows {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETTEXTROWS.into(),
+			msg_id: co::WM::TBM_GETTEXTROWS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -976,7 +976,7 @@ impl MsgSend for TbGetTooltips {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETTOOLTIPS.into(),
+			msg_id: co::WM::TBM_GETTOOLTIPS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -998,7 +998,7 @@ impl MsgSend for TbGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_GETUNICODEFORMAT.into(),
+			msg_id: co::WM::TBM_GETUNICODEFORMAT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -1023,7 +1023,7 @@ impl MsgSend for TbHideButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_HIDEBUTTON.into(),
+			msg_id: co::WM::TBM_HIDEBUTTON,
 			wparam: self.cmd_id as _,
 			lparam: MAKEDWORD(self.hide as _, 0) as _,
 		}
@@ -1047,7 +1047,7 @@ impl<'a> MsgSend for TbHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_HITTEST.into(),
+			msg_id: co::WM::TBM_HITTEST,
 			wparam: 0,
 			lparam: self.coords as *mut _ as _,
 		}
@@ -1072,7 +1072,7 @@ impl MsgSend for TbIndeterminate {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_INDETERMINATE.into(),
+			msg_id: co::WM::TBM_INDETERMINATE,
 			wparam: self.cmd_id as _,
 			lparam: MAKEDWORD(self.indeterminate as _, 0) as _,
 		}
@@ -1097,7 +1097,7 @@ impl<'a, 'b> MsgSend for TbInsertButton<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_INSERTBUTTON.into(),
+			msg_id: co::WM::TBM_INSERTBUTTON,
 			wparam: self.index as _,
 			lparam: self.button as *const _ as _,
 		}
@@ -1122,7 +1122,7 @@ impl<'a, 'b> MsgSend for TbInsertMarkHitTest<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_INSERTMARKHITTEST.into(),
+			msg_id: co::WM::TBM_INSERTMARKHITTEST,
 			wparam: self.coords as *const _ as _,
 			lparam: self.info as *mut _ as _,
 		}
@@ -1146,7 +1146,7 @@ impl MsgSend for TbIsButtonChecked {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ISBUTTONCHECKED.into(),
+			msg_id: co::WM::TBM_ISBUTTONCHECKED,
 			wparam: self.cmd_id as _,
 			lparam: 0,
 		}
@@ -1170,7 +1170,7 @@ impl MsgSend for TbIsButtonEnabled {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ISBUTTONENABLED.into(),
+			msg_id: co::WM::TBM_ISBUTTONENABLED,
 			wparam: self.cmd_id as _,
 			lparam: 0,
 		}
@@ -1194,7 +1194,7 @@ impl MsgSend for TbIsButtonHidden {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ISBUTTONHIDDEN.into(),
+			msg_id: co::WM::TBM_ISBUTTONHIDDEN,
 			wparam: self.cmd_id as _,
 			lparam: 0,
 		}
@@ -1218,7 +1218,7 @@ impl MsgSend for TbIsButtonHighlighted {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ISBUTTONHIGHLIGHTED.into(),
+			msg_id: co::WM::TBM_ISBUTTONHIGHLIGHTED,
 			wparam: self.cmd_id as _,
 			lparam: 0,
 		}
@@ -1242,7 +1242,7 @@ impl MsgSend for TbIsButtonIndeterminate {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ISBUTTONINDETERMINATE.into(),
+			msg_id: co::WM::TBM_ISBUTTONINDETERMINATE,
 			wparam: self.cmd_id as _,
 			lparam: 0,
 		}
@@ -1266,7 +1266,7 @@ impl MsgSend for TbIsButtonPressed {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_ISBUTTONPRESSED.into(),
+			msg_id: co::WM::TBM_ISBUTTONPRESSED,
 			wparam: self.cmd_id as _,
 			lparam: 0,
 		}
@@ -1290,7 +1290,7 @@ impl MsgSend for TbLoadImages {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_LOADIMAGES.into(),
+			msg_id: co::WM::TBM_LOADIMAGES,
 			wparam: self.img_list.raw() as _,
 			lparam: HINST_COMMCTRL,
 		}
@@ -1315,7 +1315,7 @@ impl<'a> MsgSend for TbMapAccelerator<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_MAPACCELERATOR.into(),
+			msg_id: co::WM::TBM_MAPACCELERATOR,
 			wparam: self.character as _,
 			lparam: self.cmd_id as *mut _ as _,
 		}
@@ -1340,7 +1340,7 @@ impl MsgSend for TbMarkButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_MARKBUTTON.into(),
+			msg_id: co::WM::TBM_MARKBUTTON,
 			wparam: self.cmd_id as _,
 			lparam: MAKEDWORD(self.highlight as _, 0) as _,
 		}
@@ -1365,7 +1365,7 @@ impl MsgSend for TbMoveButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_MOVEBUTTON.into(),
+			msg_id: co::WM::TBM_MOVEBUTTON,
 			wparam: self.btn_index as _,
 			lparam: self.dest_index as _,
 		}
@@ -1390,7 +1390,7 @@ impl MsgSend for TbPressButton {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_PRESSBUTTON.into(),
+			msg_id: co::WM::TBM_PRESSBUTTON,
 			wparam: self.cmd_id as _,
 			lparam: MAKEDWORD(self.press as _, 0) as _,
 		}
@@ -1414,7 +1414,7 @@ impl<'a> MsgSend for TbReplaceBitmap<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_REPLACEBITMAP.into(),
+			msg_id: co::WM::TBM_REPLACEBITMAP,
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -1438,7 +1438,7 @@ impl MsgSend for TbSetAnchorHighlight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETANCHORHIGHLIGHT.into(),
+			msg_id: co::WM::TBM_SETANCHORHIGHLIGHT,
 			wparam: self.enable as _,
 			lparam: 0,
 		}
@@ -1463,7 +1463,7 @@ impl MsgSend for TbSetBitmapSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETBITMAPSIZE.into(),
+			msg_id: co::WM::TBM_SETBITMAPSIZE,
 			wparam: 0,
 			lparam: MAKEDWORD(self.width, self.height) as _,
 		}
@@ -1488,7 +1488,7 @@ impl<'a, 'b> MsgSend for TbSetButtonInfo<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETBUTTONINFO.into(),
+			msg_id: co::WM::TBM_SETBUTTONINFO,
 			wparam: self.btn_cmd_id as _,
 			lparam: self.info as *const _ as _,
 		}
@@ -1513,7 +1513,7 @@ impl MsgSend for TbSetButtonSize {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETBUTTONSIZE.into(),
+			msg_id: co::WM::TBM_SETBUTTONSIZE,
 			wparam: 0,
 			lparam: MAKEDWORD(self.width, self.height) as _,
 		}
@@ -1538,7 +1538,7 @@ impl MsgSend for TbSetButtonWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETBUTTONWIDTH.into(),
+			msg_id: co::WM::TBM_SETBUTTONWIDTH,
 			wparam: 0,
 			lparam: MAKEDWORD(self.min_width, self.max_width) as _,
 		}
@@ -1563,7 +1563,7 @@ impl MsgSend for TbSetCmdId {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETCMDID.into(),
+			msg_id: co::WM::TBM_SETCMDID,
 			wparam: self.btn_index as _,
 			lparam: self.cmd_id as _,
 		}
@@ -1587,7 +1587,7 @@ impl<'a> MsgSend for TbSetColorScheme<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETCOLORSCHEME.into(),
+			msg_id: co::WM::TBM_SETCOLORSCHEME,
 			wparam: 0,
 			lparam: self.scheme as *const _ as _,
 		}
@@ -1611,7 +1611,7 @@ impl<'a> MsgSend for TbSetDisabledImageList<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETDISABLEDIMAGELIST.into(),
+			msg_id: co::WM::TBM_SETDISABLEDIMAGELIST,
 			wparam: 0,
 			lparam: self.himagelist.ptr() as _,
 		}
@@ -1636,7 +1636,7 @@ impl MsgSend for TbSetDrawTextFlags {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETDRAWTEXTFLAGS.into(),
+			msg_id: co::WM::TBM_SETDRAWTEXTFLAGS,
 			wparam: self.mask.raw() as _,
 			lparam: self.draw.raw() as _,
 		}
@@ -1660,7 +1660,7 @@ impl MsgSend for TbSetExtendedStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETEXTENDEDSTYLE.into(),
+			msg_id: co::WM::TBM_SETEXTENDEDSTYLE,
 			wparam: 0,
 			lparam: self.style.raw() as _,
 		}
@@ -1684,7 +1684,7 @@ impl<'a> MsgSend for TbSetHotImageList<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETHOTIMAGELIST.into(),
+			msg_id: co::WM::TBM_SETHOTIMAGELIST,
 			wparam: 0,
 			lparam: self.himagelist.ptr() as _,
 		}
@@ -1708,7 +1708,7 @@ impl MsgSend for TbSetHotItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETHOTITEM.into(),
+			msg_id: co::WM::TBM_SETHOTITEM,
 			wparam: self.index.map_or(-1, |idx| idx as i32) as _,
 			lparam: 0,
 		}
@@ -1733,7 +1733,7 @@ impl MsgSend for TbSetHotItem2 {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETHOTITEM2.into(),
+			msg_id: co::WM::TBM_SETHOTITEM2,
 			wparam: self.index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.flags.raw() as _,
 		}
@@ -1757,7 +1757,7 @@ impl MsgSend for TbSetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETIMAGELIST.into(),
+			msg_id: co::WM::TBM_SETIMAGELIST,
 			wparam: 0,
 			lparam: self.himagelist.ptr() as _,
 		}
@@ -1781,7 +1781,7 @@ impl MsgSend for TbSetIndent {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETINDENT.into(),
+			msg_id: co::WM::TBM_SETINDENT,
 			wparam: self.pixels as _,
 			lparam: 0,
 		}
@@ -1805,7 +1805,7 @@ impl<'a> MsgSend for TbSetInsertMark<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETINSERTMARK.into(),
+			msg_id: co::WM::TBM_SETINSERTMARK,
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -1829,7 +1829,7 @@ impl MsgSend for TbSetInsertMarkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETINSERTMARKCOLOR.into(),
+			msg_id: co::WM::TBM_SETINSERTMARKCOLOR,
 			wparam: 0,
 			lparam: u32::from(self.color) as _,
 		}
@@ -1853,7 +1853,7 @@ impl MsgSend for TbSetListGap {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETLISTGAP.into(),
+			msg_id: co::WM::TBM_SETLISTGAP,
 			wparam: self.gap as _,
 			lparam: 0,
 		}
@@ -1877,7 +1877,7 @@ impl MsgSend for TbSetMaxTextRows {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETMAXTEXTROWS.into(),
+			msg_id: co::WM::TBM_SETMAXTEXTROWS,
 			wparam: self.max_rows as _,
 			lparam: 0,
 		}
@@ -1901,7 +1901,7 @@ impl<'a> MsgSend for TbSetMetrics<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETMETRICS.into(),
+			msg_id: co::WM::TBM_SETMETRICS,
 			wparam: 0,
 			lparam: self.metrics as *const _ as _,
 		}
@@ -1926,7 +1926,7 @@ impl MsgSend for TbSetPadding {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETPADDING.into(),
+			msg_id: co::WM::TBM_SETPADDING,
 			wparam: 0,
 			lparam: MAKEDWORD(self.horizontal, self.vertical) as _,
 		}
@@ -1950,7 +1950,7 @@ impl<'a> MsgSend for TbSetParent<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETPARENT.into(),
+			msg_id: co::WM::TBM_SETPARENT,
 			wparam: 0,
 			lparam: self.hparent.ptr() as _,
 		}
@@ -1975,7 +1975,7 @@ impl<'a> MsgSend for TbSetPressedImageList<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETPRESSEDIMAGELIST.into(),
+			msg_id: co::WM::TBM_SETPRESSEDIMAGELIST,
 			wparam: self.index as _,
 			lparam: self.himagelist.map_or(0, |h| h.ptr() as _),
 		}
@@ -2001,7 +2001,7 @@ impl<'a> MsgSend for TbSetRows<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETROWS.into(),
+			msg_id: co::WM::TBM_SETROWS,
 			wparam: MAKEDWORD(self.num_rows, self.create_more as _) as _,
 			lparam: self.bounds as *mut _ as _,
 		}
@@ -2026,7 +2026,7 @@ impl MsgSend for TbSetState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETSTATE.into(),
+			msg_id: co::WM::TBM_SETSTATE,
 			wparam: self.btn_cmd_id as _,
 			lparam: MAKEDWORD(self.state.raw() as _, 0) as _,
 		}
@@ -2050,7 +2050,7 @@ impl MsgSend for TbSetStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETSTYLE.into(),
+			msg_id: co::WM::TBM_SETSTYLE,
 			wparam: 0,
 			lparam: self.style.raw() as _,
 		}
@@ -2074,7 +2074,7 @@ impl<'a> MsgSend for TbSetTooltips<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETTOOLTIPS.into(),
+			msg_id: co::WM::TBM_SETTOOLTIPS,
 			wparam: self.htooltips.map_or(0, |h| h.ptr() as _),
 			lparam: 0,
 		}
@@ -2098,7 +2098,7 @@ impl MsgSend for TbSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETUNICODEFORMAT.into(),
+			msg_id: co::WM::TBM_SETUNICODEFORMAT,
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}
@@ -2122,7 +2122,7 @@ impl MsgSend for TbSetWindowTheme {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TBM_SETWINDOWTHEME.into(),
+			msg_id: co::WM::TBM_SETWINDOWTHEME,
 			wparam: 0,
 			lparam: self.visual_style.as_ptr() as _,
 		}

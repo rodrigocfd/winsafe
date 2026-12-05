@@ -1098,7 +1098,6 @@ impl GuiEventsParent for BaseWndEvents {
 	where
 		F: Fn() -> AnyResult<()> + 'static,
 	{
-		let code: co::CMD = code.into();
 		unsafe { &mut *self.cmds.get() }.push(StorageCmd {
 			id: (ctrl_id.into(), code),
 			fun: Box::new(func),
@@ -1110,7 +1109,7 @@ impl GuiEventsParent for BaseWndEvents {
 		F: Fn(msg::WmNotify) -> AnyResult<isize> + 'static,
 	{
 		unsafe { &mut *self.nfys.get() }.push(StorageNfy {
-			id: (id_from.into(), code.into()),
+			id: (id_from.into(), code),
 			fun: Box::new(func),
 		});
 	}

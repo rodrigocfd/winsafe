@@ -23,7 +23,7 @@ impl<'a> MsgSend for TvmCreateDragImage<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_CREATEDRAGIMAGE.into(),
+			msg_id: co::WM::TVM_CREATEDRAGIMAGE,
 			wparam: 0,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -47,7 +47,7 @@ impl<'a> MsgSend for TvmDeleteItem<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_DELETEITEM.into(),
+			msg_id: co::WM::TVM_DELETEITEM,
 			wparam: 0,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -71,7 +71,7 @@ impl<'a> MsgSend for TvmEditLabel<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_EDITLABEL.into(),
+			msg_id: co::WM::TVM_EDITLABEL,
 			wparam: 0,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -95,7 +95,7 @@ impl MsgSend for TvmEndEditLabelNow {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_ENDEDITLABELNOW.into(),
+			msg_id: co::WM::TVM_ENDEDITLABELNOW,
 			wparam: !self.save as _,
 			lparam: 0,
 		}
@@ -119,7 +119,7 @@ impl<'a> MsgSend for TvmEnsureVisible<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_ENSUREVISIBLE.into(),
+			msg_id: co::WM::TVM_ENSUREVISIBLE,
 			wparam: 0,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -144,7 +144,7 @@ impl<'a> MsgSend for TvmExpand<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_EXPAND.into(),
+			msg_id: co::WM::TVM_EXPAND,
 			wparam: self.action.raw() as _,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -166,7 +166,7 @@ impl MsgSend for TvmGetBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETBKCOLOR.into(),
+			msg_id: co::WM::TVM_GETBKCOLOR,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -188,7 +188,7 @@ impl MsgSend for TvmGetCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETCOUNT.into(),
+			msg_id: co::WM::TVM_GETCOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -210,7 +210,7 @@ impl MsgSend for TvmGetEditControl {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETEDITCONTROL.into(),
+			msg_id: co::WM::TVM_GETEDITCONTROL,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -232,7 +232,7 @@ impl MsgSend for TvmGetExtendedStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETEXTENDEDSTYLE.into(),
+			msg_id: co::WM::TVM_GETEXTENDEDSTYLE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -256,7 +256,7 @@ impl MsgSend for TvmGetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETIMAGELIST.into(),
+			msg_id: co::WM::TVM_GETIMAGELIST,
 			wparam: self.kind.raw() as _,
 			lparam: 0,
 		}
@@ -278,7 +278,7 @@ impl MsgSend for TvmGetIndent {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETINDENT.into(),
+			msg_id: co::WM::TVM_GETINDENT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -300,7 +300,7 @@ impl MsgSend for TvmGetInsertMarkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETINSERTMARKCOLOR.into(),
+			msg_id: co::WM::TVM_GETINSERTMARKCOLOR,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -324,7 +324,7 @@ impl<'a> MsgSend for TvmGetISearchString<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETISEARCHSTRING.into(),
+			msg_id: co::WM::TVM_GETISEARCHSTRING,
 			wparam: 0,
 			lparam: unsafe { self.buf.as_mut_ptr() } as _,
 		}
@@ -348,7 +348,7 @@ impl<'a, 'b> MsgSend for TvmGetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETITEM.into(),
+			msg_id: co::WM::TVM_GETITEM,
 			wparam: 0,
 			lparam: self.tvitem as *mut _ as _,
 		}
@@ -370,7 +370,7 @@ impl MsgSend for TvmGetItemHeight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETITEMHEIGHT.into(),
+			msg_id: co::WM::TVM_GETITEMHEIGHT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -395,7 +395,7 @@ impl<'a> MsgSend for TvmGetItemRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETITEMRECT.into(),
+			msg_id: co::WM::TVM_GETITEMRECT,
 			wparam: self.text_only as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -420,7 +420,7 @@ impl<'a> MsgSend for TvmGetItemState<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETITEMSTATE.into(),
+			msg_id: co::WM::TVM_GETITEMSTATE,
 			wparam: self.hitem.ptr() as _,
 			lparam: self.mask.raw() as _,
 		}
@@ -445,7 +445,7 @@ impl MsgSend for TvmGetLineColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETLINECOLOR.into(),
+			msg_id: co::WM::TVM_GETLINECOLOR,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -470,7 +470,7 @@ impl<'a> MsgSend for TvmGetNextItem<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETNEXTITEM.into(),
+			msg_id: co::WM::TVM_GETNEXTITEM,
 			wparam: self.relationship.raw() as _,
 			lparam: self.hitem.map_or(0, |h| h.ptr() as _),
 		}
@@ -492,7 +492,7 @@ impl MsgSend for TvmGetScrollTime {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETSCROLLTIME.into(),
+			msg_id: co::WM::TVM_GETSCROLLTIME,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -514,7 +514,7 @@ impl MsgSend for TvmGetTextColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETTEXTCOLOR.into(),
+			msg_id: co::WM::TVM_GETTEXTCOLOR,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -536,7 +536,7 @@ impl MsgSend for TvmGetTooltips {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETTOOLTIPS.into(),
+			msg_id: co::WM::TVM_GETTOOLTIPS,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -558,7 +558,7 @@ impl MsgSend for TvmGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETUNICODEFORMAT.into(),
+			msg_id: co::WM::TVM_GETUNICODEFORMAT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -580,7 +580,7 @@ impl MsgSend for TvmGetVisibleCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_GETVISIBLECOUNT.into(),
+			msg_id: co::WM::TVM_GETVISIBLECOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -604,7 +604,7 @@ impl<'a> MsgSend for TvmHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_HITTEST.into(),
+			msg_id: co::WM::TVM_HITTEST,
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -628,7 +628,7 @@ impl<'a, 'b> MsgSend for TvmInsertItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_INSERTITEM.into(),
+			msg_id: co::WM::TVM_INSERTITEM,
 			wparam: 0,
 			lparam: self.item as *const _ as _,
 		}
@@ -652,7 +652,7 @@ impl MsgSend for TvmMapAccIdToHtreeitem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_MAPACCIDTOHTREEITEM.into(),
+			msg_id: co::WM::TVM_MAPACCIDTOHTREEITEM,
 			wparam: self.acc_id as _,
 			lparam: 0,
 		}
@@ -676,7 +676,7 @@ impl<'a> MsgSend for TvmMapHtreeitemToAccId<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_MAPHTREEITEMTOACCID.into(),
+			msg_id: co::WM::TVM_MAPHTREEITEMTOACCID,
 			wparam: self.hitem.ptr() as _,
 			lparam: 0,
 		}
@@ -701,7 +701,7 @@ impl<'a> MsgSend for TvmSelectItem<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SELECTITEM.into(),
+			msg_id: co::WM::TVM_SELECTITEM,
 			wparam: self.action.raw() as _,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -726,7 +726,7 @@ impl MsgSend for TvmSetAutoScrollInfo {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETAUTOSCROLLINFO.into(),
+			msg_id: co::WM::TVM_SETAUTOSCROLLINFO,
 			wparam: self.pixels_per_second as _,
 			lparam: self.redraw_interval as _,
 		}
@@ -753,7 +753,7 @@ impl MsgSend for TvmSetBkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETBKCOLOR.into(),
+			msg_id: co::WM::TVM_SETBKCOLOR,
 			wparam: 0,
 			lparam: self.color.map_or(-1, |color| u32::from(color) as _),
 		}
@@ -779,7 +779,7 @@ impl MsgSend for TvmSetBorder {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETBORDER.into(),
+			msg_id: co::WM::TVM_SETBORDER,
 			wparam: self.action.raw() as _,
 			lparam: MAKEDWORD(self.left, self.top) as _,
 		}
@@ -804,7 +804,7 @@ impl MsgSend for TvmSetExtendedStyle {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETEXTENDEDSTYLE.into(),
+			msg_id: co::WM::TVM_SETEXTENDEDSTYLE,
 			wparam: self.style.raw() as _,
 			lparam: self.mask.raw() as _,
 		}
@@ -828,7 +828,7 @@ impl<'a> MsgSend for TvmSetHot<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETHOT.into(),
+			msg_id: co::WM::TVM_SETHOT,
 			wparam: 0,
 			lparam: self.hitem.map_or(0, |h| h.ptr() as _),
 		}
@@ -853,7 +853,7 @@ impl MsgSend for TvmSetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETIMAGELIST.into(),
+			msg_id: co::WM::TVM_SETIMAGELIST,
 			wparam: self.kind.raw() as _,
 			lparam: self.himagelist.as_ref().map_or(0, |h| h.ptr() as _),
 		}
@@ -877,7 +877,7 @@ impl MsgSend for TvmSetIndent {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETINDENT.into(),
+			msg_id: co::WM::TVM_SETINDENT,
 			wparam: self.width as _,
 			lparam: 0,
 		}
@@ -902,7 +902,7 @@ impl<'a> MsgSend for TvmSetInsertMark<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETINSERTMARK.into(),
+			msg_id: co::WM::TVM_SETINSERTMARK,
 			wparam: self.insert_after as _,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -926,7 +926,7 @@ impl MsgSend for TvmSetInsertMarkColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETINSERTMARKCOLOR.into(),
+			msg_id: co::WM::TVM_SETINSERTMARKCOLOR,
 			wparam: 0,
 			lparam: u32::from(self.color) as _,
 		}
@@ -950,7 +950,7 @@ impl<'a, 'b> MsgSend for TvmSetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETITEM.into(),
+			msg_id: co::WM::TVM_SETITEM,
 			wparam: 0,
 			lparam: self.tvitem as *const _ as _,
 		}
@@ -974,7 +974,7 @@ impl MsgSend for TvmSetItemHeight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETITEMHEIGHT.into(),
+			msg_id: co::WM::TVM_SETITEMHEIGHT,
 			wparam: self.height.map_or(-1, |h| h as _) as _,
 			lparam: 0,
 		}
@@ -998,7 +998,7 @@ impl MsgSend for TvmSetLineColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETLINECOLOR.into(),
+			msg_id: co::WM::TVM_SETLINECOLOR,
 			wparam: 0,
 			lparam: self.color.map_or(CLR_DEFAULT, |c| c.into()) as _,
 		}
@@ -1022,7 +1022,7 @@ impl MsgSend for TvmSetScrollTime {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETSCROLLTIME.into(),
+			msg_id: co::WM::TVM_SETSCROLLTIME,
 			wparam: self.time_ms as _,
 			lparam: 0,
 		}
@@ -1049,7 +1049,7 @@ impl MsgSend for TvmSetTextColor {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETTEXTCOLOR.into(),
+			msg_id: co::WM::TVM_SETTEXTCOLOR,
 			wparam: 0,
 			lparam: self.color.map_or(-1, |color| u32::from(color) as _),
 		}
@@ -1073,7 +1073,7 @@ impl<'a> MsgSend for TvmSetTooltips<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETTOOLTIPS.into(),
+			msg_id: co::WM::TVM_SETTOOLTIPS,
 			wparam: self.htooltips.map_or(0, |h| h.ptr() as _),
 			lparam: 0,
 		}
@@ -1097,7 +1097,7 @@ impl MsgSend for TvmSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SETUNICODEFORMAT.into(),
+			msg_id: co::WM::TVM_SETUNICODEFORMAT,
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}
@@ -1121,7 +1121,7 @@ impl<'a> MsgSend for TvmShowInfoTip<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SHOWINFOTIP.into(),
+			msg_id: co::WM::TVM_SHOWINFOTIP,
 			wparam: 0,
 			lparam: self.hitem.ptr() as _,
 		}
@@ -1145,7 +1145,7 @@ impl MsgSend for TvmSortChildren {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SORTCHILDREN.into(),
+			msg_id: co::WM::TVM_SORTCHILDREN,
 			wparam: self.recursive as _,
 			lparam: 0,
 		}
@@ -1169,7 +1169,7 @@ impl<'a> MsgSend for TvmSortChildrenCb<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::TVM_SORTCHILDRENCB.into(),
+			msg_id: co::WM::TVM_SORTCHILDRENCB,
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}

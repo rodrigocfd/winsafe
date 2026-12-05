@@ -19,7 +19,7 @@ impl MsgSend for DtmGetMcFont {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_GETMCFONT.into(),
+			msg_id: co::WM::DTM_GETMCFONT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -44,7 +44,7 @@ impl<'a> MsgSend for DtmSetMcFont<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::DTM_SETMCFONT.into(),
+			msg_id: co::WM::DTM_SETMCFONT,
 			wparam: self.hfont.ptr() as _,
 			lparam: self.redraw as _,
 		}

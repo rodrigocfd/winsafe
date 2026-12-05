@@ -19,7 +19,7 @@ impl MsgSend for StmGetIcon {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::STM_GETICON.into(),
+			msg_id: co::WM::STM_GETICON,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -51,7 +51,7 @@ impl MsgSend for StmGetImage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::STM_GETIMAGE.into(),
+			msg_id: co::WM::STM_GETIMAGE,
 			wparam: self.img_type.raw() as _,
 			lparam: 0,
 		}
@@ -75,7 +75,7 @@ impl<'a> MsgSend for StmSetIcon<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::STM_SETICON.into(),
+			msg_id: co::WM::STM_SETICON,
 			wparam: self.icon.ptr() as _,
 			lparam: 0,
 		}
@@ -110,7 +110,7 @@ impl MsgSend for StmSetImage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::STM_SETIMAGE.into(),
+			msg_id: co::WM::STM_SETIMAGE,
 			wparam: match self.image {
 				BmpIconCurMeta::Bmp(_) => co::IMAGE_TYPE::BITMAP,
 				BmpIconCurMeta::Icon(_) => co::IMAGE_TYPE::ICON,

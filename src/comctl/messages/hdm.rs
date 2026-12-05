@@ -22,7 +22,7 @@ impl MsgSend for HdmClearFilter {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_CLEARFILTER.into(),
+			msg_id: co::WM::HDM_CLEARFILTER,
 			wparam: self.filter.map_or(-1, |f| f as i32) as _,
 			lparam: 0,
 		}
@@ -46,7 +46,7 @@ impl MsgSend for HdmCreateDragImage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_CREATEDRAGIMAGE.into(),
+			msg_id: co::WM::HDM_CREATEDRAGIMAGE,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -70,7 +70,7 @@ impl MsgSend for HdmDeleteItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_DELETEITEM.into(),
+			msg_id: co::WM::HDM_DELETEITEM,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -95,7 +95,7 @@ impl MsgSend for HdmEditFilter {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_EDITFILTER.into(),
+			msg_id: co::WM::HDM_EDITFILTER,
 			wparam: self.index as _,
 			lparam: self.discard_changes as _,
 		}
@@ -117,7 +117,7 @@ impl MsgSend for HdmGetBitmapMargin {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETBITMAPMARGIN.into(),
+			msg_id: co::WM::HDM_GETBITMAPMARGIN,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -139,7 +139,7 @@ impl MsgSend for HdmGetFocusedItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETFOCUSEDITEM.into(),
+			msg_id: co::WM::HDM_GETFOCUSEDITEM,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -163,7 +163,7 @@ impl MsgSend for HdmGetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETIMAGELIST.into(),
+			msg_id: co::WM::HDM_GETIMAGELIST,
 			wparam: self.kind.raw() as _,
 			lparam: 0,
 		}
@@ -188,7 +188,7 @@ impl<'a, 'b> MsgSend for HdmGetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETITEM.into(),
+			msg_id: co::WM::HDM_GETITEM,
 			wparam: self.index as _,
 			lparam: self.hditem as *mut _ as _,
 		}
@@ -210,7 +210,7 @@ impl MsgSend for HdmGetItemCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETITEMCOUNT.into(),
+			msg_id: co::WM::HDM_GETITEMCOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -235,7 +235,7 @@ impl<'a> MsgSend for HdmGetItemDropDownRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETITEMDROPDOWNRECT.into(),
+			msg_id: co::WM::HDM_GETITEMDROPDOWNRECT,
 			wparam: self.index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -260,7 +260,7 @@ impl<'a> MsgSend for HdmGetItemRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETITEMRECT.into(),
+			msg_id: co::WM::HDM_GETITEMRECT,
 			wparam: self.index as _,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -284,7 +284,7 @@ impl<'a> MsgSend for HdmGetOrderArray<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETORDERARRAY.into(),
+			msg_id: co::WM::HDM_GETORDERARRAY,
 			wparam: self.buffer.len(),
 			lparam: self.buffer.as_mut_ptr() as _,
 		}
@@ -308,7 +308,7 @@ impl<'a> MsgSend for HdmGetOverflowRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETOVERFLOWRECT.into(),
+			msg_id: co::WM::HDM_GETOVERFLOWRECT,
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -330,7 +330,7 @@ impl MsgSend for HdmGetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_GETUNICODEFORMAT.into(),
+			msg_id: co::WM::HDM_GETUNICODEFORMAT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -354,7 +354,7 @@ impl<'a> MsgSend for HdmHitTest<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_HITTEST.into(),
+			msg_id: co::WM::HDM_HITTEST,
 			wparam: 0,
 			lparam: self.test_info as *mut _ as _,
 		}
@@ -379,7 +379,7 @@ impl<'a, 'b> MsgSend for HdmInsertItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_INSERTITEM.into(),
+			msg_id: co::WM::HDM_INSERTITEM,
 			wparam: self.index_after as _,
 			lparam: self.item as *const _ as _,
 		}
@@ -403,7 +403,7 @@ impl<'a, 'b, 'c> MsgSend for HdmLayout<'a, 'b, 'c> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_LAYOUT.into(),
+			msg_id: co::WM::HDM_LAYOUT,
 			wparam: 0,
 			lparam: self.hdlayout as *mut _ as _,
 		}
@@ -427,7 +427,7 @@ impl MsgSend for HdmOrderToIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_ORDERTOINDEX.into(),
+			msg_id: co::WM::HDM_ORDERTOINDEX,
 			wparam: self.order as _,
 			lparam: 0,
 		}
@@ -451,7 +451,7 @@ impl MsgSend for HdmSetBitmapMargin {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETBITMAPMARGIN.into(),
+			msg_id: co::WM::HDM_SETBITMAPMARGIN,
 			wparam: self.width as _,
 			lparam: 0,
 		}
@@ -475,7 +475,7 @@ impl MsgSend for HdmSetFilterChangeTimeout {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETFILTERCHANGETIMEOUT.into(),
+			msg_id: co::WM::HDM_SETFILTERCHANGETIMEOUT,
 			wparam: self.timeout_ms as _,
 			lparam: 0,
 		}
@@ -499,7 +499,7 @@ impl MsgSend for HdmSetFocusedItem {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETFILTERCHANGETIMEOUT.into(),
+			msg_id: co::WM::HDM_SETFILTERCHANGETIMEOUT,
 			wparam: 0,
 			lparam: self.index as _,
 		}
@@ -523,7 +523,7 @@ impl MsgSend for HdmSetHotDivider {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETHOTDIVIDER.into(),
+			msg_id: co::WM::HDM_SETHOTDIVIDER,
 			wparam: match self.value {
 				PtIdx::Pt(_) => true,
 				PtIdx::Idx(_) => false,
@@ -554,7 +554,7 @@ impl MsgSend for HdmSetImageList {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETIMAGELIST.into(),
+			msg_id: co::WM::HDM_SETIMAGELIST,
 			wparam: self.kind.raw() as _,
 			lparam: self.himagelist.as_ref().map_or(0, |h| h.ptr() as _),
 		}
@@ -579,7 +579,7 @@ impl<'a, 'b> MsgSend for HdmSetItem<'a, 'b> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETITEM.into(),
+			msg_id: co::WM::HDM_SETITEM,
 			wparam: self.index as _,
 			lparam: self.hditem as *const _ as _,
 		}
@@ -603,7 +603,7 @@ impl<'a> MsgSend for HdmSetOrderArray<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETORDERARRAY.into(),
+			msg_id: co::WM::HDM_SETORDERARRAY,
 			wparam: self.buffer.len(),
 			lparam: vec_ptr(self.buffer) as _,
 		}
@@ -627,7 +627,7 @@ impl MsgSend for HdmSetUnicodeFormat {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::HDM_SETUNICODEFORMAT.into(),
+			msg_id: co::WM::HDM_SETUNICODEFORMAT,
 			wparam: self.use_unicode as _,
 			lparam: 0,
 		}

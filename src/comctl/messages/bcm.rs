@@ -21,7 +21,7 @@ impl<'a> MsgSend for BcmGetIdealSize<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_GETIDEALSIZE.into(),
+			msg_id: co::WM::BCM_GETIDEALSIZE,
 			wparam: 0,
 			lparam: self.size as *mut _ as _,
 		}
@@ -45,7 +45,7 @@ impl<'a> MsgSend for BcmGetImageList<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_GETIMAGELIST.into(),
+			msg_id: co::WM::BCM_GETIMAGELIST,
 			wparam: 0,
 			lparam: self.info as *mut _ as _,
 		}
@@ -69,7 +69,7 @@ impl<'a> MsgSend for BcmGetNote<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_GETNOTE.into(),
+			msg_id: co::WM::BCM_GETNOTE,
 			wparam: self.text.buf_len(),
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -91,7 +91,7 @@ impl MsgSend for BcmGetNoteLength {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_GETNOTELENGTH.into(),
+			msg_id: co::WM::BCM_GETNOTELENGTH,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -115,7 +115,7 @@ impl<'a> MsgSend for BcmGetSplitInfo<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_GETSPLITINFO.into(),
+			msg_id: co::WM::BCM_GETSPLITINFO,
 			wparam: 0,
 			lparam: self.splitinfo as *mut _ as _,
 		}
@@ -139,7 +139,7 @@ impl<'a> MsgSend for BcmGetTextMargin<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_GETTEXTMARGIN.into(),
+			msg_id: co::WM::BCM_GETTEXTMARGIN,
 			wparam: 0,
 			lparam: self.margins as *mut _ as _,
 		}
@@ -163,7 +163,7 @@ impl MsgSend for BcmSetDropDownState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_SETDROPDOWNSTATE.into(),
+			msg_id: co::WM::BCM_SETDROPDOWNSTATE,
 			wparam: self.is_pushed as _,
 			lparam: 0,
 		}
@@ -187,7 +187,7 @@ impl<'a> MsgSend for BcmSetImageList<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_SETIMAGELIST.into(),
+			msg_id: co::WM::BCM_SETIMAGELIST,
 			wparam: 0,
 			lparam: self.info as *const _ as _,
 		}
@@ -211,7 +211,7 @@ impl MsgSend for BcmSetNote {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_SETNOTE.into(),
+			msg_id: co::WM::BCM_SETNOTE,
 			wparam: self.text.buf_len(),
 			lparam: self.text.as_ptr() as _,
 		}
@@ -235,7 +235,7 @@ impl MsgSend for BcmSetShield {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_SETSHIELD.into(),
+			msg_id: co::WM::BCM_SETSHIELD,
 			wparam: self.has_elevated_icon as _,
 			lparam: 0,
 		}
@@ -259,7 +259,7 @@ impl<'a> MsgSend for BcmSetSplitInfo<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_SETSPLITINFO.into(),
+			msg_id: co::WM::BCM_SETSPLITINFO,
 			wparam: 0,
 			lparam: self.splitinfo as *const _ as _,
 		}
@@ -283,7 +283,7 @@ impl<'a> MsgSend for BcmSetTextMargin<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::BCM_SETTEXTMARGIN.into(),
+			msg_id: co::WM::BCM_SETTEXTMARGIN,
 			wparam: 0,
 			lparam: self.margins as *const _ as _,
 		}

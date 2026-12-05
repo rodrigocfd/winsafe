@@ -26,7 +26,7 @@ impl MsgSend for CbAddString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_ADDSTRING.into(),
+			msg_id: co::WM::CB_ADDSTRING,
 			wparam: 0,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -53,7 +53,7 @@ impl MsgSend for CbDeleteString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_DELETESTRING.into(),
+			msg_id: co::WM::CB_DELETESTRING,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -82,7 +82,7 @@ impl MsgSend for CbDir {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_DIR.into(),
+			msg_id: co::WM::CB_DIR,
 			wparam: self.attributes.raw() as _,
 			lparam: self.path.as_ptr() as _,
 		}
@@ -110,7 +110,7 @@ impl MsgSend for CbFindString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_FINDSTRING.into(),
+			msg_id: co::WM::CB_FINDSTRING,
 			wparam: self.preceding_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -138,7 +138,7 @@ impl MsgSend for CbFindStringExact {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_FINDSTRINGEXACT.into(),
+			msg_id: co::WM::CB_FINDSTRINGEXACT,
 			wparam: self.preceding_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -162,7 +162,7 @@ impl<'a> MsgSend for CbGetComboBoxInfo<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETCOMBOBOXINFO.into(),
+			msg_id: co::WM::CB_GETCOMBOBOXINFO,
 			wparam: 0,
 			lparam: self.data as *mut _ as _,
 		}
@@ -184,7 +184,7 @@ impl MsgSend for CbGetCount {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETCOUNT.into(),
+			msg_id: co::WM::CB_GETCOUNT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -209,7 +209,7 @@ impl MsgSend for CbGetCurSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETCURSEL.into(),
+			msg_id: co::WM::CB_GETCURSEL,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -233,7 +233,7 @@ impl<'a> MsgSend for CbGetDroppedControlRect<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETDROPPEDCONTROLRECT.into(),
+			msg_id: co::WM::CB_GETDROPPEDCONTROLRECT,
 			wparam: 0,
 			lparam: self.rect as *mut _ as _,
 		}
@@ -255,7 +255,7 @@ impl MsgSend for CbGetDroppedState {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETDROPPEDSTATE.into(),
+			msg_id: co::WM::CB_GETDROPPEDSTATE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -280,7 +280,7 @@ impl MsgSend for CbGetDroppedWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETDROPPEDWIDTH.into(),
+			msg_id: co::WM::CB_GETDROPPEDWIDTH,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -302,7 +302,7 @@ impl MsgSend for CbGetEditSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETEDITSEL.into(),
+			msg_id: co::WM::CB_GETEDITSEL,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -324,7 +324,7 @@ impl MsgSend for CbGetExtendedUi {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETEXTENDEDUI.into(),
+			msg_id: co::WM::CB_GETEXTENDEDUI,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -346,7 +346,7 @@ impl MsgSend for CbGetHorizontalExtent {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETHORIZONTALEXTENT.into(),
+			msg_id: co::WM::CB_GETHORIZONTALEXTENT,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -373,7 +373,7 @@ impl MsgSend for CbGetItemData {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETITEMDATA.into(),
+			msg_id: co::WM::CB_GETITEMDATA,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -400,7 +400,7 @@ impl MsgSend for CbGetItemHeight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETITEMHEIGHT.into(),
+			msg_id: co::WM::CB_GETITEMHEIGHT,
 			wparam: self.component as _,
 			lparam: 0,
 		}
@@ -428,7 +428,7 @@ impl<'a> MsgSend for CbGetLbText<'a> {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETLBTEXT.into(),
+			msg_id: co::WM::CB_GETLBTEXT,
 			wparam: self.index as _,
 			lparam: unsafe { self.text.as_mut_ptr() } as _,
 		}
@@ -455,7 +455,7 @@ impl MsgSend for CbGetLbTextLen {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETLBTEXTLEN.into(),
+			msg_id: co::WM::CB_GETLBTEXTLEN,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -477,7 +477,7 @@ impl MsgSend for CbGetLocale {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETLOCALE.into(),
+			msg_id: co::WM::CB_GETLOCALE,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -502,7 +502,7 @@ impl MsgSend for CbGetTopIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_GETTOPINDEX.into(),
+			msg_id: co::WM::CB_GETTOPINDEX,
 			wparam: 0,
 			lparam: 0,
 		}
@@ -530,7 +530,7 @@ impl MsgSend for CbInitStorage {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_INITSTORAGE.into(),
+			msg_id: co::WM::CB_INITSTORAGE,
 			wparam: self.num_items as _,
 			lparam: self.memory_bytes as _,
 		}
@@ -559,7 +559,7 @@ impl MsgSend for CbInsertString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_INSERTSTRING.into(),
+			msg_id: co::WM::CB_INSERTSTRING,
 			wparam: self.index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.text.as_ptr() as _,
 		}
@@ -583,14 +583,14 @@ impl MsgSend for CbLimitText {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_LIMITTEXT.into(),
+			msg_id: co::WM::CB_LIMITTEXT,
 			wparam: self.max_chars.unwrap_or_default() as _,
 			lparam: 0,
 		}
 	}
 }
 
-pub_struct_msg_empty! { CbResetContent: co::WM::CB_RESETCONTENT.into();
+pub_struct_msg_empty! { CbResetContent: co::WM::CB_RESETCONTENT;
 	/// [`CB_RESETCONTENT`](https://learn.microsoft.com/en-us/windows/win32/controls/cb-resetcontent)
 }
 
@@ -615,7 +615,7 @@ impl MsgSend for CbSelectString {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SELECTSTRING.into(),
+			msg_id: co::WM::CB_SELECTSTRING,
 			wparam: self.preceding_index.map_or(-1, |idx| idx as i32) as _,
 			lparam: self.search_text.as_ptr() as _,
 		}
@@ -639,7 +639,7 @@ impl MsgSend for CbSetCurSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETCURSEL.into(),
+			msg_id: co::WM::CB_SETCURSEL,
 			wparam: match self.index {
 				Some(index) => index as i32,
 				None => -1,
@@ -669,7 +669,7 @@ impl MsgSend for CbSetDroppedWidth {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETDROPPEDWIDTH.into(),
+			msg_id: co::WM::CB_SETDROPPEDWIDTH,
 			wparam: self.min_width as _,
 			lparam: 0,
 		}
@@ -697,7 +697,7 @@ impl MsgSend for CbSetEditSel {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETEDITSEL.into(),
+			msg_id: co::WM::CB_SETEDITSEL,
 			wparam: 0,
 			lparam: MAKEDWORD(
 				self.start_pos.map_or(-1, |pos| pos as i16) as _,
@@ -727,7 +727,7 @@ impl MsgSend for CbSetExtendedUi {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETEXTENDEDUI.into(),
+			msg_id: co::WM::CB_SETEXTENDEDUI,
 			wparam: self.use_extended_ui as _,
 			lparam: 0,
 		}
@@ -751,7 +751,7 @@ impl MsgSend for CbSetHorizontalExtent {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETHORIZONTALEXTENT.into(),
+			msg_id: co::WM::CB_SETHORIZONTALEXTENT,
 			wparam: self.scrollable_width as _,
 			lparam: 0,
 		}
@@ -779,7 +779,7 @@ impl MsgSend for CbSetItemData {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETITEMDATA.into(),
+			msg_id: co::WM::CB_SETITEMDATA,
 			wparam: self.index as _,
 			lparam: self.data,
 		}
@@ -807,7 +807,7 @@ impl MsgSend for CbSetItemHeight {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETITEMHEIGHT.into(),
+			msg_id: co::WM::CB_SETITEMHEIGHT,
 			wparam: self.component as _,
 			lparam: self.height as _,
 		}
@@ -834,7 +834,7 @@ impl MsgSend for CbSetLocale {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETLOCALE.into(),
+			msg_id: co::WM::CB_SETLOCALE,
 			wparam: u16::from(self.locale) as _,
 			lparam: 0,
 		}
@@ -858,7 +858,7 @@ impl MsgSend for CbSetTopIndex {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SETTOPINDEX.into(),
+			msg_id: co::WM::CB_SETTOPINDEX,
 			wparam: self.index as _,
 			lparam: 0,
 		}
@@ -882,7 +882,7 @@ impl MsgSend for CbShowDropDown {
 
 	fn as_generic_wm(&mut self) -> Wm {
 		Wm {
-			msg_id: co::WM::CB_SHOWDROPDOWN.into(),
+			msg_id: co::WM::CB_SHOWDROPDOWN,
 			wparam: self.show as _,
 			lparam: 0,
 		}
