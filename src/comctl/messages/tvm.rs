@@ -606,7 +606,7 @@ impl<'a> MsgSend for TvmHitTest<'a> {
 		Wm {
 			msg_id: co::TVM::HITTEST.into(),
 			wparam: 0,
-			lparam: &mut self.info as *mut _ as _,
+			lparam: self.info as *const _ as _,
 		}
 	}
 }
