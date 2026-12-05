@@ -34,15 +34,6 @@ const_wm! { BCM;
 	SETSHIELD BCM_FIRST + 0x000c
 }
 
-const_nm! { BCN;
-	/// Button control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-notifications)
-	/// (`i32`).
-	=>
-	HOTITEMCHANGE BCN_FIRST + 0x0001
-	DROPDOWN BCN_FIRST + 0x0002
-}
-
 const_bitflag! { BCSIF: u32;
 	/// [`BUTTON_SPLITINFO`](crate::BUTTON_SPLITINFO) `mask` (`u32`).
 	=>
@@ -256,20 +247,6 @@ const_wm! { DTM;
 	GETIDEALSIZE DTM_FIRST + 15
 }
 
-const_nm! { DTN;
-	/// Date and time picker control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-date-and-time-picker-control-reference-notifications)
-	/// (`i32`).
-	=>
-	CLOSEUP DTN_FIRST2
-	DATETIMECHANGE DTN_FIRST2 - 6
-	DROPDOWN DTN_FIRST2 - 1
-	FORMAT DTN_FIRST - 3
-	FORMATQUERY DTN_FIRST - 2
-	USERSTRING DTN_FIRST - 5
-	WMKEYDOWN DTN_FIRST - 4
-}
-
 const_ws! { DTS;
 	/// Date and time picker control
 	/// [styles](https://learn.microsoft.com/en-us/windows/win32/controls/date-and-time-picker-control-styles)
@@ -447,32 +424,6 @@ const_wm! { HDM;
 	GETOVERFLOWRECT HDM_FIRST + 26
 	GETFOCUSEDITEM HDM_FIRST + 27
 	SETFOCUSEDITEM HDM_FIRST + 28
-}
-
-const_nm! { HDN;
-	/// Header control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-header-control-reference-notifications)
-	/// (`i32`).
-	=>
-	GETDISPINFO HDN_FIRST - 29
-	TRACK HDN_FIRST - 28
-	ENDTRACK HDN_FIRST - 27
-	BEGINTRACK HDN_FIRST - 26
-	DIVIDERDBLCLICK HDN_FIRST - 25
-	ITEMDBLCLICK HDN_FIRST - 23
-	ITEMCLICK HDN_FIRST - 22
-	ITEMCHANGED HDN_FIRST - 21
-	ITEMCHANGING HDN_FIRST - 20
-	OVERFLOWCLICK HDN_FIRST - 19
-	DROPDOWN HDN_FIRST - 18
-	ITEMKEYDOWN HDN_FIRST - 17
-	ITEMSTATEICONCLICK HDN_FIRST - 16
-	ENDFILTEREDIT HDN_FIRST - 15
-	BEGINFILTEREDIT HDN_FIRST - 14
-	FILTERBTNCLICK HDN_FIRST - 13
-	FILTERCHANGE HDN_FIRST - 12
-	ENDDRAG HDN_FIRST - 11
-	BEGINDRAG HDN_FIRST - 10
 }
 
 const_ws! { HDS;
@@ -663,14 +614,6 @@ const_wm! { IPM;
 	SETRANGE WM::USER.raw() + 103
 	SETFOCUS WM::USER.raw() + 104
 	ISBLANK WM::USER.raw() + 105
-}
-
-const_nm! { IPN;
-	/// IP address control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-ip-address-control-reference-notifications)
-	/// (`i32`).
-	=>
-	FIELDCHANGED IPN_FIRST - 0
 }
 
 const_bitflag! { LIF: u32;
@@ -1130,40 +1073,6 @@ const_wm! { LVM;
 	GETNEXTITEMINDEX LVM_FIRST + 211
 }
 
-const_nm! { LVN;
-	/// List view control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-list-view-control-reference-notifications)
-	/// (`i32`).
-	=>
-	ITEMCHANGING LVN_FIRST - 0
-	ITEMCHANGED LVN_FIRST - 1
-	INSERTITEM LVN_FIRST - 2
-	DELETEITEM LVN_FIRST - 3
-	DELETEALLITEMS LVN_FIRST - 4
-	BEGINLABELEDIT LVN_FIRST - 75
-	ENDLABELEDIT LVN_FIRST - 76
-	COLUMNCLICK LVN_FIRST - 8
-	BEGINDRAG LVN_FIRST - 9
-	BEGINRDRAG LVN_FIRST - 11
-	ODCACHEHINT LVN_FIRST - 13
-	ODFINDITEM LVN_FIRST - 79
-	ITEMACTIVATE LVN_FIRST - 14
-	ODSTATECHANGED LVN_FIRST - 15
-	HOTTRACK LVN_FIRST - 21
-	GETDISPINFO LVN_FIRST - 77
-	SETDISPINFO LVN_FIRST - 78
-	KEYDOWN LVN_FIRST - 55
-	MARQUEEBEGIN LVN_FIRST - 56
-	GETINFOTIP LVN_FIRST - 58
-	INCREMENTALSEARCH LVN_FIRST - 63
-	COLUMNDROPDOWN LVN_FIRST - 64
-	COLUMNOVERFLOWCLICK LVN_FIRST - 66
-	BEGINSCROLL LVN_FIRST - 80
-	ENDSCROLL LVN_FIRST - 81
-	LINKCLICK LVN_FIRST - 84
-	GETEMPTYMARKUP LVN_FIRST - 87
-}
-
 const_bitflag! { LVNI: u32;
 	/// [`LvmGetNextItem`](crate::msg::LvmGetNextItem) relationship (`u32`).
 	=>
@@ -1398,17 +1307,6 @@ const_ordinary! { MCMV: u32;
 	CENTURY 3
 }
 
-const_nm! { MCN;
-	/// Month calendar control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-month-calendar-control-reference-notifications)
-	/// (`i32`).
-	=>
-	SELECT MCN_FIRST
-	GETDAYSTATE MCN_FIRST - 1
-	SELCHANGE MCN_FIRST - 3
-	VIEWCHANGE MCN_FIRST - 4
-}
-
 const_ws! { MCS;
 	/// Month calendar control
 	/// [styles](https://learn.microsoft.com/en-us/windows/win32/controls/month-calendar-control-styles)
@@ -1437,9 +1335,27 @@ const_ordinary! { MCSC: u8;
 	TRAILINGTEXT 5
 }
 
-const_nm! { NM;
-	/// [Notification codes](https://learn.microsoft.com/en-us/windows/win32/controls/common-control-reference#notifications)
-	/// shared among controls (`i32`).
+const_ordinary! { NM: i32;
+	/// Common control notification codes (`i32`).
+	///
+	/// The [general](https://learn.microsoft.com/en-us/windows/win32/controls/common-control-reference#notifications)
+	/// codes have `NM` prefix, but the specific control codes have their
+	/// prefixes further added:
+	///
+	/// * [button](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-notifications) – `BCN`
+	/// * [date and time picker](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-date-and-time-picker-control-reference-notifications) – `DTN`
+	/// * [header](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-header-control-reference-notifications) – `HDN`
+	/// * [IP address](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-ip-address-control-reference-notifications) – `IPN`
+	/// * [list view](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-list-view-control-reference-notifications) – `LVN`
+	/// * [month calendar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-month-calendar-control-reference-notifications) – `MCN`
+	/// * [property sheet](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-property-sheets-reference-notifications) – `PSN`
+	/// * [rebar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-rebar-control-reference-notifications) – `RBN`
+	/// * [status bar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-status-bars-reference-notifications) – `SBN`
+	/// * [toolbar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-toolbar-control-reference-notifications) – `TBN`
+	/// * [tab](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-tab-control-reference-notifications) – `TCN`
+	/// * [trackbar](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-trackbar-control-reference-notifications) – `TRBN`
+	/// * [tree view](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-tree-view-control-reference-notifications) – `TVN`
+	/// * [up-down](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-up-down-control-reference-notifications) – `UDN`
 	=>
 	OUTOFMEMORY NM_FIRST - 1
 	CLICK NM_FIRST - 2
@@ -1460,6 +1376,155 @@ const_nm! { NM;
 	LDOWN NM_FIRST - 20
 	RDOWN NM_FIRST - 21
 	THEMECHANGED NM_FIRST - 22
+
+	BCN_HOTITEMCHANGE BCN_FIRST + 0x0001
+	BCN_DROPDOWN BCN_FIRST + 0x0002
+
+	DTN_CLOSEUP DTN_FIRST2
+	DTN_DATETIMECHANGE DTN_FIRST2 - 6
+	DTN_DROPDOWN DTN_FIRST2 - 1
+	DTN_FORMAT DTN_FIRST - 3
+	DTN_FORMATQUERY DTN_FIRST - 2
+	DTN_USERSTRING DTN_FIRST - 5
+	DTN_WMKEYDOWN DTN_FIRST - 4
+
+	HDN_GETDISPINFO HDN_FIRST - 29
+	HDN_TRACK HDN_FIRST - 28
+	HDN_ENDTRACK HDN_FIRST - 27
+	HDN_BEGINTRACK HDN_FIRST - 26
+	HDN_DIVIDERDBLCLICK HDN_FIRST - 25
+	HDN_ITEMDBLCLICK HDN_FIRST - 23
+	HDN_ITEMCLICK HDN_FIRST - 22
+	HDN_ITEMCHANGED HDN_FIRST - 21
+	HDN_ITEMCHANGING HDN_FIRST - 20
+	HDN_OVERFLOWCLICK HDN_FIRST - 19
+	HDN_DROPDOWN HDN_FIRST - 18
+	HDN_ITEMKEYDOWN HDN_FIRST - 17
+	HDN_ITEMSTATEICONCLICK HDN_FIRST - 16
+	HDN_ENDFILTEREDIT HDN_FIRST - 15
+	HDN_BEGINFILTEREDIT HDN_FIRST - 14
+	HDN_FILTERBTNCLICK HDN_FIRST - 13
+	HDN_FILTERCHANGE HDN_FIRST - 12
+	HDN_ENDDRAG HDN_FIRST - 11
+	HDN_BEGINDRAG HDN_FIRST - 10
+
+	IPN_FIELDCHANGED IPN_FIRST - 0
+
+	LVN_ITEMCHANGING LVN_FIRST - 0
+	LVN_ITEMCHANGED LVN_FIRST - 1
+	LVN_INSERTITEM LVN_FIRST - 2
+	LVN_DELETEITEM LVN_FIRST - 3
+	LVN_DELETEALLITEMS LVN_FIRST - 4
+	LVN_BEGINLABELEDIT LVN_FIRST - 75
+	LVN_ENDLABELEDIT LVN_FIRST - 76
+	LVN_COLUMNCLICK LVN_FIRST - 8
+	LVN_BEGINDRAG LVN_FIRST - 9
+	LVN_BEGINRDRAG LVN_FIRST - 11
+	LVN_ODCACHEHINT LVN_FIRST - 13
+	LVN_ODFINDITEM LVN_FIRST - 79
+	LVN_ITEMACTIVATE LVN_FIRST - 14
+	LVN_ODSTATECHANGED LVN_FIRST - 15
+	LVN_HOTTRACK LVN_FIRST - 21
+	LVN_GETDISPINFO LVN_FIRST - 77
+	LVN_SETDISPINFO LVN_FIRST - 78
+	LVN_KEYDOWN LVN_FIRST - 55
+	LVN_MARQUEEBEGIN LVN_FIRST - 56
+	LVN_GETINFOTIP LVN_FIRST - 58
+	LVN_INCREMENTALSEARCH LVN_FIRST - 63
+	LVN_COLUMNDROPDOWN LVN_FIRST - 64
+	LVN_COLUMNOVERFLOWCLICK LVN_FIRST - 66
+	LVN_BEGINSCROLL LVN_FIRST - 80
+	LVN_ENDSCROLL LVN_FIRST - 81
+	LVN_LINKCLICK LVN_FIRST - 84
+	LVN_GETEMPTYMARKUP LVN_FIRST - 87
+
+	MCN_SELECT MCN_FIRST
+	MCN_GETDAYSTATE MCN_FIRST - 1
+	MCN_SELCHANGE MCN_FIRST - 3
+	MCN_VIEWCHANGE MCN_FIRST - 4
+
+	PSN_SETACTIVE PSN_FIRST - 0
+	PSN_KILLACTIVE PSN_FIRST - 1
+	PSN_APPLY PSN_FIRST - 2
+	PSN_RESET PSN_FIRST - 3
+	PSN_HELP PSN_FIRST - 5
+	PSN_WIZBACK PSN_FIRST - 6
+	PSN_WIZNEXT PSN_FIRST - 7
+	PSN_WIZFINISH PSN_FIRST - 8
+	PSN_QUERYCANCEL PSN_FIRST - 9
+	PSN_GETOBJECT PSN_FIRST - 10
+	PSN_TRANSLATEACCELERATOR PSN_FIRST - 12
+	PSN_QUERYINITIALFOCUS PSN_FIRST - 13
+
+	RBN_HEIGHTCHANGE RBN_FIRST - 0
+	RBN_GETOBJECT RBN_FIRST - 1
+	RBN_LAYOUTCHANGED RBN_FIRST - 2
+	RBN_AUTOSIZE RBN_FIRST - 3
+	RBN_BEGINDRAG RBN_FIRST - 4
+	RBN_ENDDRAG RBN_FIRST - 5
+	RBN_DELETINGBAND RBN_FIRST - 6
+	RBN_DELETEDBAND RBN_FIRST - 7
+	RBN_CHILDSIZE RBN_FIRST - 8
+	RBN_CHEVRONPUSHED RBN_FIRST - 10
+	RBN_SPLITTERDRAG RBN_FIRST - 11
+	RBN_MINMAX RBN_FIRST - 21
+	RBN_AUTOBREAK RBN_FIRST - 22
+
+	SBN_SIMPLEMODECHANGE SBN_FIRST - 0
+
+	TBN_BEGINADJUST TBN_FIRST - 3
+	TBN_BEGINDRAG TBN_FIRST - 1
+	TBN_CUSTHELP TBN_FIRST - 9
+	TBN_DELETINGBUTTON TBN_FIRST - 15
+	TBN_DRAGOUT TBN_FIRST - 14
+	TBN_DRAGOVER TBN_FIRST - 27
+	TBN_DROPDOWN TBN_FIRST - 10
+	TBN_DUPACCELERATOR TBN_FIRST - 25
+	TBN_ENDADJUST TBN_FIRST - 4
+	TBN_ENDDRAG TBN_FIRST - 2
+	TBN_GETBUTTONINFO TBN_FIRST - 20
+	TBN_GETDISPINFO TBN_FIRST - 17
+	TBN_GETINFOTIP TBN_FIRST - 19
+	TBN_GETOBJECT TBN_FIRST - 12
+	TBN_HOTITEMCHANGE TBN_FIRST - 13
+	TBN_INITCUSTOMIZE TBN_FIRST - 23
+	TBN_MAPACCELERATOR TBN_FIRST - 28
+	TBN_QUERYDELETE TBN_FIRST - 7
+	TBN_QUERYINSERT TBN_FIRST - 6
+	TBN_RESET TBN_FIRST - 5
+	TBN_RESTORE TBN_FIRST - 21
+	TBN_SAVE TBN_FIRST - 22
+	TBN_TOOLBARCHANGE TBN_FIRST - 8
+	TBN_WRAPACCELERATOR TBN_FIRST - 26
+	TBN_WRAPHOTITEM TBN_FIRST - 24
+
+	TCN_FOCUSCHANGE TCN_FIRST - 4
+	TCN_GETOBJECT TCN_FIRST - 3
+	TCN_KEYDOWN TCN_FIRST - 0
+	TCN_SELCHANGE TCN_FIRST - 1
+	TCN_SELCHANGING TCN_FIRST - 2
+
+	TRBN_THUMBPOSCHANGING TRBN_FIRST - 1
+
+	TVN_SELCHANGING TVN_FIRST - 50
+	TVN_SELCHANGED TVN_FIRST - 51
+	TVN_GETDISPINFO TVN_FIRST - 52
+	TVN_SETDISPINFO TVN_FIRST - 53
+	TVN_ITEMEXPANDING TVN_FIRST - 54
+	TVN_ITEMEXPANDED TVN_FIRST - 55
+	TVN_BEGINDRAG TVN_FIRST - 56
+	TVN_BEGINRDRAG TVN_FIRST - 57
+	TVN_DELETEITEM TVN_FIRST - 58
+	TVN_BEGINLABELEDIT TVN_FIRST - 59
+	TVN_ENDLABELEDIT TVN_FIRST - 60
+	TVN_KEYDOWN TVN_FIRST - 12
+	TVN_GETINFOTIP TVN_FIRST - 14
+	TVN_SINGLEEXPAND TVN_FIRST - 15
+	TVN_ITEMCHANGING TVN_FIRST - 17
+	TVN_ITEMCHANGED TVN_FIRST - 19
+	TVN_ASYNCDRAW TVN_FIRST - 20
+
+	UDN_DELTAPOS UDN_FIRST - 1
 }
 
 const_ws! { PBS;
@@ -1604,25 +1669,6 @@ const_wm! { PSM;
 	SETBUTTONTEXT WM::USER.raw() + 140
 }
 
-const_nm! { PSN;
-	/// Property sheet `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-property-sheets-reference-notifications)
-	/// (`i32`).
-	=>
-	SETACTIVE PSN_FIRST - 0
-	KILLACTIVE PSN_FIRST - 1
-	APPLY PSN_FIRST - 2
-	RESET PSN_FIRST - 3
-	HELP PSN_FIRST - 5
-	WIZBACK PSN_FIRST - 6
-	WIZNEXT PSN_FIRST - 7
-	WIZFINISH PSN_FIRST - 8
-	QUERYCANCEL PSN_FIRST - 9
-	GETOBJECT PSN_FIRST - 10
-	TRANSLATEACCELERATOR PSN_FIRST - 12
-	QUERYINITIALFOCUS PSN_FIRST - 13
-}
-
 const_ordinary! { PSNRET: u32;
 	/// [`PSN_APPLY`](crate::prelude::GuiEventsPropSheetPage::psn_apply) return
 	/// type (`u32`).
@@ -1728,26 +1774,6 @@ const_wm! { RB;
 	SETBANDWIDTH WM::USER.raw() + 44
 }
 
-const_nm! { RBN;
-	/// Rebar control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-rebar-control-reference-notifications)
-	/// (`i32`).
-	=>
-	HEIGHTCHANGE RBN_FIRST - 0
-	GETOBJECT RBN_FIRST - 1
-	LAYOUTCHANGED RBN_FIRST - 2
-	AUTOSIZE RBN_FIRST - 3
-	BEGINDRAG RBN_FIRST - 4
-	ENDDRAG RBN_FIRST - 5
-	DELETINGBAND RBN_FIRST - 6
-	DELETEDBAND RBN_FIRST - 7
-	CHILDSIZE RBN_FIRST - 8
-	CHEVRONPUSHED RBN_FIRST - 10
-	SPLITTERDRAG RBN_FIRST - 11
-	MINMAX RBN_FIRST - 21
-	AUTOBREAK RBN_FIRST - 22
-}
-
 const_ws! { RBS;
 	/// Rebar control
 	/// [styles](https://learn.microsoft.com/en-us/windows/win32/controls/rebar-control-styles)
@@ -1798,14 +1824,6 @@ const_ws! { SBARS;
 	NoValue 0
 	SIZEGRIP 0x0100
 	TOOLTIPS 0x0800
-}
-
-const_nm! { SBN;
-	/// Status bar control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-status-bars-reference-notifications)
-	/// (`i32`).
-	=>
-	SIMPLEMODECHANGE SBN_FIRST - 0
 }
 
 const_ordinary! { SBT: u16;
@@ -1986,38 +2004,6 @@ const_bitflag! { TBMF: u32;
 	BUTTONSPACING 0x0000_0004
 }
 
-const_nm! { TBN;
-	/// Toolbar control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-toolbar-control-reference-notifications)
-	/// (`i32`).
-	=>
-	BEGINADJUST TBN_FIRST - 3
-	BEGINDRAG TBN_FIRST - 1
-	CUSTHELP TBN_FIRST - 9
-	DELETINGBUTTON TBN_FIRST - 15
-	DRAGOUT TBN_FIRST - 14
-	DRAGOVER TBN_FIRST - 27
-	DROPDOWN TBN_FIRST - 10
-	DUPACCELERATOR TBN_FIRST - 25
-	ENDADJUST TBN_FIRST - 4
-	ENDDRAG TBN_FIRST - 2
-	GETBUTTONINFO TBN_FIRST - 20
-	GETDISPINFO TBN_FIRST - 17
-	GETINFOTIP TBN_FIRST - 19
-	GETOBJECT TBN_FIRST - 12
-	HOTITEMCHANGE TBN_FIRST - 13
-	INITCUSTOMIZE TBN_FIRST - 23
-	MAPACCELERATOR TBN_FIRST - 28
-	QUERYDELETE TBN_FIRST - 7
-	QUERYINSERT TBN_FIRST - 6
-	RESET TBN_FIRST - 5
-	RESTORE TBN_FIRST - 21
-	SAVE TBN_FIRST - 22
-	TOOLBARCHANGE TBN_FIRST - 8
-	WRAPACCELERATOR TBN_FIRST - 26
-	WRAPHOTITEM TBN_FIRST - 24
-}
-
 const_ws! { TBS;
 	/// Trackbar control
 	/// [styles](https://learn.microsoft.com/en-us/windows/win32/controls/trackbar-control-styles)
@@ -2149,18 +2135,6 @@ const_wm! { TCM;
 	GETEXTENDEDSTYLE TCM_FIRST + 53
 	SETUNICODEFORMAT CCM::SETUNICODEFORMAT.0
 	GETUNICODEFORMAT CCM::GETUNICODEFORMAT.0
-}
-
-const_nm! { TCN;
-	/// Tab control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-tab-control-reference-notifications)
-	/// (`i32`).
-	=>
-	FOCUSCHANGE TCN_FIRST - 4
-	GETOBJECT TCN_FIRST - 3
-	KEYDOWN TCN_FIRST - 0
-	SELCHANGE TCN_FIRST - 1
-	SELCHANGING TCN_FIRST - 2
 }
 
 const_ws! { TCS;
@@ -2316,14 +2290,6 @@ const_wm! { TRBM;
 	SETPOSNOTIFY WM::USER.raw() + 34
 	SETUNICODEFORMAT CCM::SETUNICODEFORMAT.0
 	GETUNICODEFORMAT CCM::GETUNICODEFORMAT.0
-}
-
-const_nm! { TRBN;
-	/// Trackbar control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-trackbar-control-reference-notifications)
-	/// (`i32`).
-	=>
-	THUMBPOSCHANGING TRBN_FIRST - 1
 }
 
 const_ordinary! { TTI: i32;
@@ -2511,30 +2477,6 @@ const_wm! { TVM;
 	GETITEMPARTRECT TVM_FIRST + 72
 }
 
-const_nm! { TVN;
-	/// Tree view control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-tree-view-control-reference-notifications)
-	/// (`i32`).
-	=>
-	SELCHANGING TVN_FIRST - 50
-	SELCHANGED TVN_FIRST - 51
-	GETDISPINFO TVN_FIRST - 52
-	SETDISPINFO TVN_FIRST - 53
-	ITEMEXPANDING TVN_FIRST - 54
-	ITEMEXPANDED TVN_FIRST - 55
-	BEGINDRAG TVN_FIRST - 56
-	BEGINRDRAG TVN_FIRST - 57
-	DELETEITEM TVN_FIRST - 58
-	BEGINLABELEDIT TVN_FIRST - 59
-	ENDLABELEDIT TVN_FIRST - 60
-	KEYDOWN TVN_FIRST - 12
-	GETINFOTIP TVN_FIRST - 14
-	SINGLEEXPAND TVN_FIRST - 15
-	ITEMCHANGING TVN_FIRST - 17
-	ITEMCHANGED TVN_FIRST - 19
-	ASYNCDRAW TVN_FIRST - 20
-}
-
 const_ws! { TVS;
 	/// Tree view control
 	/// [styles](https://learn.microsoft.com/en-us/windows/win32/controls/tree-view-control-window-styles)
@@ -2609,14 +2551,6 @@ const_wm! { UDM;
 	GETUNICODEFORMAT CCM::GETUNICODEFORMAT.0
 	SETPOS32 WM::USER.raw() + 113
 	GETPOS32 WM::USER.raw() + 114
-}
-
-const_nm! { UDN;
-	/// Up-down control `WM_NOTIFY`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-up-down-control-reference-notifications)
-	/// (`i32`).
-	=>
-	DELTAPOS UDN_FIRST - 1
 }
 
 const_ws! { UDS;

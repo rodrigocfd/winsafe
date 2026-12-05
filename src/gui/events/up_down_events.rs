@@ -21,7 +21,7 @@ pub trait GuiEventsUpDown: priv_ctrl_events::GuiEvents {
 		/// notification.
 	}
 
-	fn_nfy_withparm_i32ret! { udn_delta_pos, co::UDN::DELTAPOS, NMUPDOWN;
+	fn_nfy_withparm_i32ret! { udn_delta_pos, co::NM::UDN_DELTAPOS, NMUPDOWN;
 		/// [`UDN_DELTAPOS`](https://learn.microsoft.com/en-us/windows/win32/controls/udn-deltapos)
 		/// notification.
 	}

@@ -23,7 +23,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn() -> AnyResult<co::PSNRET> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::APPLY, move |_| Ok(func()?.raw() as _));
+		self.wm_notify(0u16, co::NM::PSN_APPLY, move |_| Ok(func()?.raw() as _));
 	}
 
 	/// [`PSN_GETOBJECT`](https://learn.microsoft.com/en-us/windows/win32/controls/psn-getobject)
@@ -33,7 +33,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 		F: Fn(&NMOBJECTNOTIFY) -> AnyResult<()> + 'static,
 	{
 		let def_proc_val = self.wnd_ty().def_proc_val();
-		self.wm_notify(0u16, co::PSN::GETOBJECT, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_GETOBJECT, move |p| {
 			func(unsafe { p.cast_nmhdr_mut::<NMOBJECTNOTIFY>() })?;
 			Ok(def_proc_val)
 		});
@@ -46,7 +46,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 		F: Fn(&PSHNOTIFY) -> AnyResult<()> + 'static,
 	{
 		let def_proc_val = self.wnd_ty().def_proc_val();
-		self.wm_notify(0u16, co::PSN::HELP, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_HELP, move |p| {
 			func(unsafe { p.cast_nmhdr_mut::<PSHNOTIFY>() })?;
 			Ok(def_proc_val)
 		});
@@ -58,7 +58,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn(&PSHNOTIFY) -> AnyResult<bool> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::KILLACTIVE, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_KILLACTIVE, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr::<PSHNOTIFY>() })? as _)
 		});
 	}
@@ -69,7 +69,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn(&PSHNOTIFY) -> AnyResult<bool> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::QUERYCANCEL, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_QUERYCANCEL, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr::<PSHNOTIFY>() })? as _)
 		});
 	}
@@ -80,7 +80,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn(&PSHNOTIFY) -> AnyResult<Option<HWND>> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::QUERYINITIALFOCUS, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_QUERYINITIALFOCUS, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr::<PSHNOTIFY>() })?.map_or(0, |h| h.ptr() as _))
 		});
 	}
@@ -92,7 +92,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 		F: Fn(&PSHNOTIFY) -> AnyResult<()> + 'static,
 	{
 		let def_proc_val = self.wnd_ty().def_proc_val();
-		self.wm_notify(0u16, co::PSN::RESET, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_RESET, move |p| {
 			func(unsafe { p.cast_nmhdr_mut::<PSHNOTIFY>() })?;
 			Ok(def_proc_val)
 		});
@@ -104,7 +104,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn(&PSHNOTIFY) -> AnyResult<i32> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::SETACTIVE, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_SETACTIVE, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr::<PSHNOTIFY>() })? as _)
 		});
 	}
@@ -115,7 +115,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn() -> AnyResult<co::PSNRET> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::TRANSLATEACCELERATOR, move |_| Ok(func()?.raw() as _));
+		self.wm_notify(0u16, co::NM::PSN_TRANSLATEACCELERATOR, move |_| Ok(func()?.raw() as _));
 	}
 
 	/// [`PSN_WIZBACK`](https://learn.microsoft.com/en-us/windows/win32/controls/psn-wizback)
@@ -124,7 +124,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn(&PSHNOTIFY) -> AnyResult<i32> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::WIZBACK, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_WIZBACK, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr::<PSHNOTIFY>() })? as _)
 		});
 	}
@@ -135,7 +135,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn(&PSHNOTIFY) -> AnyResult<bool> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::WIZFINISH, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_WIZFINISH, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr::<PSHNOTIFY>() })? as _)
 		});
 	}
@@ -146,7 +146,7 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	where
 		F: Fn(&PSHNOTIFY) -> AnyResult<i32> + 'static,
 	{
-		self.wm_notify(0u16, co::PSN::WIZNEXT, move |p| {
+		self.wm_notify(0u16, co::NM::PSN_WIZNEXT, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr::<PSHNOTIFY>() })? as _)
 		});
 	}

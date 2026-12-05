@@ -17,7 +17,7 @@ struct StorageCmd {
 	fun: Box<dyn Fn() -> AnyResult<()>>,
 }
 struct StorageNfy {
-	id: (u16, NmhdrCode),
+	id: (u16, co::NM),
 	fun: Box<dyn Fn(msg::WmNotify) -> AnyResult<isize>>,
 }
 struct StorageTmr {
@@ -1027,7 +1027,7 @@ pub trait GuiEventsParent: GuiEventsWindow {
 	///     },
 	/// );
 	/// ```
-	fn wm_notify<F>(&self, id_from: impl Into<u16>, code: impl Into<NmhdrCode>, func: F)
+	fn wm_notify<F>(&self, id_from: impl Into<u16>, code: co::NM, func: F)
 	where
 		F: Fn(msg::WmNotify) -> AnyResult<isize> + 'static;
 
@@ -1105,7 +1105,7 @@ impl GuiEventsParent for BaseWndEvents {
 		});
 	}
 
-	fn wm_notify<F>(&self, id_from: impl Into<u16>, code: impl Into<NmhdrCode>, func: F)
+	fn wm_notify<F>(&self, id_from: impl Into<u16>, code: co::NM, func: F)
 	where
 		F: Fn(msg::WmNotify) -> AnyResult<isize> + 'static,
 	{

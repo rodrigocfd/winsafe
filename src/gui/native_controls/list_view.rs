@@ -231,7 +231,7 @@ impl<T> ListView<T> {
 				let mut nmlvkd = NMLVKEYDOWN::default();
 				nmlvkd.hdr.hwndFrom = unsafe { self2.hwnd().raw_copy() };
 				nmlvkd.hdr.set_idFrom(self2.ctrl_id());
-				nmlvkd.hdr.code = co::LVN::KEYDOWN.into();
+				nmlvkd.hdr.code = co::NM::LVN_KEYDOWN;
 				nmlvkd.wVKey = co::VK::RETURN;
 
 				let hparent = self2.hwnd().GetAncestor(co::GA::PARENT).unwrap();
@@ -248,7 +248,7 @@ impl<T> ListView<T> {
 		parent
 			.as_ref()
 			.before_on()
-			.wm_notify(self.ctrl_id(), co::LVN::KEYDOWN, move |p| {
+			.wm_notify(self.ctrl_id(), co::NM::LVN_KEYDOWN, move |p| {
 				let lvnk = unsafe { p.cast_nmhdr::<NMLVKEYDOWN>() };
 				let has_ctrl = GetAsyncKeyState(co::VK::CONTROL);
 				let has_shift = GetAsyncKeyState(co::VK::SHIFT);
@@ -278,7 +278,7 @@ impl<T> ListView<T> {
 		parent
 			.as_ref()
 			.after_on()
-			.wm_notify(self.ctrl_id(), co::LVN::DELETEITEM, move |p| {
+			.wm_notify(self.ctrl_id(), co::NM::LVN_DELETEITEM, move |p| {
 				let nmlv = unsafe { p.cast_nmhdr::<NMLISTVIEW>() };
 				let item = self2.items().get(nmlv.iItem as _);
 

@@ -60,7 +60,7 @@ pub(in crate::gui) mod priv_ctrl_events {
 		where
 			F: Fn() -> AnyResult<()> + 'static;
 
-		fn wm_notify<F>(&self, code: impl Into<NmhdrCode>, func: F)
+		fn wm_notify<F>(&self, code: co::NM, func: F)
 		where
 			F: Fn(msg::WmNotify) -> AnyResult<isize> + 'static;
 	}
@@ -107,7 +107,7 @@ impl priv_ctrl_events::GuiEvents for BaseCtrlEvents {
 		}
 	}
 
-	fn wm_notify<F>(&self, code: impl Into<NmhdrCode>, func: F)
+	fn wm_notify<F>(&self, code: co::NM, func: F)
 	where
 		F: Fn(msg::WmNotify) -> AnyResult<isize> + 'static,
 	{

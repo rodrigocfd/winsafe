@@ -16,42 +16,42 @@ use crate::macros::*;
 /// use winsafe::prelude::*;
 /// ```
 pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
-	fn_nfy_withparm_noret! { lvn_begin_drag, co::LVN::BEGINDRAG, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_begin_drag, co::NM::LVN_BEGINDRAG, NMLISTVIEW;
 		/// [`LVN_BEGINDRAG`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-begindrag)
 		/// notification.
 	}
 
-	fn_nfy_withparm_boolret! { lvn_begin_label_edit, co::LVN::BEGINLABELEDIT, NMLVDISPINFO;
+	fn_nfy_withparm_boolret! { lvn_begin_label_edit, co::NM::LVN_BEGINLABELEDIT, NMLVDISPINFO;
 		/// [`LVN_BEGINLABELEDIT`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-beginlabeledit)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_begin_r_drag, co::LVN::BEGINRDRAG, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_begin_r_drag, co::NM::LVN_BEGINRDRAG, NMLISTVIEW;
 		/// [`LVN_BEGINRDRAG`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-beginrdrag)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_begin_scroll, co::LVN::BEGINSCROLL, NMLVSCROLL;
+	fn_nfy_withparm_noret! { lvn_begin_scroll, co::NM::LVN_BEGINSCROLL, NMLVSCROLL;
 		/// [`LVN_BEGINSCROLL`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-beginscroll)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_column_click, co::LVN::COLUMNCLICK, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_column_click, co::NM::LVN_COLUMNCLICK, NMLISTVIEW;
 		/// [`LVN_COLUMNCLICK`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-columnclick)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_column_drop_down, co::LVN::COLUMNDROPDOWN, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_column_drop_down, co::NM::LVN_COLUMNDROPDOWN, NMLISTVIEW;
 		/// [`LVN_COLUMNDROPDOWN`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-columndropdown)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_column_overflow_click, co::LVN::COLUMNOVERFLOWCLICK, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_column_overflow_click, co::NM::LVN_COLUMNOVERFLOWCLICK, NMLISTVIEW;
 		/// [`LVN_COLUMNOVERFLOWCLICK`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-columnoverflowclick)
 		/// notification.
 	}
 
-	fn_nfy_noparm_boolret! { lvn_delete_all_items, co::LVN::DELETEALLITEMS;
+	fn_nfy_noparm_boolret! { lvn_delete_all_items, co::NM::LVN_DELETEALLITEMS;
 		/// [`LVN_DELETEALLITEMS`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-deleteallitems)
 		/// notification.
 		///
@@ -74,7 +74,7 @@ pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_nfy_withparm_noret! { lvn_delete_item, co::LVN::DELETEITEM, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_delete_item, co::NM::LVN_DELETEITEM, NMLISTVIEW;
 		/// [`LVN_DELETEITEM`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-deleteitem)
 		/// notification.
 		///
@@ -97,17 +97,17 @@ pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_nfy_withparm_boolret! { lvn_end_label_edit, co::LVN::ENDLABELEDIT, NMLVDISPINFO;
+	fn_nfy_withparm_boolret! { lvn_end_label_edit, co::NM::LVN_ENDLABELEDIT, NMLVDISPINFO;
 		/// [`LVN_ENDLABELEDIT`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-endlabeledit)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_end_scroll, co::LVN::ENDSCROLL, NMLVSCROLL;
+	fn_nfy_withparm_noret! { lvn_end_scroll, co::NM::LVN_ENDSCROLL, NMLVSCROLL;
 		/// [`LVN_ENDSCROLL`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-endscroll)
 		/// notification.
 	}
 
-	fn_nfy_withmutparm_noret! { lvn_get_disp_info, co::LVN::GETDISPINFO, NMLVDISPINFO;
+	fn_nfy_withmutparm_noret! { lvn_get_disp_info, co::NM::LVN_GETDISPINFO, NMLVDISPINFO;
 		/// [`LVN_GETDISPINFO`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-getdispinfo)
 		/// notification.
 	}
@@ -118,37 +118,37 @@ pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
 	where
 		F: Fn(&mut NMLVEMPTYMARKUP) -> AnyResult<bool> + 'static,
 	{
-		self.wm_notify(co::LVN::GETEMPTYMARKUP, move |p| {
+		self.wm_notify(co::NM::LVN_GETEMPTYMARKUP, move |p| {
 			Ok(func(unsafe { p.cast_nmhdr_mut::<NMLVEMPTYMARKUP>() })? as _)
 		});
 	}
 
-	fn_nfy_withparm_noret! { lvn_get_info_tip, co::LVN::GETINFOTIP, NMLVGETINFOTIP;
+	fn_nfy_withparm_noret! { lvn_get_info_tip, co::NM::LVN_GETINFOTIP, NMLVGETINFOTIP;
 		/// [`LVN_GETINFOTIP`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-getinfotip)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_hot_track, co::LVN::HOTTRACK, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_hot_track, co::NM::LVN_HOTTRACK, NMLISTVIEW;
 		/// [`LVN_HOTTRACK`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-hottrack)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_incremental_search, co::LVN::INCREMENTALSEARCH, NMLVFINDITEM;
+	fn_nfy_withparm_noret! { lvn_incremental_search, co::NM::LVN_INCREMENTALSEARCH, NMLVFINDITEM;
 		/// [`LVN_INCREMENTALSEARCH`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-incrementalsearch)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_insert_item, co::LVN::INSERTITEM, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_insert_item, co::NM::LVN_INSERTITEM, NMLISTVIEW;
 		/// [`LVN_INSERTITEM`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-insertitem)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_item_activate, co::LVN::ITEMACTIVATE, NMITEMACTIVATE;
+	fn_nfy_withparm_noret! { lvn_item_activate, co::NM::LVN_ITEMACTIVATE, NMITEMACTIVATE;
 		/// [`LVN_ITEMACTIVATE`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-itemactivate)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_item_changed, co::LVN::ITEMCHANGED, NMLISTVIEW;
+	fn_nfy_withparm_noret! { lvn_item_changed, co::NM::LVN_ITEMCHANGED, NMLISTVIEW;
 		/// [`LVN_ITEMCHANGED`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-itemchanged)
 		/// notification.
 		///
@@ -171,12 +171,12 @@ pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_nfy_withparm_boolret! { lvn_item_changing, co::LVN::ITEMCHANGING, NMLISTVIEW;
+	fn_nfy_withparm_boolret! { lvn_item_changing, co::NM::LVN_ITEMCHANGING, NMLISTVIEW;
 		/// [`LVN_ITEMCHANGING`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-itemchanging)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_key_down, co::LVN::KEYDOWN, NMLVKEYDOWN;
+	fn_nfy_withparm_noret! { lvn_key_down, co::NM::LVN_KEYDOWN, NMLVKEYDOWN;
 		/// [`LVN_KEYDOWN`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-keydown)
 		/// notification.
 		///
@@ -201,17 +201,17 @@ pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_nfy_withparm_noret! { lvn_link_click, co::LVN::LINKCLICK, NMLVLINK;
+	fn_nfy_withparm_noret! { lvn_link_click, co::NM::LVN_LINKCLICK, NMLVLINK;
 		/// [`LVN_LINKCLICK`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-linkclick)
 		/// notification.
 	}
 
-	fn_nfy_noparm_noret! { lvn_marquee_begin, co::LVN::MARQUEEBEGIN;
+	fn_nfy_noparm_noret! { lvn_marquee_begin, co::NM::LVN_MARQUEEBEGIN;
 		/// [`LVN_MARQUEEBEGIN`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-marqueebegin)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_od_cache_hint, co::LVN::ODCACHEHINT, NMLVCACHEHINT;
+	fn_nfy_withparm_noret! { lvn_od_cache_hint, co::NM::LVN_ODCACHEHINT, NMLVCACHEHINT;
 		/// [`LVN_ODCACHEHINT`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-odcachehint)
 		/// notification.
 	}
@@ -222,7 +222,7 @@ pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
 	where
 		F: Fn(&mut NMLVFINDITEM) -> AnyResult<Option<u32>> + 'static,
 	{
-		self.wm_notify(co::LVN::ODFINDITEM, move |p| {
+		self.wm_notify(co::NM::LVN_ODFINDITEM, move |p| {
 			Ok(match func(unsafe { p.cast_nmhdr_mut::<NMLVFINDITEM>() })? {
 				Some(idx) => idx as isize,
 				None => -1,
@@ -230,12 +230,12 @@ pub trait GuiEventsListView: priv_ctrl_events::GuiEvents {
 		});
 	}
 
-	fn_nfy_withparm_noret! { lvn_od_state_changed, co::LVN::ODSTATECHANGED, NMLVODSTATECHANGE;
+	fn_nfy_withparm_noret! { lvn_od_state_changed, co::NM::LVN_ODSTATECHANGED, NMLVODSTATECHANGE;
 		/// [`LVN_ODSTATECHANGED`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-odstatechanged)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { lvn_set_disp_info, co::LVN::SETDISPINFO, NMLVDISPINFO;
+	fn_nfy_withparm_noret! { lvn_set_disp_info, co::NM::LVN_SETDISPINFO, NMLVDISPINFO;
 		/// [`LVN_SETDISPINFO`](https://learn.microsoft.com/en-us/windows/win32/controls/lvn-setdispinfo)
 		/// notification.
 	}

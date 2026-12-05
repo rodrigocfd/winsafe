@@ -112,7 +112,7 @@ impl<T> TreeView<T> {
 		parent
 			.as_ref()
 			.after_on()
-			.wm_notify(self.ctrl_id(), co::TVN::DELETEITEM, move |p| {
+			.wm_notify(self.ctrl_id(), co::NM::TVN_DELETEITEM, move |p| {
 				let nmtv = unsafe { p.cast_nmhdr::<NMTREEVIEW>() };
 				let item = self2.items().get(&nmtv.itemOld.hItem);
 

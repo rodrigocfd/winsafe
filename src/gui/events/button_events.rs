@@ -16,12 +16,12 @@ use crate::macros::*;
 /// use winsafe::prelude::*;
 /// ```
 pub trait GuiEventsButton: priv_ctrl_events::GuiEvents {
-	fn_nfy_withparm_noret! { bcn_drop_down, co::BCN::DROPDOWN, NMBCDROPDOWN;
+	fn_nfy_withparm_noret! { bcn_drop_down, co::NM::BCN_DROPDOWN, NMBCDROPDOWN;
 		/// [`BCN_DROPDOWN`](https://learn.microsoft.com/en-us/windows/win32/controls/bcn-dropdown)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { bcn_hot_item_change, co::BCN::HOTITEMCHANGE, NMBCHOTITEM;
+	fn_nfy_withparm_noret! { bcn_hot_item_change, co::NM::BCN_HOTITEMCHANGE, NMBCHOTITEM;
 		/// [`BCN_HOTITEMCHANGE`](https://learn.microsoft.com/en-us/windows/win32/controls/bcn-hotitemchange)
 		/// notification.
 	}

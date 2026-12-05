@@ -41,22 +41,22 @@ pub trait GuiEventsTab: priv_ctrl_events::GuiEvents {
 		/// notification.
 	}
 
-	fn_nfy_noparm_noret! { tcn_focus_change, co::TCN::FOCUSCHANGE;
+	fn_nfy_noparm_noret! { tcn_focus_change, co::NM::TCN_FOCUSCHANGE;
 		/// [`TCN_FOCUSCHANGE`](https://learn.microsoft.com/en-us/windows/win32/controls/tcn-focuschange)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { tcn_get_object, co::TCN::GETOBJECT, NMOBJECTNOTIFY;
+	fn_nfy_withparm_noret! { tcn_get_object, co::NM::TCN_GETOBJECT, NMOBJECTNOTIFY;
 		/// [`TCN_GETOBJECT`](https://learn.microsoft.com/en-us/windows/win32/controls/tcn-getobject)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { tcn_key_down, co::TCN::KEYDOWN, NMTCKEYDOWN;
+	fn_nfy_withparm_noret! { tcn_key_down, co::NM::TCN_KEYDOWN, NMTCKEYDOWN;
 		/// [`TCN_KEYDOWN`](https://learn.microsoft.com/en-us/windows/win32/controls/tcn-keydown)
 		/// notification.
 	}
 
-	fn_nfy_noparm_noret! { tcn_sel_change, co::TCN::SELCHANGE;
+	fn_nfy_noparm_noret! { tcn_sel_change, co::NM::TCN_SELCHANGE;
 		/// [`TCN_SELCHANGE`](https://learn.microsoft.com/en-us/windows/win32/controls/tcn-selchange)
 		/// notification.
 		///
@@ -79,7 +79,7 @@ pub trait GuiEventsTab: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_nfy_noparm_boolret! { tcn_sel_changing, co::TCN::SELCHANGING;
+	fn_nfy_noparm_boolret! { tcn_sel_changing, co::NM::TCN_SELCHANGING;
 		/// [`TCN_SELCHANGING`](https://learn.microsoft.com/en-us/windows/win32/controls/tcn-selchanging)
 		/// notification.
 	}

@@ -289,55 +289,6 @@ macro_rules! const_cmd {
 }
 pub(crate) use const_cmd;
 
-/// Complete declaration of a constant for a WM_NOTIFY notification code,
-/// convertible to NmhdrCode.
-macro_rules! const_nm {
-	(
-		$name:ident;
-		$( #[$doc:meta] )*
-		=>
-		$(
-			$( #[$valdoc:meta] )*
-			$valname:ident $val:expr
-		)*
-	) => {
-		const_basic_decl! {
-			$name: i32;
-			$( #[$doc] )*
-			///
-			/// This is a [`WmNotify`](crate::msg::WmNotify) notification code,
-			/// convertible to/from [`NmhdrCode`](crate::NmhdrCode).
-		}
-		const_impl_bitflag!($name);
-		const_impl_debug_display!($name);
-		const_values_pub! {
-			$name;
-			$(
-				$( #[$valdoc] )*
-				$valname $val
-			)*
-		}
-		impl From<$name> for crate::NmhdrCode {
-			fn from(v: $name) -> Self {
-				Self::from_code(v.raw())
-			}
-		}
-		impl TryFrom<crate::NmhdrCode> for $name {
-			type Error = crate::co::ERROR;
-
-			fn try_from(value: crate::NmhdrCode) -> Result<Self, Self::Error> {
-				// Can't use match because some values are defined as a sum, then:
-				// "arbitrary expressions aren't allowed in patterns"
-				$(
-					if value.raw() == $val { return Ok(Self::$valname); }
-				)*
-				Err(crate::co::ERROR::INVALID_DATA)
-			}
-		}
-	};
-}
-pub(crate) use const_nm;
-
 /// Complete declaration of a constant for a window style, convertible to
 /// co::WS.
 macro_rules! const_ws {

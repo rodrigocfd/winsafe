@@ -16,12 +16,12 @@ use crate::macros::*;
 /// use winsafe::prelude::*;
 /// ```
 pub trait GuiEventsMonthCalendar: priv_ctrl_events::GuiEvents {
-	fn_nfy_withparm_noret! { mcn_get_day_state, co::MCN::GETDAYSTATE, NMDAYSTATE;
+	fn_nfy_withparm_noret! { mcn_get_day_state, co::NM::MCN_GETDAYSTATE, NMDAYSTATE;
 		/// [`MCN_GETDAYSTATE`](https://learn.microsoft.com/en-us/windows/win32/controls/mcn-getdaystate)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { mcn_sel_change, co::MCN::SELCHANGE, NMSELCHANGE;
+	fn_nfy_withparm_noret! { mcn_sel_change, co::NM::MCN_SELCHANGE, NMSELCHANGE;
 		/// [`MCN_SELCHANGE`](https://learn.microsoft.com/en-us/windows/win32/controls/mcn-selchange)
 		/// notification.
 		///
@@ -45,12 +45,12 @@ pub trait GuiEventsMonthCalendar: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_nfy_withparm_noret! { mcn_select, co::MCN::SELECT, NMSELCHANGE;
+	fn_nfy_withparm_noret! { mcn_select, co::NM::MCN_SELECT, NMSELCHANGE;
 		/// [`MCN_SELECT`](https://learn.microsoft.com/en-us/windows/win32/controls/mcn-select)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { mcn_view_change, co::MCN::VIEWCHANGE, NMVIEWCHANGE;
+	fn_nfy_withparm_noret! { mcn_view_change, co::NM::MCN_VIEWCHANGE, NMVIEWCHANGE;
 		/// [`MCN_VIEWCHANGE`](https://learn.microsoft.com/en-us/windows/win32/controls/mcn-viewchange)
 		/// notification.
 	}

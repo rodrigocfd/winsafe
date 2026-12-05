@@ -207,7 +207,7 @@ impl Tab {
 		parent
 			.as_ref()
 			.before_on()
-			.wm_notify(self.ctrl_id(), co::TCN::SELCHANGE, move |_| {
+			.wm_notify(self.ctrl_id(), co::NM::TCN_SELCHANGE, move |_| {
 				if let Some(sel_item) = self2.items().selected() {
 					self2.display_tab(sel_item.index());
 				}
