@@ -136,7 +136,7 @@ impl CheckBox {
 	pub fn set_state_and_trigger(&self, state: co::BST) -> SysResult<()> {
 		self.set_state(state);
 		self.hwnd().GetParent()?.SendCommand(AccelMenuCtrl::Ctrl {
-			notif_code: co::BN::CLICKED.into(),
+			notif_code: co::CMD::BN_CLICKED,
 			ctrl_id: self.ctrl_id(),
 			ctrl_hwnd: unsafe { self.hwnd().raw_copy() },
 		});

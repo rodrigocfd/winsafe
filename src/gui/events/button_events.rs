@@ -26,7 +26,7 @@ pub trait GuiEventsButton: priv_ctrl_events::GuiEvents {
 		/// notification.
 	}
 
-	fn_cmd_noparm_noret! { bn_clicked, co::BN::CLICKED;
+	fn_cmd_noparm_noret! { bn_clicked, co::CMD::BN_CLICKED;
 		/// [`BN_CLICKED`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-clicked)
 		/// command notification.
 		///
@@ -49,17 +49,17 @@ pub trait GuiEventsButton: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_cmd_noparm_noret! { bn_dbl_clk, co::BN::DBLCLK;
+	fn_cmd_noparm_noret! { bn_dbl_clk, co::CMD::BN_DBLCLK;
 		/// [`BN_DBLCLK`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-dblclk)
 		/// command notification.
 	}
 
-	fn_cmd_noparm_noret! { bn_kill_focus, co::BN::KILLFOCUS;
+	fn_cmd_noparm_noret! { bn_kill_focus, co::CMD::BN_KILLFOCUS;
 		/// [`BN_KILLFOCUS`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-killfocus)
 		/// command notification.
 	}
 
-	fn_cmd_noparm_noret! { bn_set_focus, co::BN::SETFOCUS;
+	fn_cmd_noparm_noret! { bn_set_focus, co::CMD::BN_SETFOCUS;
 		/// [`BN_SETFOCUS`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-setfocus)
 		/// command notification.
 	}

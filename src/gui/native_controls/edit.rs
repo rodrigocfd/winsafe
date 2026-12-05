@@ -123,7 +123,7 @@ impl Edit {
 		parent
 			.as_ref()
 			.before_on()
-			.wm_command(self.ctrl_id(), co::EN::CHANGE, move || {
+			.wm_command(self.ctrl_id(), co::CMD::EN_CHANGE, move || {
 				// EN_CHANGE is first sent to the control before CreateWindowEx()
 				// returns, so if the user handles EN_CHANGE, the Edit HWND won't be
 				// set yet. So we set the HWND here.

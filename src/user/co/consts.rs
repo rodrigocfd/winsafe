@@ -86,24 +86,6 @@ const_ordinary! { APPCOMMAND: u16;
 	DWM_FLIP3D 54
 }
 
-const_cmd! { BN;
-	/// Button control `WM_COMMAND`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-notifications)
-	/// (`u16`).
-	=>
-	CLICKED 0
-	PAINT 1
-	HILITE 2
-	UNHILITE 3
-	DISABLE 4
-	DOUBLECLICKED 5
-	PUSHED Self::HILITE.0
-	UNPUSHED Self::UNHILITE.0
-	DBLCLK Self::DOUBLECLICKED.0
-	SETFOCUS 6
-	KILLFOCUS 7
-}
-
 const_ws! { BS;
 	/// Button control
 	/// [styles](https://learn.microsoft.com/en-us/windows/win32/controls/button-styles)
@@ -178,24 +160,6 @@ const_ordinary! { BST: u32;
 	INDETERMINATE 0x0002
 	PUSHED 0x0004
 	FOCUS 0x0008
-}
-
-const_cmd! { CBN;
-	/// Combo box control `WM_COMMAND`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-combobox-control-reference-notifications)
-	/// (`u16`).
-	=>
-	ERRSPACE -1i16 as _
-	SELCHANGE 1
-	DBLCLK 2
-	SETFOCUS 3
-	KILLFOCUS 4
-	EDITCHANGE 5
-	EDITUPDATE 6
-	DROPDOWN 7
-	CLOSEUP 8
-	SELENDOK 9
-	SELENDCANCEL 10
 }
 
 const_ws! { CBS;
@@ -359,11 +323,67 @@ const_ordinary! { CLR: u32;
 const_ordinary! { CMD: u16;
 	/// [`WmCommand`](crate::msg::WmCommand) notification codes (`u16`).
 	///
-	/// Note that control-specific notification codes have their own types,
-	/// which are convertible to `CMD`.
+	/// Specific control codes have their prefixes further added:
+	///
+	/// * [button](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-button-control-reference-notifications) – `BN`
+	/// * [combo box](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-combobox-control-reference-notifications) – `CBN`
+	/// * [edit](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-edit-control-reference-notifications) – `EN`
+	/// * [list box](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-list-box-control-reference-notifications) – `LBN`
+	/// * [static](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-static-control-reference-notifications) – `STN`
 	=>
+	/// Signals that the notification is coming from a menu.
 	Menu 0
+	/// Signals that the notification is coming from an accelerator.
 	Accel 1
+
+	BN_CLICKED 0
+	BN_PAINT 1
+	BN_HILITE 2
+	BN_UNHILITE 3
+	BN_DISABLE 4
+	BN_DOUBLECLICKED 5
+	BN_PUSHED Self::BN_HILITE.0
+	BN_UNPUSHED Self::BN_UNHILITE.0
+	BN_DBLCLK Self::BN_DOUBLECLICKED.0
+	BN_SETFOCUS 6
+	BN_KILLFOCUS 7
+
+	CBN_ERRSPACE -1i16 as _
+	CBN_SELCHANGE 1
+	CBN_DBLCLK 2
+	CBN_SETFOCUS 3
+	CBN_KILLFOCUS 4
+	CBN_EDITCHANGE 5
+	CBN_EDITUPDATE 6
+	CBN_DROPDOWN 7
+	CBN_CLOSEUP 8
+	CBN_SELENDOK 9
+	CBN_SELENDCANCEL 10
+
+	EN_SETFOCUS 0x0100
+	EN_KILLFOCUS 0x0200
+	EN_CHANGE 0x0300
+	EN_UPDATE 0x0400
+	EN_ERRSPACE 0x0500
+	EN_MAXTEXT 0x0501
+	EN_HSCROLL 0x0601
+	EN_VSCROLL 0x0602
+	EN_ALIGN_LTR_EC 0x0700
+	EN_ALIGN_RTL_EC 0x0701
+	EN_BEFORE_PASTE 0x0800
+	EN_AFTER_PASTE 0x0801
+
+	LBN_ERRSPACE -2i16 as _
+	LBN_SELCHANGE 1
+	LBN_DBLCLK 2
+	LBN_SELCANCEL 3
+	LBN_SETFOCUS 4
+	LBN_KILLFOCUS 5
+
+	STN_CLICKED 0
+	STN_DBLCLK 1
+	STN_ENABLE 2
+	STN_DISABLE 3
 }
 
 const_bitflag! { CS: u32;
@@ -1093,25 +1113,6 @@ const_bitflag! { EIMES: u16;
 	COMPLETECOMPSTRKILLFOCUS 0x0004
 }
 
-const_cmd! { EN;
-	/// Edit control `WM_COMMAND`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-edit-control-reference-notifications)
-	/// (`u16`).
-	=>
-	SETFOCUS 0x0100
-	KILLFOCUS 0x0200
-	CHANGE 0x0300
-	UPDATE 0x0400
-	ERRSPACE 0x0500
-	MAXTEXT 0x0501
-	HSCROLL 0x0601
-	VSCROLL 0x0602
-	ALIGN_LTR_EC 0x0700
-	ALIGN_RTL_EC 0x0701
-	BEFORE_PASTE 0x0800
-	AFTER_PASTE 0x0801
-}
-
 const_bitflag! { ENDSESSION: u32;
 	/// [`WmEndSession`](crate::msg::WmEndSession) event (`u32`).
 	=>
@@ -1535,19 +1536,6 @@ const_ordinary! { LAYOUT: u32;
 	/// Disables any reflection during [`BitBlt`](crate::HDC::BitBlt) and
 	/// [`StretchBlt`](crate::HDC::StretchBlt) operations.
 	BITMAPORIENTATIONPRESERVED 0x0000_0008
-}
-
-const_cmd! { LBN;
-	/// List box control `WM_COMMAND`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-list-box-control-reference-notifications)
-	/// (`u16`).
-	=>
-	ERRSPACE -2i16 as _
-	SELCHANGE 1
-	DBLCLK 2
-	SELCANCEL 3
-	SETFOCUS 4
-	KILLFOCUS 5
 }
 
 const_ws! { LBS;
@@ -2620,17 +2608,6 @@ const_bitflag! { STATE_SYSTEM: u32;
 	ALERT_HIGH 0x1000_0000
 	PROTECTED 0x2000_0000
 	VALID 0x3fff_ffff
-}
-
-const_cmd! { STN;
-	/// Static control `WM_COMMAND`
-	/// [notifications](https://learn.microsoft.com/en-us/windows/win32/controls/bumper-static-control-reference-notifications)
-	/// (`u16`).
-	=>
-	CLICKED 0
-	DBLCLK 1
-	ENABLE 2
-	DISABLE 3
 }
 
 const_bitflag! { SWP: u32;

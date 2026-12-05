@@ -95,7 +95,10 @@ impl RadioButton {
 			self2.hwnd().set_style(if is_first {
 				self2.hwnd().style() | co::WS::GROUP | co::WS::TABSTOP
 			} else {
-				self2.hwnd().style().without(co::WS::GROUP | co::WS::TABSTOP)
+				self2
+					.hwnd()
+					.style()
+					.without(co::WS::GROUP | co::WS::TABSTOP)
 			});
 			parent2
 				.as_ref()
@@ -130,7 +133,7 @@ impl RadioButton {
 	pub fn select_and_trigger(&self, selected: bool) -> SysResult<()> {
 		self.select(selected);
 		self.hwnd().GetParent()?.SendCommand(AccelMenuCtrl::Ctrl {
-			notif_code: co::BN::CLICKED.into(),
+			notif_code: co::CMD::BN_CLICKED,
 			ctrl_id: self.ctrl_id(),
 			ctrl_hwnd: unsafe { self.hwnd().raw_copy() },
 		});

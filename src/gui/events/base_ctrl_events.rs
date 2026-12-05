@@ -56,7 +56,7 @@ pub(in crate::gui) mod priv_ctrl_events {
 		where
 			F: Fn(msg::Wm) -> AnyResult<isize> + 'static;
 
-		fn wm_command<F>(&self, code: impl Into<co::CMD>, func: F)
+		fn wm_command<F>(&self, code: co::CMD, func: F)
 		where
 			F: Fn() -> AnyResult<()> + 'static;
 
@@ -84,7 +84,7 @@ impl priv_ctrl_events::GuiEvents for BaseCtrlEvents {
 		}
 	}
 
-	fn wm_command<F>(&self, code: impl Into<co::CMD>, func: F)
+	fn wm_command<F>(&self, code: co::CMD, func: F)
 	where
 		F: Fn() -> AnyResult<()> + 'static,
 	{
@@ -98,10 +98,12 @@ impl priv_ctrl_events::GuiEvents for BaseCtrlEvents {
 				// For the RadioGroup, we add the event for multiple control IDs.
 				let shared_func = Rc::new(func);
 				for ctrl_id in ctrl_ids.iter() {
-					parent_base_ref.on().wm_command(*ctrl_id, co::BN::CLICKED, {
-						let shared_func = shared_func.clone();
-						move || shared_func()
-					});
+					parent_base_ref
+						.on()
+						.wm_command(*ctrl_id, co::CMD::BN_CLICKED, {
+							let shared_func = shared_func.clone();
+							move || shared_func()
+						});
 				}
 			},
 		}

@@ -216,43 +216,6 @@ macro_rules! const_bitflag {
 }
 pub(crate) use const_bitflag;
 
-/// Complete declaration of a constant for a WM_COMMAND notification code,
-/// convertible to co::CMD.
-macro_rules! const_cmd {
-	(
-		$name:ident;
-		$( #[$doc:meta] )*
-		=>
-		$(
-			$( #[$valdoc:meta] )*
-			$valname:ident $val:expr
-		)*
-	) => {
-		const_basic_decl! {
-			$name: u16;
-			$( #[$doc] )*
-			///
-			/// This is a [`WmCommand`](crate::msg::WmCommand) notification
-			/// code, convertible to [`CMD`](crate::co::CMD).
-		}
-		const_impl_bitflag!($name);
-		const_impl_debug_display!($name);
-		const_values_pub! {
-			$name;
-			$(
-				$( #[$valdoc] )*
-				$valname $val
-			)*
-		}
-		impl From<$name> for crate::co::CMD {
-			fn from(v: $name) -> Self {
-				Self(v.0)
-			}
-		}
-	};
-}
-pub(crate) use const_cmd;
-
 /// Complete declaration of a constant for a window style, convertible to
 /// co::WS.
 macro_rules! const_ws {

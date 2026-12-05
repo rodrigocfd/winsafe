@@ -943,14 +943,14 @@ pub trait GuiEventsParent: GuiEventsWindow {
 	///
 	/// wnd.on().wm_command(
 	///     CTRL_ID,
-	///     co::BN::CLICKED,
+	///     co::CMD::BN_CLICKED,
 	///     move || -> w::AnyResult<()> {
 	///         println!("Button clicked!");
 	///         Ok(())
 	///     },
 	/// );
 	/// ```
-	fn wm_command<F>(&self, ctrl_id: impl Into<u16>, code: impl Into<co::CMD>, func: F)
+	fn wm_command<F>(&self, ctrl_id: impl Into<u16>, code: co::CMD, func: F)
 	where
 		F: Fn() -> AnyResult<()> + 'static;
 
@@ -1094,7 +1094,7 @@ pub trait GuiEventsParent: GuiEventsWindow {
 }
 
 impl GuiEventsParent for BaseWndEvents {
-	fn wm_command<F>(&self, ctrl_id: impl Into<u16>, code: impl Into<co::CMD>, func: F)
+	fn wm_command<F>(&self, ctrl_id: impl Into<u16>, code: co::CMD, func: F)
 	where
 		F: Fn() -> AnyResult<()> + 'static,
 	{

@@ -15,22 +15,22 @@ use crate::macros::*;
 /// use winsafe::prelude::*;
 /// ```
 pub trait GuiEventsLabel: priv_ctrl_events::GuiEvents {
-	fn_cmd_noparm_noret! { stn_clicked, co::STN::CLICKED;
+	fn_cmd_noparm_noret! { stn_clicked, co::CMD::STN_CLICKED;
 		/// [`STN_CLICKED`](https://learn.microsoft.com/en-us/windows/win32/controls/stn-clicked)
 		/// notification.
 	}
 
-	fn_cmd_noparm_noret! { stn_dbl_clk, co::STN::DBLCLK;
+	fn_cmd_noparm_noret! { stn_dbl_clk, co::CMD::STN_DBLCLK;
 		/// [`STN_DBLCLK`](https://learn.microsoft.com/en-us/windows/win32/controls/stn-dblclk)
 		/// notification.
 	}
 
-	fn_cmd_noparm_noret! { stn_disable, co::STN::DISABLE;
+	fn_cmd_noparm_noret! { stn_disable, co::CMD::STN_DISABLE;
 		/// [`STN_DISABLE`](https://learn.microsoft.com/en-us/windows/win32/controls/stn-disable)
 		/// notification.
 	}
 
-	fn_cmd_noparm_noret! { stn_enable, co::STN::ENABLE;
+	fn_cmd_noparm_noret! { stn_enable, co::CMD::STN_ENABLE;
 		/// [`STN_ENABLE`](https://learn.microsoft.com/en-us/windows/win32/controls/stn-enable)
 		/// notification.
 	}
