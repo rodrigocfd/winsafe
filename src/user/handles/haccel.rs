@@ -18,20 +18,19 @@ impl HACCEL {
 		// For some reason, debug builds were randomly crashing with error 998:
 		// Invalid access to memory location.
 		// So, allocate an HGLOBAL buffer and copy the ACCEL array onto it.
-		let hg_buf = HGLOBAL::GlobalAlloc(
+		let mem_buf = HGLOBAL::GlobalAlloc(
 			crate::co::GMEM::ZEROINIT,
 			std::mem::size_of::<ACCEL>() * accel.len(),
 		)?;
-		{
-			let sli =
-				unsafe { std::slice::from_raw_parts_mut(hg_buf.ptr() as *mut ACCEL, accel.len()) };
-			sli.iter_mut()
-				.zip(accel.iter())
-				.for_each(|(buf2, src)| *buf2 = *src);
+
+		let mem_slice =
+			unsafe { std::slice::from_raw_parts_mut(mem_buf.ptr() as *mut ACCEL, accel.len()) };
+		for (buf2, src) in mem_slice.iter_mut().zip(accel.iter()) {
+			*buf2 = *src;
 		}
 
 		unsafe {
-			PtrRet(ffi::CreateAcceleratorTableW(hg_buf.ptr(), accel.len() as _))
+			PtrRet(ffi::CreateAcceleratorTableW(mem_buf.ptr(), accel.len() as _))
 				.to_sysresult_handle()
 				.map(|h| DestroyAcceleratorTableGuard::new(h))
 		}

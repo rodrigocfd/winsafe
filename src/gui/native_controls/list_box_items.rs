@@ -35,12 +35,14 @@ impl<'a> ListBoxItems<'a> {
 	/// # w::SysResult::Ok(())
 	/// ```
 	pub fn add(&self, items: &[impl AsRef<str>]) -> SysResult<()> {
-		items.iter().try_for_each(|text| unsafe {
-			self.owner
-				.hwnd()
-				.SendMessage(msg::LbAddString { text: WString::from_str(text.as_ref()) })
-				.map(|_| ())
-		})
+		for text in items.iter() {
+			unsafe {
+				self.owner
+					.hwnd()
+					.SendMessage(msg::LbAddString { text: WString::from_str(text.as_ref()) })?;
+			}
+		}
+		Ok(())
 	}
 
 	/// Retrieves the number of items by sending an
