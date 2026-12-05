@@ -12,5 +12,5 @@ use crate::kernel::ffi_types::*;
 	link(name = "hhctrl.ocx", kind = "raw-dylib", modifiers = "+verbatim")
 )]
 unsafe extern "system" {
-	pub(crate) fn HtmlHelpW(_x: HANDLE, _x: PCSTR, _x: u32, _x: usize) -> HANDLE;
+	pub(crate) fn HtmlHelpW(_: HANDLE, _: PCSTR, _: u32, _: usize) -> HANDLE;
 }
