@@ -56,7 +56,7 @@ where
 {
 	let mut stats = Stats::default();
 
-	files.iter().enumerate().try_for_each(|(idx, rs_file)| {
+	for (idx, rs_file) in files.iter().enumerate() {
 		let contents = {
 			let f = w::FileMapped::open(rs_file.as_ref(), w::FileAccess::ExistingReadOnly)?;
 			w::WString::parse(f.as_slice())?.to_string()
@@ -69,9 +69,7 @@ where
 		stats.count_com(&contents, rs_file.as_ref());
 		stats.count_com_impl(&contents, rs_file.as_ref());
 		callback(idx); // pass the zero-based index of the file that has been processed
-
-		Ok(())
-	})?;
+	}
 
 	Ok(stats)
 }

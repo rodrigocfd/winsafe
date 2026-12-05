@@ -32,16 +32,16 @@ fn write_readme(readme_md: &str, stats: &stats::Stats) -> w::AnyResult<()> {
 		.iter()
 		.position(|line| line.starts_with("| Functions | "))
 		.unwrap();
-	lines[0..idx_line_start].iter().for_each(|line| {
+	for line in lines[0..idx_line_start].iter() {
 		final_str.push_str(line); // copy all lines before the block
 		final_str.push_str("\r\n");
-	});
+	}
 	final_str.push_str(&stats.to_string()); // copy new block
 	final_str.push_str("\r\n");
-	lines[idx_line_start + 7..].iter().for_each(|line| {
+	for line in lines[idx_line_start + 7..].iter() {
 		final_str.push_str(line); // copy all lines after the block
 		final_str.push_str("\r\n");
-	});
+	}
 
 	let fout = w::File::open(readme_md, w::FileAccess::OpenOrCreateRW)?;
 	fout.erase_and_write(&final_str.into_bytes())?;
