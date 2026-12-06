@@ -1,15 +1,15 @@
-use winsafe::{self as w};
+use winsafe::{self as w, prelude::*};
 
 use crate::{stats, sysdlg};
 
 /// Replaces the stats lines directly in the README.md file.
 pub fn ask_update_stats(
-	hparent: &w::HWND,
+	owner: &impl GuiParent,
 	readme_md: &str,
 	stats: &stats::Stats,
 ) -> w::AnyResult<()> {
 	if sysdlg::ok_cancel(
-		hparent,
+		owner,
 		"Update README.md",
 		"Do you want to update the README.md file?",
 		"&Update",

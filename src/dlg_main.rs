@@ -73,7 +73,7 @@ impl DlgMain {
 		let target_dir = w::path::rtrim_backslash(&self.txt_path.text()?).to_owned();
 		if !w::path::exists(&target_dir) {
 			sysdlg::err(
-				self.wnd.hwnd(),
+				&self.wnd,
 				"Bad path",
 				&format!("Process cannot be done.\nPath does not exist:\n{}", target_dir),
 			);
@@ -87,7 +87,7 @@ impl DlgMain {
 		let rs_files_list = match stats::rs_files_list(&target_dir) {
 			Err(err) => {
 				sysdlg::err(
-					self.wnd.hwnd(),
+					&self.wnd,
 					"File listing",
 					&format!("Failed to list .rs files:\n{}", err.to_string()),
 				);
@@ -114,11 +114,7 @@ impl DlgMain {
 		self.txt_out.set_text(&stats.to_string())?;
 		self.txt_out.focus()?;
 
-		stats_repl::ask_update_stats(
-			self.wnd.hwnd(),
-			&format!("{}\\..\\README.md", target_dir),
-			&stats,
-		)?;
+		stats_repl::ask_update_stats(&self.wnd, &format!("{}\\..\\README.md", target_dir), &stats)?;
 
 		self.txt_path.hwnd().EnableWindow(true);
 		self.btn_run.hwnd().EnableWindow(true);

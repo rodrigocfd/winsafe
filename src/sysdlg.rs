@@ -1,9 +1,9 @@
-use winsafe::{self as w, co};
+use winsafe::{self as w, co, prelude::*};
 
 /// Displays the system error message box.
-pub fn err(hwnd: &w::HWND, title: &str, text: &str) {
+pub fn err(owner: &impl GuiParent, title: &str, text: &str) {
 	w::TaskDialogIndirect(&w::TASKDIALOGCONFIG {
-		hwnd_parent: Some(hwnd),
+		hwnd_parent: Some(owner.hwnd()),
 		window_title: Some(title),
 		content: Some(text),
 		main_icon: w::IconIdTd::Td(co::TD_ICON::ERROR),
@@ -16,9 +16,9 @@ pub fn err(hwnd: &w::HWND, title: &str, text: &str) {
 
 /// Displays the system OK/Cancel message box.
 #[must_use]
-pub fn ok_cancel(hwnd: &w::HWND, title: &str, text: &str, ok_text: &str) -> bool {
+pub fn ok_cancel(owner: &impl GuiParent, title: &str, text: &str, ok_text: &str) -> bool {
 	let (ret, _, _) = w::TaskDialogIndirect(&w::TASKDIALOGCONFIG {
-		hwnd_parent: Some(hwnd),
+		hwnd_parent: Some(owner.hwnd()),
 		common_buttons: co::TDCBF::CANCEL,
 		main_icon: w::IconIdTd::Td(co::TD_ICON::WARNING),
 		flags: co::TDF::ALLOW_DIALOG_CANCELLATION,
