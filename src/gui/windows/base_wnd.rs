@@ -49,12 +49,12 @@ impl BaseWnd {
 	pub(in crate::gui) const fn hwnd(&self) -> &HWND {
 		unsafe { &*self.hwnd.get() }
 	}
-	pub(in crate::gui) fn set_hwnd(&self, hwnd: HWND) {
+	pub(in crate::gui) const fn set_hwnd(&self, hwnd: HWND) {
 		*unsafe { &mut *self.hwnd.get() } = hwnd;
 	}
 
 	#[must_use]
-	pub(in crate::gui) fn before_on(&self) -> &BaseWndEvents {
+	pub(in crate::gui) const fn before_on(&self) -> &BaseWndEvents {
 		&self.before_events
 	}
 	#[must_use]
@@ -65,7 +65,7 @@ impl BaseWnd {
 		&self.user_events // user events can be overriden; only the last one is executed
 	}
 	#[must_use]
-	pub(in crate::gui) fn after_on(&self) -> &BaseWndEvents {
+	pub(in crate::gui) const fn after_on(&self) -> &BaseWndEvents {
 		&self.after_events
 	}
 
