@@ -31,7 +31,7 @@ fn write_readme(readme_md: &str, stats: &stats::Stats) -> w::AnyResult<()> {
 	let idx_line_start = lines
 		.iter()
 		.position(|line| line.starts_with("| Functions | "))
-		.unwrap();
+		.ok_or("Stats table not found in README.md.")?;
 	for line in lines[0..idx_line_start].iter() {
 		final_str.push_str(line); // copy all lines before the block
 		final_str.push_str("\r\n");
