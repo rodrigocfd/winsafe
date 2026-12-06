@@ -149,7 +149,7 @@ impl<T> ListView<T> {
 				{
 					*unsafe { &mut *self2.0.header.get() } = None; // no header, delete it
 				}
-				for (text, cx) in columns2.iter() {
+				for (text, cx) in &columns2 {
 					self2.cols().add(text, *cx)?;
 				}
 				parent2

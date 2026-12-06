@@ -67,7 +67,7 @@ impl HHEAP {
 	/// block.as_mut_slice()[0] = 10;
 	/// block.as_mut_slice()[1] = 12;
 	///
-	/// for byte in block.as_slice().iter() {
+	/// for byte in block.as_slice() {
 	///     println!("{} ", byte);
 	/// }
 	///

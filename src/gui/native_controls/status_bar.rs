@@ -96,7 +96,8 @@ impl StatusBar {
 					"msctls_statusbar32",
 					None,
 					co::WS::CHILD
-						| co::WS::VISIBLE | co::SBARS::TOOLTIPS.into()
+						| co::WS::VISIBLE
+						| co::SBARS::TOOLTIPS.into()
 						| if is_parent_resizable {
 							co::SBARS::SIZEGRIP
 						} else {

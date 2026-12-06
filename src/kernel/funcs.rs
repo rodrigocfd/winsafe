@@ -405,7 +405,7 @@ pub fn GetDiskSpaceInformation(root_path: &str) -> SysResult<DISK_SPACE_INFORMAT
 /// use winsafe::{self as w, prelude::*};
 ///
 /// let env_vars = w::GetEnvironmentStrings()?;
-/// for (k, v) in env_vars.iter() {
+/// for (k, v) in &env_vars {
 ///     println!("{} = {}", k, v);
 /// }
 /// # w::SysResult::Ok(())
@@ -606,7 +606,7 @@ pub fn GetNativeSystemInfo() -> SYSTEM_INFO {
 ///     "C:\\Temp\\foo.ini",
 /// )?;
 ///
-/// for (key, val) in pairs.iter() {
+/// for (key, val) in &pairs {
 ///     println!("{} = {}", key, val);
 /// }
 /// # w::SysResult::Ok(())
@@ -633,7 +633,8 @@ pub fn GetPrivateProfileSection(
 				buf.buf_len() as _,
 				WString::from_str(file_name).as_ptr(),
 			)
-		} + 1 + 1; // plus terminating null count, plus weird extra count
+		} + 1
+			+ 1; // plus terminating null count, plus weird extra count
 
 		if GetLastError() == co::ERROR::FILE_NOT_FOUND {
 			return Err(co::ERROR::FILE_NOT_FOUND);
@@ -666,7 +667,7 @@ pub fn GetPrivateProfileSection(
 ///     Some("C:\\Temp\\foo.ini"),
 /// )?;
 ///
-/// for section in sections.iter() {
+/// for section in &sections {
 ///     println!("{}", section);
 /// }
 /// # w::SysResult::Ok(())
@@ -690,7 +691,8 @@ pub fn GetPrivateProfileSectionNames(file_name: Option<&str>) -> SysResult<Vec<S
 				buf.buf_len() as _,
 				WString::from_opt_str(file_name).as_ptr(),
 			)
-		} + 1 + 1; // plus terminating null count, plus weird extra count
+		} + 1
+			+ 1; // plus terminating null count, plus weird extra count
 
 		if GetLastError() == co::ERROR::FILE_NOT_FOUND {
 			return Err(co::ERROR::FILE_NOT_FOUND);

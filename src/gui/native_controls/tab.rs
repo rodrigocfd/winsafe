@@ -146,7 +146,7 @@ impl Tab {
 				if opts.control_ex_style != co::TCS_EX::NoValue {
 					self2.set_extended_style(true, opts.control_ex_style);
 				}
-				for (text, _) in self2.0.pages.iter() {
+				for (text, _) in &self2.0.pages {
 					unsafe { self2.items().add(text) }; // add the tabs
 				}
 				self2.display_tab(0); // 1st tab selected by default
@@ -188,7 +188,7 @@ impl Tab {
 		let parent2 = parent.clone();
 		parent.as_ref().before_on().wm_init_dialog(move |_| {
 			self2.0.base.assign_dlg(&parent2);
-			for (text, _) in self2.0.pages.iter() {
+			for (text, _) in &self2.0.pages {
 				unsafe { self2.items().add(text) }; // add the tabs
 			}
 			self2.display_tab(0); // 1st tab selected by default

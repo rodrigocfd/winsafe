@@ -56,7 +56,7 @@ impl Header {
 					&parent2,
 				);
 				ui_font::set(self2.hwnd());
-				for (text, width) in items2.iter() {
+				for (text, width) in &items2 {
 					self2.items().add(text, *width)?;
 				}
 				parent2

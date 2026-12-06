@@ -74,7 +74,7 @@ impl HVERSIONINFO {
 	/// let exe_name = w::HINSTANCE::NULL.GetModuleFileName()?;
 	/// let hversion = w::HVERSIONINFO::GetFileVersionInfo(&exe_name)?;
 	///
-	/// for (lang, cp) in hversion.langs_and_cps()?.iter() {
+	/// for (lang, cp) in hversion.langs_and_cps()? {
 	///     println!("{} {}", lang, cp);
 	/// }
 	/// # w::SysResult::Ok(())

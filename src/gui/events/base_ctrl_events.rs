@@ -97,7 +97,7 @@ impl priv_ctrl_events::GuiEvents for BaseCtrlEvents {
 			CtrlIds::Many(ctrl_ids) => {
 				// For the RadioGroup, we add the event for multiple control IDs.
 				let shared_func = Rc::new(func);
-				for ctrl_id in ctrl_ids.iter() {
+				for ctrl_id in ctrl_ids {
 					parent_base_ref
 						.on()
 						.wm_command(*ctrl_id, co::CMD::BN_CLICKED, {
