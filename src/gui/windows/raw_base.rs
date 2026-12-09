@@ -14,9 +14,7 @@ pub(in crate::gui) struct RawBase {
 impl Drop for RawBase {
 	fn drop(&mut self) {
 		if *self.base.hwnd() != HWND::NULL {
-			unsafe {
-				self.base.hwnd().SetWindowLongPtr(co::GWLP::USERDATA, 0); // clear passed pointer
-			}
+			unsafe { self.base.hwnd().SetWindowLongPtr(co::GWLP::USERDATA, 0) }; // clear passed pointer
 		}
 	}
 }
@@ -169,10 +167,10 @@ impl RawBase {
 		let (at_least_one_before, user_ret, at_least_one_after) = ref_self.base.process_msgs(p)?;
 
 		// Always check.
-		if p.msg_id == co::WM::NCDESTROY {
-			unsafe {
-				hwnd.SetWindowLongPtr(co::GWLP::USERDATA, 0); // clear passed pointer
-			}
+		if p.msg_id == co::WM::CREATE {
+			ref_self.base.clear_wm_create_initdialog(); // release memory
+		} else if p.msg_id == co::WM::NCDESTROY {
+			unsafe { hwnd.SetWindowLongPtr(co::GWLP::USERDATA, 0) }; // clear passed pointer
 			ref_self.base.set_hwnd(HWND::NULL); // clear stored HWND
 			ref_self.base.clear_messages(); // prevents circular references
 		}

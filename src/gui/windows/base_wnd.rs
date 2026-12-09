@@ -3,7 +3,7 @@ use std::cell::UnsafeCell;
 use crate::co;
 use crate::decl::*;
 use crate::gui::{privs::*, *};
-use crate::msg::*;
+use crate::msg;
 use crate::prelude::*;
 
 /// Allocated on the heap and passed through `WM_UI_THREAD`.
@@ -19,9 +19,9 @@ pub(in crate::gui) struct BaseWnd {
 	hwnd: UnsafeCell<HWND>,
 	wnd_ty: WndTy,
 	layout: Layout,
-	before_events: BaseWndEvents,
-	user_events: BaseWndEvents,
-	after_events: BaseWndEvents,
+	before_events: WndEventsInternal,
+	user_events: WndEvents,
+	after_events: WndEventsInternal,
 }
 
 impl BaseWnd {
@@ -33,9 +33,9 @@ impl BaseWnd {
 			hwnd: UnsafeCell::new(HWND::NULL),
 			wnd_ty,
 			layout: Layout::new(),
-			before_events: BaseWndEvents::new(wnd_ty),
-			user_events: BaseWndEvents::new(wnd_ty),
-			after_events: BaseWndEvents::new(wnd_ty),
+			before_events: WndEventsInternal::new_reserve_inits(40), // arbitrary
+			user_events: WndEvents::new(wnd_ty),
+			after_events: WndEventsInternal::new(),
 		};
 		new_self.default_message_handlers();
 		new_self
@@ -54,29 +54,36 @@ impl BaseWnd {
 	}
 
 	#[must_use]
-	pub(in crate::gui) const fn before_on(&self) -> &BaseWndEvents {
+	pub(in crate::gui) const fn before_on(&self) -> &WndEventsInternal {
 		&self.before_events
 	}
 	#[must_use]
-	pub(in crate::gui) fn on(&self) -> &BaseWndEvents {
+	pub(in crate::gui) fn on(&self) -> &WndEvents {
 		if *self.hwnd() != HWND::NULL {
 			panic!("Cannot add event after window creation.");
 		}
 		&self.user_events // user events can be overriden; only the last one is executed
 	}
 	#[must_use]
-	pub(in crate::gui) const fn after_on(&self) -> &BaseWndEvents {
+	pub(in crate::gui) const fn after_on(&self) -> &WndEventsInternal {
 		&self.after_events
 	}
 
-	pub(in crate::gui) fn process_msgs(&self, p: Wm) -> AnyResult<(bool, Option<isize>, bool)> {
+	pub(in crate::gui) fn process_msgs(
+		&self,
+		p: msg::Wm,
+	) -> AnyResult<(bool, Option<isize>, bool)> {
 		Ok((
-			self.before_events.process_all_messages(p)?,
-			self.user_events.process_last_message(p).transpose()?,
-			self.after_events.process_all_messages(p)?,
+			self.before_events.process_all(p),
+			self.user_events.process_last(p).transpose()?,
+			self.after_events.process_all(p),
 		))
 	}
-
+	pub(in crate::gui) fn clear_wm_create_initdialog(&self) {
+		self.before_events.clear_wm_create_initdialog();
+		self.user_events.clear_wm_create_initdialog();
+		self.after_events.clear_wm_create_initdialog();
+	}
 	pub(in crate::gui) fn clear_messages(&self) {
 		self.before_events.clear();
 		self.user_events.clear();
@@ -99,7 +106,7 @@ impl BaseWnd {
 				let pack = Box::new(ThreadPack { func: Box::new(|| Err(err)) });
 				let ptr_pack = Box::into_raw(pack);
 				hwnd.GetAncestor(co::GA::ROOTOWNER).map(|hwnd| unsafe {
-					hwnd.SendMessage(Wm {
+					hwnd.SendMessage(msg::Wm {
 						msg_id: Self::WM_UI_THREAD,
 						wparam: Self::WM_UI_THREAD.raw() as _,
 						lparam: ptr_pack as _, // send pointer
@@ -128,7 +135,7 @@ impl BaseWnd {
 		self.hwnd()
 			.GetAncestor(co::GA::ROOTOWNER)
 			.map(|hwnd| unsafe {
-				hwnd.SendMessage(Wm {
+				hwnd.SendMessage(msg::Wm {
 					msg_id: Self::WM_UI_THREAD,
 					wparam: Self::WM_UI_THREAD.raw() as _,
 					lparam: ptr_pack as _, // send pointer
@@ -138,9 +145,9 @@ impl BaseWnd {
 
 	pub(in crate::gui) fn default_message_handlers(&self) {
 		let layout = self.layout.clone();
-		self.before_events.wm_size(move |p| {
-			layout.rearrange(p);
-			Ok(())
+		self.before_events.wm(co::WM::SIZE, move |p| {
+			layout.rearrange(unsafe { msg::WmSize::from_generic_wm(p) });
+			true
 		});
 
 		self.before_events.wm(Self::WM_UI_THREAD, |p| {
@@ -151,7 +158,7 @@ impl BaseWnd {
 				let func = pack.func;
 				func().unwrap_or_else(|err| quit_error::post_quit_error(p, err));
 			}
-			Ok(0) // ignored
+			true
 		});
 	}
 

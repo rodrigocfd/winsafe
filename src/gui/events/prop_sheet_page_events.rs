@@ -152,4 +152,4 @@ pub trait GuiEventsPropSheetPage: GuiEventsParent {
 	}
 }
 
-impl GuiEventsPropSheetPage for BaseWndEvents {}
+impl GuiEventsPropSheetPage for WndEvents {}

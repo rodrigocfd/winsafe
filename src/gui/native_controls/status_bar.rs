@@ -86,7 +86,7 @@ impl StatusBar {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				let parent_style = parent2.hwnd().style();
 				let is_parent_resizable =
 					parent_style.has(co::WS::MAXIMIZEBOX) || parent_style.has(co::WS::SIZEBOX);
@@ -111,24 +111,22 @@ impl StatusBar {
 
 				// Force first resizing, so the panels are created.
 				let parent_rc = parent2.hwnd().GetClientRect().expect(DONTFAIL);
-				self2.resize(&mut msg::WmSize {
+				self2.resize(msg::WmSize {
 					client_area: SIZE::with(parent_rc.right, parent_rc.bottom),
 					request: co::SIZE_R::RESTORED,
 				});
-
-				Ok(0) // ignored
 			});
 
 		let self2 = new_self.clone();
-		parent.as_ref().before_on().wm_size(move |mut p| {
-			self2.resize(&mut p);
-			Ok(())
+		parent.as_ref().before_on().wm(co::WM::SIZE, move |p| {
+			self2.resize(unsafe { msg::WmSize::from_generic_wm(p) });
+			true
 		});
 
 		new_self
 	}
 
-	fn resize(&self, p: &mut msg::WmSize) {
+	fn resize(&self, mut p: msg::WmSize) {
 		if p.request == co::SIZE_R::MINIMIZED || *self.hwnd() == HWND::NULL {
 			return; // nothing to do
 		}

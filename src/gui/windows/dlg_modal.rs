@@ -31,30 +31,32 @@ impl DlgModal {
 
 	fn default_message_handlers(&self) {
 		let self2 = self.clone();
-		self.0.dlg_base.base().before_on().wm_init_dialog(move |_| {
-			let hwnd = self2.0.dlg_base.base().hwnd();
-			let rc = hwnd.GetWindowRect().expect(DONTFAIL);
-			let rc_parent = hwnd
-				.GetParent()
-				.expect(DONTFAIL)
-				.GetWindowRect()
-				.expect(DONTFAIL);
+		self.0
+			.dlg_base
+			.base()
+			.before_on()
+			.wm_create_or_initdialog(move || {
+				let hwnd = self2.0.dlg_base.base().hwnd();
+				let rc = hwnd.GetWindowRect().expect(DONTFAIL);
+				let rc_parent = hwnd
+					.GetParent()
+					.expect(DONTFAIL)
+					.GetWindowRect()
+					.expect(DONTFAIL);
 
-			hwnd.SetWindowPos(
-				HwndPlace::None,
-				POINT::with(
-					rc_parent.left + ((rc_parent.right - rc_parent.left) / 2) // center modal on parent
+				hwnd.SetWindowPos(
+					HwndPlace::None,
+					POINT::with(
+						rc_parent.left + ((rc_parent.right - rc_parent.left) / 2) // center modal on parent
 						- (rc.right - rc.left) / 2,
-					rc_parent.top + ((rc_parent.bottom - rc_parent.top) / 2)
-						- (rc.bottom - rc.top) / 2,
-				),
-				SIZE::default(),
-				co::SWP::NOSIZE | co::SWP::NOZORDER,
-			)
-			.expect(DONTFAIL);
-
-			Ok(false) // return value is discarded
-		});
+						rc_parent.top + ((rc_parent.bottom - rc_parent.top) / 2)
+							- (rc.bottom - rc.top) / 2,
+					),
+					SIZE::default(),
+					co::SWP::NOSIZE | co::SWP::NOZORDER,
+				)
+				.expect(DONTFAIL);
+			});
 
 		let self2 = self.clone();
 		self.0.dlg_base.base().on().wm_close(move || {

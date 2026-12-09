@@ -35,7 +35,7 @@ impl RawModeless {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				let hinst = parent2.hwnd().hinstance();
 				let atom = self2.0.raw_base.register_class(
 					&hinst,
@@ -65,8 +65,6 @@ impl RawModeless {
 					IdMenu::None,
 					&hinst,
 				);
-
-				Ok(0) // ignored
 			});
 
 		new_self

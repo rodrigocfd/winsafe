@@ -46,7 +46,7 @@ impl CheckBox {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				self2.0.base.create_window(
 					opts.window_ex_style,
 					"BUTTON",
@@ -64,7 +64,6 @@ impl CheckBox {
 				parent2
 					.as_ref()
 					.add_to_layout(self2.hwnd(), opts.resize_behavior);
-				Ok(0) // ignored
 			});
 
 		new_self
@@ -91,13 +90,15 @@ impl CheckBox {
 
 		let self2 = new_self.clone();
 		let parent2 = parent.clone();
-		parent.as_ref().before_on().wm_init_dialog(move |_| {
-			self2.0.base.assign_dlg(&parent2);
-			parent2
-				.as_ref()
-				.add_to_layout(self2.hwnd(), resize_behavior);
-			Ok(true) // ignored
-		});
+		parent
+			.as_ref()
+			.before_on()
+			.wm_create_or_initdialog(move || {
+				self2.0.base.assign_dlg(&parent2);
+				parent2
+					.as_ref()
+					.add_to_layout(self2.hwnd(), resize_behavior);
+			});
 
 		new_self
 	}

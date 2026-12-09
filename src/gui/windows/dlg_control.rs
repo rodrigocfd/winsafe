@@ -5,6 +5,7 @@ use std::sync::Arc;
 use crate::co;
 use crate::decl::*;
 use crate::gui::{privs::*, *};
+use crate::msg;
 use crate::prelude::*;
 
 struct DlgControlObj {
@@ -40,7 +41,7 @@ impl DlgControl {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				let hinst = parent2.hwnd().hinstance();
 				self2
 					.0
@@ -61,7 +62,6 @@ impl DlgControl {
 				.expect(DONTFAIL);
 
 				parent2.as_ref().add_to_layout(hwnd, resize_behavior);
-				Ok(0) // ignored
 			});
 
 		new_self.default_message_handlers();
@@ -70,10 +70,16 @@ impl DlgControl {
 
 	fn default_message_handlers(&self) {
 		let self2 = self.clone();
-		self.0.dlg_base.base().before_on().wm_nc_paint(move |p| {
-			paint_control_borders(self2.0.dlg_base.base().hwnd(), p);
-			Ok(())
-		});
+		self.0
+			.dlg_base
+			.base()
+			.before_on()
+			.wm(co::WM::NCPAINT, move |p| {
+				paint_control_borders(self2.0.dlg_base.base().hwnd(), unsafe {
+					msg::WmNcPaint::from_generic_wm(p)
+				});
+				true
+			});
 	}
 
 	#[must_use]

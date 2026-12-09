@@ -6,6 +6,7 @@ use std::sync::Arc;
 use crate::co;
 use crate::decl::*;
 use crate::gui::{privs::*, *};
+use crate::msg;
 use crate::prelude::*;
 
 struct RawMainObj {
@@ -36,27 +37,38 @@ impl RawMain {
 
 	fn default_message_handlers(&self) {
 		let self2 = self.clone();
-		self.0.raw_base.base().before_on().wm_activate(move |p| {
-			if !p.is_minimized {
-				let hchild_prev_focus = unsafe { &mut *self2.0.hchild_prev_focus.get() };
-				if p.event == co::WA::INACTIVE {
-					if let Some(hwnd_cur_focus) = HWND::GetFocus() {
-						if self2.0.raw_base.base().hwnd().IsChild(&hwnd_cur_focus) {
-							*hchild_prev_focus = hwnd_cur_focus; // save previously focused control
+		self.0
+			.raw_base
+			.base()
+			.before_on()
+			.wm(co::WM::ACTIVATE, move |p| {
+				let wm_activate = unsafe { msg::WmActivate::from_generic_wm(p) };
+				if !wm_activate.is_minimized {
+					let hchild_prev_focus = unsafe { &mut *self2.0.hchild_prev_focus.get() };
+					if wm_activate.event == co::WA::INACTIVE {
+						if let Some(hwnd_cur_focus) = HWND::GetFocus() {
+							if self2.0.raw_base.base().hwnd().IsChild(&hwnd_cur_focus) {
+								*hchild_prev_focus = hwnd_cur_focus; // save previously focused control
+								return true;
+							}
 						}
+					} else if *hchild_prev_focus != HWND::NULL {
+						hchild_prev_focus.SetFocus(); // put focus back
+						return true;
 					}
-				} else if *hchild_prev_focus != HWND::NULL {
-					hchild_prev_focus.SetFocus(); // put focus back
 				}
-			}
-			Ok(())
-		});
+				false
+			});
 
 		let self2 = self.clone();
-		self.0.raw_base.base().before_on().wm_set_focus(move |_| {
-			self2.0.raw_base.delegate_focus_to_first_child();
-			Ok(())
-		});
+		self.0
+			.raw_base
+			.base()
+			.before_on()
+			.wm(co::WM::SETFOCUS, move |_| {
+				self2.0.raw_base.delegate_focus_to_first_child();
+				true
+			});
 
 		self.0.raw_base.base().on().wm_nc_destroy(move || {
 			PostQuitMessage(0);

@@ -15,15 +15,6 @@ pub(in crate::gui) enum WndTy {
 }
 
 impl WndTy {
-	/// `WM_CREATE` for ordinary windows, `WM_INITDIALOG` for dialogs.
-	#[must_use]
-	pub(in crate::gui) const fn creation_msg(&self) -> co::WM {
-		match self {
-			Self::Raw => co::WM::CREATE,
-			Self::Dlg => co::WM::INITDIALOG,
-		}
-	}
-
 	/// `0` for ordinary windows, `TRUE` for dialogs.
 	#[must_use]
 	pub(in crate::gui) const fn def_proc_val(&self) -> isize {
