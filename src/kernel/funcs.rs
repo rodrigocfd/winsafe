@@ -521,13 +521,13 @@ pub fn GetFirmwareEnvironmentVariableEx(
 	name: &str,
 	guid: &GUID,
 	size_hint: Option<usize>,
-) -> SysResult<(Vec<u8>, co::VARIABLE_ATTRIBUTE)> {
+) -> SysResult<(Vec<u8>, co::VARIABLE_ATTR)> {
 	let name = WString::from_str(name);
 	let guid = WString::from_str(format!("{{{guid}}}"));
 	let mut buf_sz = size_hint.unwrap_or(32);
 	loop {
 		let mut buf = vec![0u8; buf_sz];
-		let mut attributes = co::VARIABLE_ATTRIBUTE::default();
+		let mut attributes = co::VARIABLE_ATTR::default();
 		match unsafe {
 			ffi::GetFirmwareEnvironmentVariableExW(
 				name.as_ptr(),

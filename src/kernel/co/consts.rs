@@ -1680,9 +1680,11 @@ const_ordinary! { USER_ACTIVITY_PRESENCE: u32;
 	Invalid Self::Maximum.0
 }
 
-const_bitflag! { VARIABLE_ATTRIBUTE: u32;
+const_bitflag! { VARIABLE_ATTR: u32;
 	/// [`GetFirmwareEnvironmentVariableEx`](crate::GetFirmwareEnvironmentVariableEx)
 	/// attributes (`u32`).
+	///
+	/// Originally has `VARIABLE_ATTRIBUTE` prefix.
 	=>
 	NON_VOLATILE 0x0000_0001
 	BOOTSERVICE_ACCESS 0x0000_0002
