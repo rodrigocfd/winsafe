@@ -27,9 +27,9 @@ WinSafe documentation:
 
 | Native FFI item | Count |
 | - | -: |
-| Functions | 929 |
-| Structs | 268 |
-| Constants | 12,382 |
+| Functions | 925 |
+| Structs | 266 |
+| Constants | 11,430 |
 | Window messages | 684 |
 | Handles | 55 |
 | COM interfaces | 99 |
