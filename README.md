@@ -29,7 +29,7 @@ WinSafe documentation:
 | - | -: |
 | Functions | 925 |
 | Structs | 266 |
-| Constants | 12,337 |
+| Constants | 11,430 |
 | Window messages | 684 |
 | Handles | 55 |
 | COM interfaces | 99 |

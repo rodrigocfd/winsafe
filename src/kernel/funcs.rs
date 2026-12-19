@@ -495,6 +495,10 @@ pub fn GetFileAttributesEx(file: &str) -> SysResult<WIN32_FILE_ATTRIBUTE_DATA> {
 /// the variable doesn't exist, it fails with
 /// [`co::ERROR::ENVVAR_NOT_FOUND`](crate::co::ERROR::ENVVAR_NOT_FOUND).
 ///
+/// The initial buffer size is 32 bytes, and doubles each iteration until there
+/// is enough room for the returned data. The `size_hint` parameter overrides
+/// the initial value.
+///
 /// # Examples
 ///
 /// Reading the Secure Boot signature database, `db`:
@@ -505,18 +509,22 @@ pub fn GetFileAttributesEx(file: &str) -> SysResult<WIN32_FILE_ATTRIBUTE_DATA> {
 /// const IMAGE_SECURITY_DATABASE: w::GUID =
 ///     w::GUID::from_str("d719b2cb-3d3a-4596-a3bc-dad00e67656f");
 ///
-/// let (db, attributes) =
-///     w::GetFirmwareEnvironmentVariableEx("db", &IMAGE_SECURITY_DATABASE)?;
+/// let (db, attributes) = w::GetFirmwareEnvironmentVariableEx(
+///     "db",
+///     &IMAGE_SECURITY_DATABASE,
+///     None,
+/// )?;
 /// # w::SysResult::Ok(())
 /// ```
 #[must_use]
 pub fn GetFirmwareEnvironmentVariableEx(
 	name: &str,
 	guid: &GUID,
+	size_hint: Option<usize>,
 ) -> SysResult<(Vec<u8>, co::VARIABLE_ATTRIBUTE)> {
 	let name = WString::from_str(name);
 	let guid = WString::from_str(format!("{{{guid}}}"));
-	let mut buf_sz = 64 * 1024; // the Secure Boot databases fit in one call
+	let mut buf_sz = size_hint.unwrap_or(32);
 	loop {
 		let mut buf = vec![0u8; buf_sz];
 		let mut attributes = co::VARIABLE_ATTRIBUTE::default();
