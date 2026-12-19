@@ -39,40 +39,40 @@ pub(crate) use const_basic_decl;
 macro_rules! const_impl_bitflag {
 	( $name:ident ) => {
 		impl std::ops::BitAnd for $name {
-			type Output = $name;
+			type Output = Self;
 			fn bitand(self, rhs: Self) -> Self::Output {
 				Self(self.0 & rhs.0)
 			}
 		}
 		impl std::ops::BitAndAssign for $name {
 			fn bitand_assign(&mut self, rhs: Self) {
-				*self = Self(self.0 & rhs.0);
+				self.0 &= rhs.0;
 			}
 		}
 		impl std::ops::BitOr for $name {
-			type Output = $name;
+			type Output = Self;
 			fn bitor(self, rhs: Self) -> Self {
 				Self(self.0 | rhs.0)
 			}
 		}
 		impl std::ops::BitOrAssign for $name {
 			fn bitor_assign(&mut self, rhs: Self) {
-				*self = Self(self.0 | rhs.0);
+				self.0 |= rhs.0;
 			}
 		}
 		impl std::ops::BitXor for $name {
-			type Output = $name;
+			type Output = Self;
 			fn bitxor(self, rhs: Self) -> Self::Output {
 				Self(self.0 ^ rhs.0)
 			}
 		}
 		impl std::ops::BitXorAssign for $name {
 			fn bitxor_assign(&mut self, rhs: Self) {
-				*self = Self(self.0 ^ rhs.0);
+				self.0 ^= rhs.0;
 			}
 		}
 		impl std::ops::Not for $name {
-			type Output = $name;
+			type Output = Self;
 			fn not(self) -> Self::Output {
 				Self(!self.0)
 			}
@@ -85,6 +85,14 @@ macro_rules! const_impl_bitflag {
 			pub const fn has(&self, other: Self) -> bool {
 				(self.0 & other.0) != 0
 			}
+
+			/// Returns a new value, removing `what` bitflag from the actual value.
+			///
+			/// Equivalent to `(val & !what)`.
+			#[must_use]
+			pub const fn without(self, what: Self) -> Self {
+				unsafe { Self::from_raw(self.0 & !what.0) }
+			}
 		}
 	};
 }
@@ -96,19 +104,22 @@ macro_rules! const_impl_debug_display {
 		impl std::fmt::Display for $name {
 			fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 				if self.0 as usize > 0xffff {
-					write!(f, "{}({:#010x})", stringify!($name), self.0)
+					write!(
+						f,
+						"{}[0x{:04x}_{:04x} {}]",
+						stringify!($name),
+						self.0 as u32 >> 16,
+						self.0 as u32 & 0xffff,
+						self.0
+					)
 				} else {
-					write!(f, "{}({:#06x})", stringify!($name), self.0)
+					write!(f, "{}[{:#06x} {}]", stringify!($name), self.0, self.0)
 				}
 			}
 		}
 		impl std::fmt::Debug for $name {
 			fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-				if self.0 as usize > 0xffff {
-					write!(f, "{}({:#010x} {})", stringify!($name), self.0, self.0)
-				} else {
-					write!(f, "{}({:#06x} {})", stringify!($name), self.0, self.0)
-				}
+				std::fmt::Display::fmt(self, f)
 			}
 		}
 	};
@@ -207,128 +218,6 @@ macro_rules! const_bitflag {
 	};
 }
 pub(crate) use const_bitflag;
-
-/// Complete declaration of a constant for a window message, convertible to the
-/// co::WM.
-macro_rules! const_wm {
-	(
-		$name:ident;
-		$( #[$doc:meta] )*
-		=>
-		$(
-			$( #[$valdoc:meta] )*
-			$valname:ident $val:expr
-		)*
-	) => {
-		const_basic_decl! {
-			$name: u32;
-			$( #[$doc] )*
-			///
-			/// This is a window message, convertible to [`WM`](crate::co::WM).
-		}
-		const_impl_bitflag!($name);
-		const_impl_debug_display!($name);
-		const_values_pub! {
-			$name;
-			$(
-				$( #[$valdoc] )*
-				$valname $val
-			)*
-		}
-		impl From<$name> for crate::co::WM {
-			fn from(v: $name) -> Self {
-				unsafe { Self::from_raw(v.0) }
-			}
-		}
-	};
-}
-pub(crate) use const_wm;
-
-/// Complete declaration of a constant for a WM_COMMAND notification code,
-/// convertible to co::CMD.
-macro_rules! const_cmd {
-	(
-		$name:ident;
-		$( #[$doc:meta] )*
-		=>
-		$(
-			$( #[$valdoc:meta] )*
-			$valname:ident $val:expr
-		)*
-	) => {
-		const_basic_decl! {
-			$name: u16;
-			$( #[$doc] )*
-			///
-			/// This is a [`WmCommand`](crate::msg::WmCommand) notification
-			/// code, convertible to [`CMD`](crate::co::CMD).
-		}
-		const_impl_bitflag!($name);
-		const_impl_debug_display!($name);
-		const_values_pub! {
-			$name;
-			$(
-				$( #[$valdoc] )*
-				$valname $val
-			)*
-		}
-		impl From<$name> for crate::co::CMD {
-			fn from(v: $name) -> Self {
-				Self(v.0)
-			}
-		}
-	};
-}
-pub(crate) use const_cmd;
-
-/// Complete declaration of a constant for a WM_NOTIFY notification code,
-/// convertible to NmhdrCode.
-macro_rules! const_nm {
-	(
-		$name:ident;
-		$( #[$doc:meta] )*
-		=>
-		$(
-			$( #[$valdoc:meta] )*
-			$valname:ident $val:expr
-		)*
-	) => {
-		const_basic_decl! {
-			$name: i32;
-			$( #[$doc] )*
-			///
-			/// This is a [`WmNotify`](crate::msg::WmNotify) notification code,
-			/// convertible to/from [`NmhdrCode`](crate::NmhdrCode).
-		}
-		const_impl_bitflag!($name);
-		const_impl_debug_display!($name);
-		const_values_pub! {
-			$name;
-			$(
-				$( #[$valdoc] )*
-				$valname $val
-			)*
-		}
-		impl From<$name> for crate::NmhdrCode {
-			fn from(v: $name) -> Self {
-				Self::from_code(v.raw())
-			}
-		}
-		impl TryFrom<crate::NmhdrCode> for $name {
-			type Error = crate::co::ERROR;
-
-			fn try_from(value: crate::NmhdrCode) -> Result<Self, Self::Error> {
-				// Can't use match because some values are defined as a sum, then:
-				// "arbitrary expressions aren't allowed in patterns"
-				$(
-					if value.raw() == $val { return Ok(Self::$valname); }
-				)*
-				Err(crate::co::ERROR::INVALID_DATA)
-			}
-		}
-	};
-}
-pub(crate) use const_nm;
 
 /// Complete declaration of a constant for a window style, convertible to
 /// co::WS.

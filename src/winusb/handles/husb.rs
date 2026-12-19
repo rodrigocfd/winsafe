@@ -134,8 +134,110 @@ impl HUSB {
 					Err(co::ERROR::INCORRECT_SIZE)
 				}
 			},
+			co::USB_DESCRIPTOR_TYPE::STRING => {
+				let mut buf = vec![0u8; 256]; // max size of USB descriptor
+				let ret = BoolRet(unsafe {
+					ffi::WinUsb_GetDescriptor(
+						self.ptr(),
+						descriptor_type.raw(),
+						index,
+						lang_id.raw(),
+						buf.as_mut_ptr(),
+						buf.len() as _,
+						&mut bytes_read,
+					)
+				})
+				.to_sysresult();
+
+				// USB_STRING_DESCRIPTOR layout:
+				//
+				// Offset 0: bLength
+				// Offset 1: bDescriptorType
+				// Offset 2: UTF-16LE string data
+
+				if ret.is_err() {
+					return Err(ret.unwrap_err());
+				} else if bytes_read < 2 || buf[1] != co::USB_DESCRIPTOR_TYPE::STRING.raw() {
+					return Err(co::ERROR::INVALID_DATA);
+				}
+
+				let str_len = buf[0] as u32;
+				if str_len < 2 || str_len > bytes_read || (str_len % 2) != 0 {
+					return Err(co::ERROR::INVALID_DATA);
+				}
+
+				Ok(UsbDescr::String(
+					WString::from_wchars_count(buf.as_ptr() as _, (str_len as usize - 2) / 2)
+						.to_string(),
+				))
+			},
 			_ => Err(co::ERROR::INVALID_PARAMETER),
 		}
+	}
+
+	/// [`WinUsb_QueryInterfaceSettings`](https://learn.microsoft.com/en-us/windows/win32/api/winusb/nf-winusb-winusb_queryinterfacesettings)
+	/// function.
+	#[must_use]
+	pub fn QueryInterfaceSettings(
+		&self,
+		alternate_interface_number: u8,
+	) -> SysResult<USB_INTERFACE_DESCRIPTOR> {
+		let mut obj = USB_INTERFACE_DESCRIPTOR::default();
+		BoolRet(unsafe {
+			ffi::WinUsb_QueryInterfaceSettings(
+				self.ptr(),
+				alternate_interface_number,
+				pvoid(&mut obj),
+			)
+		})
+		.to_sysresult()
+		.map(|_| obj)
+	}
+
+	/// [`WinUsb_QueryPipe`](https://learn.microsoft.com/en-us/windows/win32/api/winusb/nf-winusb-winusb_querypipe)
+	/// function.
+	#[must_use]
+	pub fn QueryPipe(
+		&self,
+		alternate_interface_number: u8,
+		pipe_index: u8,
+	) -> SysResult<WINUSB_PIPE_INFORMATION> {
+		let mut obj = WINUSB_PIPE_INFORMATION::default();
+		BoolRet(unsafe {
+			ffi::WinUsb_QueryPipe(
+				self.ptr(),
+				alternate_interface_number,
+				pipe_index,
+				pvoid(&mut obj),
+			)
+		})
+		.to_sysresult()
+		.map(|_| obj)
+	}
+
+	/// [`WinUsb_ReadPipe`](https://learn.microsoft.com/en-us/windows/win32/api/winusb/nf-winusb-winusb_readpipe)
+	/// function.
+	///
+	/// Returns the number of bytes read.
+	///
+	/// Note that asynchronous reading – which use the
+	/// [`OVERLAPPED`](crate::OVERLAPPED) struct – is not currently supported by
+	/// this method, because the buffer must remain untouched until the async
+	/// operation is complete, thus making the method unsound.
+	pub fn ReadPipe(&self, pipe_id: u8, buffer: &mut [u8]) -> SysResult<u32> {
+		let mut bytes_read = 0u32;
+		BoolRet(unsafe {
+			ffi::WinUsb_ReadPipe(
+				self.ptr(),
+				pipe_id,
+				buffer.as_mut_ptr(),
+				buffer.len() as _,
+				&mut bytes_read,
+				std::ptr::null_mut(),
+			)
+		})
+		.to_sysresult()
+		.map(|_| bytes_read)
 	}
 
 	/// [`WinUsb_ResetPipe`](https://learn.microsoft.com/en-us/windows/win32/api/winusb/nf-winusb-winusb_resetpipe)
@@ -149,5 +251,30 @@ impl HUSB {
 	pub fn SetCurrentAlternateSetting(&self, setting_no: u8) -> SysResult<()> {
 		BoolRet(unsafe { ffi::WinUsb_SetCurrentAlternateSetting(self.ptr(), setting_no) })
 			.to_sysresult()
+	}
+
+	/// [`WinUsb_WritePipe`](https://learn.microsoft.com/en-us/windows/win32/api/winusb/nf-winusb-winusb_writepipe)
+	/// function.
+	///
+	/// Returns the number of bytes written.
+	///
+	/// Note that asynchronous writing – which use the
+	/// [`OVERLAPPED`](crate::OVERLAPPED) struct – is not currently supported by
+	/// this method, because the buffer must remain untouched until the async
+	/// operation is complete, thus making the method unsound.
+	pub fn WritePipe(&self, pipe_id: u8, data: &[u8]) -> SysResult<u32> {
+		let mut bytes_written = 0u32;
+		BoolRet(unsafe {
+			ffi::WinUsb_WritePipe(
+				self.ptr(),
+				pipe_id,
+				data.as_ptr() as _,
+				data.len() as _,
+				&mut bytes_written,
+				std::ptr::null_mut(),
+			)
+		})
+		.to_sysresult()
+		.map(|_| bytes_written)
 	}
 }

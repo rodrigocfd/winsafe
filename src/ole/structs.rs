@@ -188,7 +188,7 @@ impl SNB {
 			.unwrap() = ptr_block_wstrs; // copy pointer to 1st string
 		idx_cur_wstr += 1;
 
-		wstrs.as_slice().iter().enumerate().for_each(|(idx, ch)| {
+		for (idx, ch) in wstrs.as_slice().iter().enumerate() {
 			if *ch == 0x0000 && idx_cur_wstr < strs.len() {
 				unsafe {
 					*block
@@ -198,7 +198,7 @@ impl SNB {
 				}
 				idx_cur_wstr += 1;
 			}
-		});
+		}
 
 		*unsafe { block.as_mut_slice_aligned::<*mut u16>() }
 			.get_mut(idx_cur_wstr)

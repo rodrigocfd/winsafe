@@ -16,32 +16,32 @@ use crate::macros::*;
 /// use winsafe::prelude::*;
 /// ```
 pub trait GuiEventsTreeView: priv_ctrl_events::GuiEvents {
-	fn_nfy_withparm_noret! { tvn_delete_item, co::TVN::DELETEITEM, NMTREEVIEW;
+	fn_nfy_withparm_noret! { tvn_delete_item, co::NM::TVN_DELETEITEM, NMTREEVIEW;
 		/// [`TVN_DELETEITEM`](https://learn.microsoft.com/en-us/windows/win32/controls/tvn-deleteitem)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { tvn_item_changed, co::TVN::ITEMCHANGED, NMTREEVIEW;
+	fn_nfy_withparm_noret! { tvn_item_changed, co::NM::TVN_ITEMCHANGED, NMTREEVIEW;
 		/// [`TVN_ITEMCHANGED`](https://learn.microsoft.com/en-us/windows/win32/controls/tvn-itemchanged)
 		/// notification.
 	}
 
-	fn_nfy_withparm_boolret! { tvn_item_changing, co::TVN::ITEMCHANGING, NMTREEVIEW;
+	fn_nfy_withparm_boolret! { tvn_item_changing, co::NM::TVN_ITEMCHANGING, NMTREEVIEW;
 		/// [`TVN_ITEMCHANGING`](https://learn.microsoft.com/en-us/windows/win32/controls/tvn-itemchanging)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { tvn_item_expanded, co::TVN::ITEMEXPANDED, NMTREEVIEW;
+	fn_nfy_withparm_noret! { tvn_item_expanded, co::NM::TVN_ITEMEXPANDED, NMTREEVIEW;
 		/// [`TVN_ITEMEXPANDED`](https://learn.microsoft.com/en-us/windows/win32/controls/tvn-itemexpanded)
 		/// notification.
 	}
 
-	fn_nfy_withparm_boolret! { tvn_item_expanding, co::TVN::ITEMEXPANDING, NMTREEVIEW;
+	fn_nfy_withparm_boolret! { tvn_item_expanding, co::NM::TVN_ITEMEXPANDING, NMTREEVIEW;
 		/// [`TVN_ITEMEXPANDING`](https://learn.microsoft.com/en-us/windows/win32/controls/tvn-itemexpanding)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { tvn_sel_changed, co::TVN::SELCHANGED, NMTREEVIEW;
+	fn_nfy_withparm_noret! { tvn_sel_changed, co::NM::TVN_SELCHANGED, NMTREEVIEW;
 		/// [`TVN_SELCHANGED`](https://learn.microsoft.com/en-us/windows/win32/controls/tvn-selchanged)
 		/// notification.
 		///
@@ -69,7 +69,7 @@ pub trait GuiEventsTreeView: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_nfy_withparm_boolret! { tvn_sel_changing, co::TVN::SELCHANGING, NMTREEVIEW;
+	fn_nfy_withparm_boolret! { tvn_sel_changing, co::NM::TVN_SELCHANGING, NMTREEVIEW;
 		/// [`TVN_SELCHANGING`](https://learn.microsoft.com/en-us/windows/win32/controls/tvn-selchanging)
 		/// notification.
 	}

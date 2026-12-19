@@ -56,7 +56,7 @@ impl<'a> HhCmd<'a> {
 	#[must_use]
 	fn gen_vec(array: &[(u16, u16)]) -> HhCmdData {
 		let mut buf = Vec::<u32>::with_capacity(array.len() * 2 + 1);
-		for (ctrl_id, topic_id) in array.iter() {
+		for (ctrl_id, topic_id) in array {
 			buf.push(*ctrl_id as _);
 			buf.push(*topic_id as _);
 		}

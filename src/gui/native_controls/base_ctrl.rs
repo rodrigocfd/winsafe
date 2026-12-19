@@ -12,7 +12,7 @@ use crate::prelude::*;
 pub(in crate::gui) struct BaseCtrl {
 	ctrl_id: u16,
 	hwnd: UnsafeCell<HWND>,
-	subclass_events: BaseWndEvents,
+	subclass_events: WndEvents,
 }
 
 static mut BASE_SUBCLASS_ID: usize = 0; // incremented each time a new subclass is installed
@@ -23,7 +23,7 @@ impl BaseCtrl {
 		Self {
 			ctrl_id,
 			hwnd: UnsafeCell::new(HWND::NULL),
-			subclass_events: BaseWndEvents::new(WndTy::Raw),
+			subclass_events: WndEvents::new(WndTy::Raw),
 		}
 	}
 
@@ -38,7 +38,7 @@ impl BaseCtrl {
 	}
 
 	#[must_use]
-	pub(in crate::gui) fn on_subclass(&self) -> &BaseWndEvents {
+	pub(in crate::gui) fn on_subclass(&self) -> &WndEvents {
 		if *self.hwnd() != HWND::NULL {
 			panic!("Cannot add subclass events after control creation.");
 		}
@@ -145,10 +145,7 @@ impl BaseCtrl {
 		if !ptr_self.is_null() {
 			let ref_self = unsafe { &*ptr_self };
 			if *ref_self.hwnd() != HWND::NULL {
-				user_ret = ref_self
-					.subclass_events
-					.process_last_message(p)
-					.transpose()?;
+				user_ret = ref_self.subclass_events.process_last(p).transpose()?;
 			}
 		}
 

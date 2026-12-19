@@ -36,7 +36,7 @@ pub trait GuiEventsStatusBar: priv_ctrl_events::GuiEvents {
 		/// notification.
 	}
 
-	fn_nfy_noparm_noret! { sbn_simple_mode_change, co::SBN::SIMPLEMODECHANGE;
+	fn_nfy_noparm_noret! { sbn_simple_mode_change, co::NM::SBN_SIMPLEMODECHANGE;
 		/// [`SBN_SIMPLEMODECHANGE`](https://learn.microsoft.com/en-us/windows/win32/controls/sbn-simplemodechange)
 		/// notification.
 	}

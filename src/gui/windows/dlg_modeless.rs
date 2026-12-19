@@ -35,7 +35,7 @@ impl DlgModeless {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				let hinst = parent2.hwnd().hinstance();
 				self2
 					.0
@@ -57,8 +57,6 @@ impl DlgModeless {
 					co::SWP::NOZORDER | co::SWP::NOSIZE,
 				)
 				.expect(DONTFAIL);
-
-				Ok(0) // ignored
 			});
 
 		new_self

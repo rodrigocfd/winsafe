@@ -128,12 +128,13 @@ impl<T> ListView<T> {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				self2.0.base.create_window(
 					opts.window_ex_style,
 					"SysListView32",
 					None,
-					opts.window_style | (opts.control_style & !co::LVS::SHAREIMAGELISTS).into(),
+					opts.window_style
+						| (opts.control_style.without(co::LVS::SHAREIMAGELISTS)).into(),
 					opts.position.into(),
 					opts.size.into(),
 					&parent2,
@@ -148,13 +149,12 @@ impl<T> ListView<T> {
 				{
 					*unsafe { &mut *self2.0.header.get() } = None; // no header, delete it
 				}
-				for (text, cx) in columns2.iter() {
-					self2.cols().add(text, *cx)?;
+				for (text, cx) in &columns2 {
+					self2.cols().add(text, *cx).expect(DONTFAIL);
 				}
 				parent2
 					.as_ref()
 					.add_to_layout(self2.hwnd(), opts.resize_behavior);
-				Ok(0) // ignored
 			});
 
 		new_self.default_message_handlers(parent);
@@ -201,23 +201,25 @@ impl<T> ListView<T> {
 
 		let self2 = new_self.clone();
 		let parent2 = parent.clone();
-		parent.as_ref().before_on().wm_init_dialog(move |_| {
-			self2.0.base.assign_dlg(&parent2);
-			self2
-				.hwnd()
-				.set_style(co::LVS::from(self2.hwnd().style()) & !co::LVS::SHAREIMAGELISTS);
-			if !unsafe { &*self2.0.header.get() }
-				.as_ref()
-				.unwrap()
-				.init_nested(self2.hwnd())
-			{
-				*unsafe { &mut *self2.0.header.get() } = None; // no header, delete it
-			}
-			parent2
-				.as_ref()
-				.add_to_layout(self2.hwnd(), resize_behavior);
-			Ok(true) // ignored
-		});
+		parent
+			.as_ref()
+			.before_on()
+			.wm_create_or_initdialog(move || {
+				self2.0.base.assign_dlg(&parent2);
+				self2.hwnd().set_style(
+					co::LVS::from(self2.hwnd().style()).without(co::LVS::SHAREIMAGELISTS),
+				);
+				if !unsafe { &*self2.0.header.get() }
+					.as_ref()
+					.unwrap()
+					.init_nested(self2.hwnd())
+				{
+					*unsafe { &mut *self2.0.header.get() } = None; // no header, delete it
+				}
+				parent2
+					.as_ref()
+					.add_to_layout(self2.hwnd(), resize_behavior);
+			});
 
 		new_self.default_message_handlers(parent);
 		new_self
@@ -230,7 +232,7 @@ impl<T> ListView<T> {
 				let mut nmlvkd = NMLVKEYDOWN::default();
 				nmlvkd.hdr.hwndFrom = unsafe { self2.hwnd().raw_copy() };
 				nmlvkd.hdr.set_idFrom(self2.ctrl_id());
-				nmlvkd.hdr.code = co::LVN::KEYDOWN.into();
+				nmlvkd.hdr.code = co::NM::LVN_KEYDOWN;
 				nmlvkd.wVKey = co::VK::RETURN;
 
 				let hparent = self2.hwnd().GetAncestor(co::GA::PARENT).unwrap();
@@ -247,7 +249,7 @@ impl<T> ListView<T> {
 		parent
 			.as_ref()
 			.before_on()
-			.wm_notify(self.ctrl_id(), co::LVN::KEYDOWN, move |p| {
+			.wm_notify(self.ctrl_id(), co::NM::LVN_KEYDOWN, move |p| {
 				let lvnk = unsafe { p.cast_nmhdr::<NMLVKEYDOWN>() };
 				let has_ctrl = GetAsyncKeyState(co::VK::CONTROL);
 				let has_shift = GetAsyncKeyState(co::VK::SHIFT);
@@ -257,7 +259,7 @@ impl<T> ListView<T> {
 				} else if lvnk.wVKey == co::VK::APPS {
 					self2.show_context_menu(false, has_ctrl, has_shift); // context menu key
 				}
-				Ok(0) // ignored
+				true
 			});
 
 		let self2 = self.clone();
@@ -270,22 +272,21 @@ impl<T> ListView<T> {
 				let has_shift = nmia.uKeyFlags.has(co::LVKF::SHIFT);
 
 				self2.show_context_menu(true, has_ctrl, has_shift);
-				Ok(0) // ignored
+				true
 			});
 
 		let self2 = self.clone();
 		parent
 			.as_ref()
 			.after_on()
-			.wm_notify(self.ctrl_id(), co::LVN::DELETEITEM, move |p| {
+			.wm_notify(self.ctrl_id(), co::NM::LVN_DELETEITEM, move |p| {
 				let nmlv = unsafe { p.cast_nmhdr::<NMLISTVIEW>() };
 				let item = self2.items().get(nmlv.iItem as _);
 
 				if let Some(rc_ptr) = item.data_lparam() {
 					let _ = unsafe { Rc::from_raw(rc_ptr) }; // drop the stored Rc
 				}
-
-				Ok(0) // ignored
+				true
 			});
 	}
 

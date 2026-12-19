@@ -405,7 +405,7 @@ pub fn GetDiskSpaceInformation(root_path: &str) -> SysResult<DISK_SPACE_INFORMAT
 /// use winsafe::{self as w, prelude::*};
 ///
 /// let env_vars = w::GetEnvironmentStrings()?;
-/// for (k, v) in env_vars.iter() {
+/// for (k, v) in &env_vars {
 ///     println!("{} = {}", k, v);
 /// }
 /// # w::SysResult::Ok(())
@@ -678,7 +678,7 @@ pub fn GetNativeSystemInfo() -> SYSTEM_INFO {
 ///     "C:\\Temp\\foo.ini",
 /// )?;
 ///
-/// for (key, val) in pairs.iter() {
+/// for (key, val) in &pairs {
 ///     println!("{} = {}", key, val);
 /// }
 /// # w::SysResult::Ok(())
@@ -739,7 +739,7 @@ pub fn GetPrivateProfileSection(
 ///     Some("C:\\Temp\\foo.ini"),
 /// )?;
 ///
-/// for section in sections.iter() {
+/// for section in &sections {
 ///     println!("{}", section);
 /// }
 /// # w::SysResult::Ok(())
@@ -1562,7 +1562,7 @@ pub fn QueryPerformanceCounter() -> SysResult<i64> {
 		.map(|_| perf_count)
 }
 
-/// [`QueryPerformanceFrequency`](https://learn.microsoft.com/en-us/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter)
+/// [`QueryPerformanceFrequency`](https://learn.microsoft.com/en-us/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency)
 /// function.
 ///
 /// # Related functions
@@ -1660,6 +1660,15 @@ pub fn SetFileAttributes(file_name: &str, attributes: co::FILE_ATTRIBUTE) -> Sys
 /// function.
 pub fn SetLastError(err_code: co::ERROR) {
 	unsafe { ffi::SetLastError(err_code.raw()) }
+}
+
+/// [`SetThreadExecutionState`](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadexecutionstate)
+/// function.
+pub fn SetThreadExecutionState(flags: co::EST) -> SysResult<co::EST> {
+	match unsafe { ffi::SetThreadExecutionState(flags.raw()) } {
+		0 => Err(co::ERROR::BAD_ARGUMENTS),
+		n => Ok(unsafe { co::EST::from_raw(n) }),
+	}
 }
 
 /// [`SetThreadStackGuarantee`](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-setthreadstackguarantee)

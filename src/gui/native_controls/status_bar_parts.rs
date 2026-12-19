@@ -80,11 +80,11 @@ impl<'a> StatusBarParts<'a> {
 			panic!("Cannot set {} text(s) to {} part(s).", texts.len(), self.count());
 		}
 
-		texts.iter().enumerate().for_each(|(idx, maybe_text)| {
+		for (idx, maybe_text) in texts.iter().enumerate() {
 			maybe_text
 				.as_ref()
 				.map(|text| self.get(idx as _).set_text(text.as_ref()));
-		});
+		}
 	}
 }
 

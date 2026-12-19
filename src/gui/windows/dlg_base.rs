@@ -15,9 +15,7 @@ pub(in crate::gui) struct DlgBase {
 impl Drop for DlgBase {
 	fn drop(&mut self) {
 		if *self.base.hwnd() != HWND::NULL {
-			unsafe {
-				self.base.hwnd().SetWindowLongPtr(co::GWLP::DWLP_USER, 0); // clear passed pointer
-			}
+			unsafe { self.base.hwnd().SetWindowLongPtr(co::GWLP::DWLP_USER, 0) }; // clear passed pointer
 		}
 	}
 }
@@ -121,8 +119,8 @@ impl DlgBase {
 		}
 	}
 
-	/// Continues the dlg_proc_proc function. Split because PropSheetPage also
-	/// uses it.
+	/// Continues the dlg_proc_proc function. Split because PropSheetPage has
+	/// its own `dlg_proc_proc`, then calls this one.
 	pub(in crate::gui) fn dlg_proc_proc2(
 		base: &BaseWnd,
 		hwnd: HWND,
@@ -134,10 +132,10 @@ impl DlgBase {
 		let (at_least_one_before, user_ret, at_least_one_after) = base.process_msgs(p)?;
 
 		// Always check.
-		if p.msg_id == co::WM::NCDESTROY {
-			unsafe {
-				hwnd.SetWindowLongPtr(co::GWLP::DWLP_USER, 0); // clear passed pointer
-			}
+		if p.msg_id == co::WM::INITDIALOG {
+			base.clear_wm_create_initdialog(); // release memory
+		} else if p.msg_id == co::WM::NCDESTROY {
+			unsafe { hwnd.SetWindowLongPtr(co::GWLP::DWLP_USER, 0) }; // clear passed pointer
 			base.set_hwnd(HWND::NULL); // clear stored HWND
 			base.clear_messages(); // prevents circular references
 		}

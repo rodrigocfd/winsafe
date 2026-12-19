@@ -16,17 +16,17 @@ use crate::macros::*;
 /// use winsafe::prelude::*;
 /// ```
 pub trait GuiEventsButton: priv_ctrl_events::GuiEvents {
-	fn_nfy_withparm_noret! { bcn_drop_down, co::BCN::DROPDOWN, NMBCDROPDOWN;
+	fn_nfy_withparm_noret! { bcn_drop_down, co::NM::BCN_DROPDOWN, NMBCDROPDOWN;
 		/// [`BCN_DROPDOWN`](https://learn.microsoft.com/en-us/windows/win32/controls/bcn-dropdown)
 		/// notification.
 	}
 
-	fn_nfy_withparm_noret! { bcn_hot_item_change, co::BCN::HOTITEMCHANGE, NMBCHOTITEM;
+	fn_nfy_withparm_noret! { bcn_hot_item_change, co::NM::BCN_HOTITEMCHANGE, NMBCHOTITEM;
 		/// [`BCN_HOTITEMCHANGE`](https://learn.microsoft.com/en-us/windows/win32/controls/bcn-hotitemchange)
 		/// notification.
 	}
 
-	fn_cmd_noparm_noret! { bn_clicked, co::BN::CLICKED;
+	fn_cmd_noparm_noret! { bn_clicked, co::CMD::BN_CLICKED;
 		/// [`BN_CLICKED`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-clicked)
 		/// command notification.
 		///
@@ -49,17 +49,17 @@ pub trait GuiEventsButton: priv_ctrl_events::GuiEvents {
 		/// ```
 	}
 
-	fn_cmd_noparm_noret! { bn_dbl_clk, co::BN::DBLCLK;
+	fn_cmd_noparm_noret! { bn_dbl_clk, co::CMD::BN_DBLCLK;
 		/// [`BN_DBLCLK`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-dblclk)
 		/// command notification.
 	}
 
-	fn_cmd_noparm_noret! { bn_kill_focus, co::BN::KILLFOCUS;
+	fn_cmd_noparm_noret! { bn_kill_focus, co::CMD::BN_KILLFOCUS;
 		/// [`BN_KILLFOCUS`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-killfocus)
 		/// command notification.
 	}
 
-	fn_cmd_noparm_noret! { bn_set_focus, co::BN::SETFOCUS;
+	fn_cmd_noparm_noret! { bn_set_focus, co::CMD::BN_SETFOCUS;
 		/// [`BN_SETFOCUS`](https://learn.microsoft.com/en-us/windows/win32/controls/bn-setfocus)
 		/// command notification.
 	}

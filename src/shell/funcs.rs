@@ -16,7 +16,7 @@ use crate::shell::ffi;
 /// use winsafe::{self as w, prelude::*};
 ///
 /// let args = w::CommandLineToArgv(&w::GetCommandLine())?;
-/// for arg in args.iter() {
+/// for arg in &args {
 ///     println!("{}", arg);
 /// }
 /// # w::SysResult::Ok(())
@@ -31,7 +31,7 @@ pub fn CommandLineToArgv(cmd_line: &str) -> SysResult<Vec<String>> {
 	}
 
 	let mut strs = Vec::with_capacity(num_args as _);
-	for lp in unsafe { std::slice::from_raw_parts(lp_arr, num_args as _) }.iter() {
+	for lp in unsafe { std::slice::from_raw_parts(lp_arr, num_args as _) } {
 		strs.push(unsafe { WString::from_wchars_nullt(*lp) }.to_string());
 	}
 

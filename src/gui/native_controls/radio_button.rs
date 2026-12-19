@@ -45,7 +45,7 @@ impl RadioButton {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				self2.0.base.create_window(
 					opts.window_ex_style,
 					"BUTTON",
@@ -53,7 +53,7 @@ impl RadioButton {
 					if is_first {
 						opts.window_style | co::WS::GROUP | co::WS::TABSTOP
 					} else {
-						opts.window_style & !(co::WS::GROUP | co::WS::TABSTOP)
+						opts.window_style.without(co::WS::GROUP | co::WS::TABSTOP)
 					} | opts.control_style.into(),
 					opts.position.into(),
 					opts.size.into(),
@@ -69,7 +69,6 @@ impl RadioButton {
 				parent2
 					.as_ref()
 					.add_to_layout(self2.hwnd(), opts.resize_behavior);
-				Ok(0) // ignored
 			});
 
 		new_self
@@ -90,18 +89,23 @@ impl RadioButton {
 
 		let self2 = new_self.clone();
 		let parent2 = parent.clone();
-		parent.as_ref().before_on().wm_init_dialog(move |_| {
-			self2.0.base.assign_dlg(&parent2);
-			self2.hwnd().set_style(if is_first {
-				self2.hwnd().style() | co::WS::GROUP | co::WS::TABSTOP
-			} else {
-				self2.hwnd().style() & !(co::WS::GROUP | co::WS::TABSTOP)
+		parent
+			.as_ref()
+			.before_on()
+			.wm_create_or_initdialog(move || {
+				self2.0.base.assign_dlg(&parent2);
+				self2.hwnd().set_style(if is_first {
+					self2.hwnd().style() | co::WS::GROUP | co::WS::TABSTOP
+				} else {
+					self2
+						.hwnd()
+						.style()
+						.without(co::WS::GROUP | co::WS::TABSTOP)
+				});
+				parent2
+					.as_ref()
+					.add_to_layout(self2.hwnd(), resize_behavior);
 			});
-			parent2
-				.as_ref()
-				.add_to_layout(self2.hwnd(), resize_behavior);
-			Ok(true) // ignored
-		});
 
 		new_self
 	}
@@ -130,7 +134,7 @@ impl RadioButton {
 	pub fn select_and_trigger(&self, selected: bool) -> SysResult<()> {
 		self.select(selected);
 		self.hwnd().GetParent()?.SendCommand(AccelMenuCtrl::Ctrl {
-			notif_code: co::BN::CLICKED.into(),
+			notif_code: co::CMD::BN_CLICKED,
 			ctrl_id: self.ctrl_id(),
 			ctrl_hwnd: unsafe { self.hwnd().raw_copy() },
 		});

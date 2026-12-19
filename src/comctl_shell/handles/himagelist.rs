@@ -29,7 +29,7 @@ impl HIMAGELIST {
 			return Err(co::HRESULT::E_NOTIMPL); // only 16x16 or 32x32 icons can be loaded
 		}
 
-		for file_extension in file_extensions.iter() {
+		for file_extension in file_extensions {
 			let (_, shfi) = SHGetFileInfo(
 				&format!("*.{}", file_extension.as_ref()),
 				co::FILE_ATTRIBUTE::NORMAL,

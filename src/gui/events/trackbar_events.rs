@@ -18,7 +18,7 @@ use crate::prelude::*;
 /// use winsafe::prelude::*;
 /// ```
 pub trait GuiEventsTrackbar: priv_ctrl_events::GuiEvents {
-	fn_nfy_withparm_noret! { trbn_thumb_pos_changing, co::TRBN::THUMBPOSCHANGING, NMTRBTHUMBPOSCHANGING;
+	fn_nfy_withparm_noret! { trbn_thumb_pos_changing, co::NM::TRBN_THUMBPOSCHANGING, NMTRBTHUMBPOSCHANGING;
 		/// [`TRBN_THUMBPOSCHANGING`](https://learn.microsoft.com/en-us/windows/win32/controls/trbn-thumbposchanging)
 		/// notification.
 	}

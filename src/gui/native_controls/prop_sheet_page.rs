@@ -83,6 +83,7 @@ impl PropSheetPage {
 		})
 	}
 
+	/// Replaces `DlgBase::dlg_proc_proc`.
 	fn dlg_proc_proc(hwnd: HWND, p: msg::Wm) -> AnyResult<isize> {
 		let ptr_self = match p.msg_id {
 			co::WM::INITDIALOG => {

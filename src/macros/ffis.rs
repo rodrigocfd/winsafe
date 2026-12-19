@@ -12,7 +12,7 @@ macro_rules! extern_sys {
 		#[cfg_attr(feature = "raw-dylib", link(name = $dll, kind = "raw-dylib"))]
 		unsafe extern "system" {
 			$(
-				pub(crate) fn $func( $( _x: $parm, )* ) $( -> $ret )?;
+				pub(crate) fn $func( $( _: $parm, )* ) $( -> $ret )?;
 			)*
 		}
 	};

@@ -132,7 +132,7 @@ impl Tab {
 		parent
 			.as_ref()
 			.before_on()
-			.wm(parent.as_ref().wnd_ty().creation_msg(), move |_| {
+			.wm_create_or_initdialog(move || {
 				self2.0.base.create_window(
 					opts.window_ex_style,
 					"SysTabControl32",
@@ -146,14 +146,13 @@ impl Tab {
 				if opts.control_ex_style != co::TCS_EX::NoValue {
 					self2.set_extended_style(true, opts.control_ex_style);
 				}
-				self2.0.pages.iter().for_each(|(text, _)| unsafe {
-					self2.items().add(text); // add the tabs
-				});
+				for (text, _) in &self2.0.pages {
+					unsafe { self2.items().add(text) }; // add the tabs
+				}
 				self2.display_tab(0); // 1st tab selected by default
 				parent2
 					.as_ref()
 					.add_to_layout(self2.hwnd(), opts.resize_behavior);
-				Ok(0) // ignored
 			});
 
 		new_self.default_message_handlers(parent);
@@ -186,17 +185,19 @@ impl Tab {
 
 		let self2 = new_self.clone();
 		let parent2 = parent.clone();
-		parent.as_ref().before_on().wm_init_dialog(move |_| {
-			self2.0.base.assign_dlg(&parent2);
-			self2.0.pages.iter().for_each(|(text, _)| unsafe {
-				self2.items().add(text); // add the tabs
+		parent
+			.as_ref()
+			.before_on()
+			.wm_create_or_initdialog(move || {
+				self2.0.base.assign_dlg(&parent2);
+				for (text, _) in &self2.0.pages {
+					unsafe { self2.items().add(text) }; // add the tabs
+				}
+				self2.display_tab(0); // 1st tab selected by default
+				parent2
+					.as_ref()
+					.add_to_layout(self2.hwnd(), resize_behavior);
 			});
-			self2.display_tab(0); // 1st tab selected by default
-			parent2
-				.as_ref()
-				.add_to_layout(self2.hwnd(), resize_behavior);
-			Ok(true) // ignored
-		});
 
 		new_self.default_message_handlers(parent);
 		new_self
@@ -207,15 +208,16 @@ impl Tab {
 		parent
 			.as_ref()
 			.before_on()
-			.wm_notify(self.ctrl_id(), co::TCN::SELCHANGE, move |_| {
+			.wm_notify(self.ctrl_id(), co::NM::TCN_SELCHANGE, move |_| {
 				if let Some(sel_item) = self2.items().selected() {
 					self2.display_tab(sel_item.index());
+					return true;
 				}
-				Ok(0) // ignored
+				false
 			});
 
 		let self2 = self.clone();
-		parent.as_ref().after_on().wm_destroy(move || {
+		parent.as_ref().after_on().wm(co::WM::DESTROY, move |_| {
 			unsafe {
 				self2.hwnd().SendMessage(msg::TcmGetImageList {}).map(|h| {
 					self2
@@ -224,7 +226,7 @@ impl Tab {
 					let _ = ImageListDestroyGuard::new(h); // destroy
 				});
 			}
-			Ok(())
+			true
 		});
 	}
 

@@ -36,10 +36,14 @@ impl RawModal {
 
 	fn default_message_handlers(&self) {
 		let self2 = self.clone();
-		self.0.raw_base.base().before_on().wm_set_focus(move |_| {
-			self2.0.raw_base.delegate_focus_to_first_child();
-			Ok(())
-		});
+		self.0
+			.raw_base
+			.base()
+			.before_on()
+			.wm(co::WM::SETFOCUS, move |_| {
+				self2.0.raw_base.delegate_focus_to_first_child();
+				true
+			});
 
 		let self2 = self.clone();
 		self.0.raw_base.base().on().wm_close(move || {

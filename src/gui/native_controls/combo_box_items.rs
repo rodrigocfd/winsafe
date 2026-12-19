@@ -34,7 +34,7 @@ impl<'a> ComboBoxItems<'a> {
 	/// # w::SysResult::Ok(())
 	/// ```
 	pub fn add(&self, items: &[impl AsRef<str>]) -> SysResult<()> {
-		for text in items.iter() {
+		for text in items {
 			unsafe {
 				self.owner
 					.hwnd()

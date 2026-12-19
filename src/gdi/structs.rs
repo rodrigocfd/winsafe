@@ -157,7 +157,7 @@ impl LOGFONT {
 /// log_pal.palPalEntry_mut()[0].peRed = 255;
 ///
 /// // Printing all entry values
-/// for entry in log_pal.palPalEntry().iter() {
+/// for entry in log_pal.palPalEntry() {
 ///     println!("{} {} {}", entry.peRed, entry.peGreen, entry.peBlue);
 /// }
 /// # w::SysResult::Ok(())
