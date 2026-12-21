@@ -51,8 +51,8 @@ where
 			Err(err) => Some(Err(err)),
 			Ok(success) => {
 				if success {
-					// Returning a reference cannot be done until GATs
-					// stabilization, so we simply cheat the borrow checker.
+					// Returning a reference cannot be done until LendingIterator
+					// exists, so we simply cheat the borrow checker.
 					let ptr = &self.amt as *const AM_MEDIA_TYPE;
 					Some(Ok(unsafe { &*ptr }))
 				} else {

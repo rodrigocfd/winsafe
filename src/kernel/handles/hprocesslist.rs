@@ -151,6 +151,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Heap32ListFirst(self.ptr(), pvoid(hl)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},
@@ -175,6 +178,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Heap32ListNext(self.ptr(), pvoid(hl)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},
@@ -199,6 +205,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Module32FirstW(self.ptr(), pvoid(me)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},
@@ -223,6 +232,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Module32NextW(self.ptr(), pvoid(me)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},
@@ -247,6 +259,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Process32FirstW(self.ptr(), pvoid(pe)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},
@@ -271,6 +286,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Process32NextW(self.ptr(), pvoid(pe)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},
@@ -295,6 +313,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Thread32First(self.ptr(), pvoid(te)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},
@@ -319,6 +340,9 @@ impl HPROCESSLIST {
 		match unsafe { ffi::Thread32Next(self.ptr(), pvoid(te)) } {
 			0 => match GetLastError() {
 				co::ERROR::NO_MORE_FILES => {
+					if let Some(h) = self.as_opt() {
+						unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
+					}
 					*self = Self::INVALID;
 					Ok(false)
 				},

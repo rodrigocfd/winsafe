@@ -33,8 +33,8 @@ impl<'a> Iterator for EnumdisplaydevicesIter<'a> {
 			},
 			_ => {
 				self.idev_num += 1;
-				// Returning a reference cannot be done until GATs
-				// stabilization, so we simply cheat the borrow checker.
+				// Returning a reference cannot be done until LendingIterator
+				// exists, so we simply cheat the borrow checker.
 				let ptr = &self.display_device as *const DISPLAY_DEVICE;
 				Some(Ok(unsafe { &*ptr }))
 			},

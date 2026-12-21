@@ -162,8 +162,8 @@ impl<'a> Iterator for HheapHeapwalkIter<'a> {
 				}
 			},
 			_ => {
-				// Returning a reference cannot be done until GATs
-				// stabilization, so we simply cheat the borrow checker.
+				// Returning a reference cannot be done until LendingIterator
+				// exists, so we simply cheat the borrow checker.
 				let ptr = &self.entry as *const PROCESS_HEAP_ENTRY;
 				Some(Ok(unsafe { &*ptr }))
 			},
@@ -212,8 +212,8 @@ impl<'a> Iterator for HprocesslistHeapIter<'a> {
 			Ok(has_more) => {
 				self.has_more = has_more;
 				if has_more {
-					// Returning a reference cannot be done until GATs
-					// stabilization, so we simply cheat the borrow checker.
+					// Returning a reference cannot be done until LendingIterator
+					// exists, so we simply cheat the borrow checker.
 					let ptr = &self.hl32 as *const HEAPLIST32;
 					Some(Ok(unsafe { &*ptr }))
 				} else {
@@ -266,8 +266,8 @@ impl<'a> Iterator for HprocesslistModuleIter<'a> {
 			Ok(has_more) => {
 				self.has_more = has_more;
 				if has_more {
-					// Returning a reference cannot be done until GATs
-					// stabilization, so we simply cheat the borrow checker.
+					// Returning a reference cannot be done until LendingIterator
+					// exists, so we simply cheat the borrow checker.
 					let ptr = &self.me32 as *const MODULEENTRY32;
 					Some(Ok(unsafe { &*ptr }))
 				} else {
@@ -320,8 +320,8 @@ impl<'a> Iterator for HprocesslistProcessIter<'a> {
 			Ok(has_more) => {
 				self.has_more = has_more;
 				if has_more {
-					// Returning a reference cannot be done until GATs
-					// stabilization, so we simply cheat the borrow checker.
+					// Returning a reference cannot be done until LendingIterator
+					// exists, so we simply cheat the borrow checker.
 					let ptr = &self.pe32 as *const PROCESSENTRY32;
 					Some(Ok(unsafe { &*ptr }))
 				} else {
@@ -374,8 +374,8 @@ impl<'a> Iterator for HprocesslistThreadIter<'a> {
 			Ok(has_more) => {
 				self.has_more = has_more;
 				if has_more {
-					// Returning a reference cannot be done until GATs
-					// stabilization, so we simply cheat the borrow checker.
+					// Returning a reference cannot be done until LendingIterator
+					// exists, so we simply cheat the borrow checker.
 					let ptr = &self.te32 as *const THREADENTRY32;
 					Some(Ok(unsafe { &*ptr }))
 				} else {
