@@ -22,9 +22,7 @@ where
 {
 	fn drop(&mut self) {
 		if let Some(h) = self.handle.as_opt() {
-			unsafe {
-				ffi::CloseHandle(h.ptr()); // ignore errors
-			}
+			unsafe { ffi::CloseHandle(h.ptr()) }; // ignore errors
 		}
 	}
 }
@@ -147,9 +145,7 @@ pub struct EndUpdateResourceGuard {
 impl Drop for EndUpdateResourceGuard {
 	fn drop(&mut self) {
 		if let Some(h) = self.hupsrc.as_opt() {
-			unsafe {
-				ffi::EndUpdateResourceW(h.ptr(), false as _);
-			} // ignore errors
+			unsafe { ffi::EndUpdateResourceW(h.ptr(), false as _) }; // ignore errors
 		}
 	}
 }
@@ -230,9 +226,7 @@ pub struct GlobalUnlockGuard<'a> {
 impl<'a> Drop for GlobalUnlockGuard<'a> {
 	fn drop(&mut self) {
 		if let Some(h) = self.hglobal.as_opt() {
-			unsafe {
-				ffi::GlobalUnlock(h.ptr()); // ignore errors
-			}
+			unsafe { ffi::GlobalUnlock(h.ptr()) }; // ignore errors
 		}
 	}
 }
@@ -275,9 +269,7 @@ impl<'a> Drop for HeapFreeGuard<'a> {
 	fn drop(&mut self) {
 		if let Some(h) = self.hheap.as_opt() {
 			if !self.pmem.is_null() {
-				unsafe {
-					ffi::HeapFree(h.ptr(), 0, self.pmem); // ignore errors
-				}
+				unsafe { ffi::HeapFree(h.ptr(), 0, self.pmem) }; // ignore errors
 			}
 		}
 	}
@@ -323,9 +315,7 @@ pub struct HeapUnlockGuard<'a> {
 impl<'a> Drop for HeapUnlockGuard<'a> {
 	fn drop(&mut self) {
 		if let Some(h) = self.hheap.as_opt() {
-			unsafe {
-				ffi::HeapUnlock(h.ptr()); // ignore errors
-			}
+			unsafe { ffi::HeapUnlock(h.ptr()) }; // ignore errors
 		}
 	}
 }
@@ -365,9 +355,7 @@ pub struct LocalUnlockGuard<'a> {
 impl<'a> Drop for LocalUnlockGuard<'a> {
 	fn drop(&mut self) {
 		if let Some(h) = self.hlocal.as_opt() {
-			unsafe {
-				ffi::LocalUnlock(h.ptr()); // ignore errors
-			}
+			unsafe { ffi::LocalUnlock(h.ptr()) }; // ignore errors
 		}
 	}
 }
