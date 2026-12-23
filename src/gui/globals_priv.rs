@@ -38,20 +38,17 @@ pub(in crate::gui) fn initial_gui_setup() {
 		InitCommonControls();
 
 		if IsWindows8OrGreater().expect(DONTFAIL) {
+			// Wine doesn't support SetUserObjectInformation() and returns
+			// INVALID_PARAMETER, and Windows Server 2012 doesn't seem to support
+			// it also. So, we'll just ignore any errors from this call.
+			// https://bugs.winehq.org/show_bug.cgi?id=54951
 			// https://github.com/rodrigocfd/winsafe-examples/issues/6
 			let mut b_val = 0; // FALSE
-			match unsafe {
-				HPROCESS::GetCurrentProcess().SetUserObjectInformation(
+			unsafe {
+				let _ = HPROCESS::GetCurrentProcess().SetUserObjectInformation(
 					co::UOI::TIMERPROC_EXCEPTION_SUPPRESSION, // SetTimer() safety
 					&mut b_val,
-				)
-			} {
-				Err(e) if e == co::ERROR::INVALID_PARAMETER => {
-					// Do nothing: Wine doesn't support SetUserObjectInformation for now.
-					// https://bugs.winehq.org/show_bug.cgi?id=54951
-				},
-				Err(e) => panic!("TIMERPROC_EXCEPTION_SUPPRESSION failed: {e:?}"), // should never happen
-				_ => {},
+				);
 			}
 		}
 
