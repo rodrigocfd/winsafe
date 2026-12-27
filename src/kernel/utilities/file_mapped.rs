@@ -62,13 +62,13 @@ impl FileMapped {
 	/// Returns a mutable slice to the mapped memory.
 	#[must_use]
 	pub fn as_mut_slice(&mut self) -> &mut [u8] {
-		self.hview.as_mut_slice(self.size as _)
+		unsafe { self.hview.as_mut_slice(self.size as _) }
 	}
 
 	/// Returns a slice to the mapped memory.
 	#[must_use]
 	pub fn as_slice(&self) -> &[u8] {
-		self.hview.as_slice(self.size as _)
+		unsafe { self.hview.as_slice(self.size as _) }
 	}
 
 	/// Returns the underlying file handle.
