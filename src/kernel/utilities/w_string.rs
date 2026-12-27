@@ -108,8 +108,12 @@ impl WString {
 	/// specifying the number of chars to be copied.
 	///
 	/// The `src` buffer doesn't need to be null-terminated.
+	///
+	/// # Safety
+	///
+	/// Make sure the pointer and `num_chars` are valid.
 	#[must_use]
-	pub fn from_wchars_count(src: *const u16, num_chars: usize) -> Self {
+	pub unsafe fn from_wchars_count(src: *const u16, num_chars: usize) -> Self {
 		Self {
 			buf: Buffer::from_wchars_count(src, num_chars),
 		}
@@ -121,8 +125,9 @@ impl WString {
 	///
 	/// # Safety
 	///
-	/// Be sure the string is null-terminated, otherwise `lstrlen` will get
-	/// lost, possibly reading an invalid memory location.
+	/// Be sure the pointer is valid. Also, make sure the string is
+	/// null-terminated, otherwise `lstrlen` will get lost, possibly reading an
+	/// invalid memory location.
 	#[must_use]
 	pub unsafe fn from_wchars_nullt(src: *const u16) -> Self {
 		Self {
@@ -463,7 +468,8 @@ impl Buffer {
 			let num_chars = src
 				.iter()
 				.take_while(|ch| **ch != 0x0000) // skip terminating null, if any
-				.count() + 1; // room for terminating null
+				.count()
+				+ 1; // room for terminating null
 			let mut new_self = Self::new_alloc_buf(num_chars, ForceHeap::No);
 			src.iter()
 				.take_while(|ch| **ch != 0x0000) // skip terminating null, if any

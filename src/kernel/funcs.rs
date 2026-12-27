@@ -270,7 +270,7 @@ pub unsafe fn FormatMessage(
 		nchars => Ok(nchars),
 	}?;
 
-	let final_wstr = WString::from_wchars_count(ptr_buf, nchars as _);
+	let final_wstr = unsafe { WString::from_wchars_count(ptr_buf, nchars as _) };
 	let _ = unsafe { LocalFreeGuard::new(HLOCAL::from_ptr(ptr_buf as _)) }; // free returned pointer
 	Ok(final_wstr.to_string())
 }

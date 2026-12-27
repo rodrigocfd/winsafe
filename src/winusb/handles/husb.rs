@@ -167,8 +167,10 @@ impl HUSB {
 				}
 
 				Ok(UsbDescr::String(
-					WString::from_wchars_count(buf.as_ptr() as _, (str_len as usize - 2) / 2)
-						.to_string(),
+					unsafe {
+						WString::from_wchars_count(buf.as_ptr() as _, (str_len as usize - 2) / 2)
+					}
+					.to_string(),
 				))
 			},
 			_ => Err(co::ERROR::INVALID_PARAMETER),

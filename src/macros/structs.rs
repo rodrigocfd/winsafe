@@ -156,9 +156,11 @@ macro_rules! pub_fn_string_ptrlen_get_set {
 		/// Returns the string field, if any.
 		#[must_use]
 		pub fn $field(&self) -> Option<String> {
-			unsafe { self.$field.as_mut() }.map(|psz| {
-				crate::WString::from_wchars_count(psz, self.$length as _).to_string()
-			})
+			unsafe {
+				self.$field.as_mut().map(|psz| {
+					crate::WString::from_wchars_count(psz, self.$length as _).to_string()
+				})
+			}
 		}
 
 		/// Sets the string field.

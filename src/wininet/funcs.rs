@@ -73,19 +73,22 @@ pub fn InternetCrackUrl(url: &str, flags: co::ICU) -> SysResult<URL_COMPONENTS> 
 		ffi::InternetCrackUrlW(w_url.as_ptr(), w_url.str_len() as _, flags.raw(), pvoid(&mut raw))
 	})
 	.to_sysresult()
-	.map(|_| URL_COMPONENTS {
-		scheme: WString::from_wchars_count(raw.lpszScheme, raw.dwSchemeLength as _).to_string(),
-		protocol_scheme: raw.nScheme,
-		host_name: WString::from_wchars_count(raw.lpszHostName, raw.dwHostNameLength as _)
-			.to_string(),
-		port: raw.nPort,
-		user_name: WString::from_wchars_count(raw.lpszUserName, raw.dwUserNameLength as _)
-			.to_string(),
-		password: WString::from_wchars_count(raw.lpszPassword, raw.dwPasswordLength as _)
-			.to_string(),
-		url_path: WString::from_wchars_count(raw.lpszUrlPath, raw.dwUrlPathLength as _).to_string(),
-		extra_info: WString::from_wchars_count(raw.lpszExtraInfo, raw.dwExtraInfoLength as _)
-			.to_string(),
+	.map(|_| unsafe {
+		URL_COMPONENTS {
+			scheme: WString::from_wchars_count(raw.lpszScheme, raw.dwSchemeLength as _).to_string(),
+			protocol_scheme: raw.nScheme,
+			host_name: WString::from_wchars_count(raw.lpszHostName, raw.dwHostNameLength as _)
+				.to_string(),
+			port: raw.nPort,
+			user_name: WString::from_wchars_count(raw.lpszUserName, raw.dwUserNameLength as _)
+				.to_string(),
+			password: WString::from_wchars_count(raw.lpszPassword, raw.dwPasswordLength as _)
+				.to_string(),
+			url_path: WString::from_wchars_count(raw.lpszUrlPath, raw.dwUrlPathLength as _)
+				.to_string(),
+			extra_info: WString::from_wchars_count(raw.lpszExtraInfo, raw.dwExtraInfoLength as _)
+				.to_string(),
+		}
 	})
 }
 

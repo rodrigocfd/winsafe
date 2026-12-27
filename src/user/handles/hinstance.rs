@@ -179,7 +179,7 @@ impl HINSTANCE {
 		let mut pdata: *const u16 = std::ptr::null_mut();
 		match unsafe { ffi::LoadStringW(self.ptr(), id as _, &mut pdata as *mut _ as _, 0) } {
 			0 => Err(GetLastError()),
-			len => Ok(WString::from_wchars_count(pdata, len as _).to_string()),
+			len => Ok(unsafe { WString::from_wchars_count(pdata, len as _) }.to_string()),
 		}
 	}
 }
