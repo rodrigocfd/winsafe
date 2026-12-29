@@ -101,6 +101,15 @@ pub struct TabPageOpts<'a> {
 	///
 	/// Defaults to `gui::Brush::Color(co::COLOR::WINDOW)`.
 	pub class_bg_brush: Brush,
+	/// Initial width and height of the tab page, in pixels.
+	///
+	/// Setting this to the design-time size of the page (matching the parent
+	/// [`Tab`](crate::gui::Tab) display area) ensures that child controls with
+	/// non-`None` `resize_behavior` calculate their layout offsets against the
+	/// intended initial size rather than `(0, 0)`.
+	///
+	/// Defaults to `(0, 0)`.
+	pub size: (i32, i32),
 }
 
 impl<'a> Default for TabPageOpts<'a> {
@@ -110,6 +119,7 @@ impl<'a> Default for TabPageOpts<'a> {
 			class_style: co::CS::DBLCLKS,
 			class_cursor: Cursor::Idc(co::IDC::ARROW),
 			class_bg_brush: Brush::Color(co::COLOR::WINDOW),
+			size: (0, 0),
 		}
 	}
 }
@@ -122,7 +132,7 @@ impl<'a> Into<WindowControlOpts<'a>> for TabPageOpts<'a> {
 			class_cursor: self.class_cursor,
 			class_bg_brush: self.class_bg_brush,
 			position: (0, 0),
-			size: (0, 0),
+			size: self.size,
 			style: co::WS::CHILD
 				| co::WS::TABSTOP
 				| co::WS::GROUP
