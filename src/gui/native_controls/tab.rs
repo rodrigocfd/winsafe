@@ -155,7 +155,7 @@ impl Tab {
 					.add_to_layout(self2.hwnd(), opts.resize_behavior);
 			});
 
-		new_self.default_message_handlers(parent);
+		new_self.default_message_handlers(parent, opts.resize_behavior != (Horz::None, Vert::None));
 		new_self
 	}
 
@@ -199,11 +199,11 @@ impl Tab {
 					.add_to_layout(self2.hwnd(), resize_behavior);
 			});
 
-		new_self.default_message_handlers(parent);
+		new_self.default_message_handlers(parent, resize_behavior != (Horz::None, Vert::None));
 		new_self
 	}
 
-	fn default_message_handlers(&self, parent: &impl AsRef<BaseWnd>) {
+	fn default_message_handlers(&self, parent: &impl AsRef<BaseWnd>, resizeable: bool) {
 		let self2 = self.clone();
 		parent
 			.as_ref()
@@ -228,6 +228,38 @@ impl Tab {
 			}
 			true
 		});
+
+		if resizeable {
+			let self2 = self.clone();
+			self.on_subclass().wm_size(move |p| {
+				// When the Tab resizes, resize current item accordingly.
+				self2.items().selected().map(|cur_page| {
+					let mut rc = RECT {
+						left: 0,
+						top: 0,
+						right: p.client_area.cx,
+						bottom: p.client_area.cy,
+					};
+					unsafe {
+						self2.hwnd().SendMessage(msg::TcmAdjustRect {
+							display_rect: false,
+							rect: &mut rc, // ideal size of the child
+						});
+					}
+					if let Some((_, item)) = self2.0.pages.get(cur_page.index() as usize) {
+						item.hwnd()
+							.SetWindowPos(
+								HwndPlace::None,
+								POINT::with(rc.left, rc.top),
+								SIZE::with(rc.right - rc.left, rc.bottom - rc.top),
+								co::SWP::NOZORDER | co::SWP::NOMOVE,
+							)
+							.expect(DONTFAIL);
+					}
+				});
+				Ok(())
+			});
+		}
 	}
 
 	fn display_tab(&self, index: u32) {
