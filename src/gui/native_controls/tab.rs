@@ -231,33 +231,14 @@ impl Tab {
 
 		if resizeable {
 			let self2 = self.clone();
-			self.on_subclass().wm_size(move |p| {
+			parent.as_ref().before_on().wm(co::WM::SIZE, move |_| {
 				// When the Tab resizes, resize current item accordingly.
 				self2.items().selected().map(|cur_page| {
-					let mut rc = RECT {
-						left: 0,
-						top: 0,
-						right: p.client_area.cx,
-						bottom: p.client_area.cy,
-					};
-					unsafe {
-						self2.hwnd().SendMessage(msg::TcmAdjustRect {
-							display_rect: false,
-							rect: &mut rc, // ideal size of the child
-						});
-					}
 					if let Some((_, item)) = self2.0.pages.get(cur_page.index() as usize) {
-						item.hwnd()
-							.SetWindowPos(
-								HwndPlace::None,
-								POINT::with(rc.left, rc.top),
-								SIZE::with(rc.right - rc.left, rc.bottom - rc.top),
-								co::SWP::NOZORDER | co::SWP::NOMOVE,
-							)
-							.expect(DONTFAIL);
+						self2.resize_child_container(item.hwnd());
 					}
 				});
-				Ok(())
+				true
 			});
 		}
 	}
@@ -273,29 +254,34 @@ impl Tab {
 			});
 
 		if let Some((_, item)) = self.0.pages.get(index as usize) {
-			let mut rc = self
-				.hwnd()
-				.GetParent()
-				.expect(DONTFAIL)
-				.ScreenToClientRc(self.hwnd().GetWindowRect().expect(DONTFAIL))
-				.expect(DONTFAIL);
-
-			unsafe {
-				self.hwnd().SendMessage(msg::TcmAdjustRect {
-					display_rect: false,
-					rect: &mut rc, // ideal size of the child
-				});
-			}
-
-			item.hwnd()
-				.SetWindowPos(
-					HwndPlace::None,
-					POINT::with(rc.left, rc.top),
-					SIZE::with(rc.right - rc.left, rc.bottom - rc.top),
-					co::SWP::NOZORDER | co::SWP::SHOWWINDOW, // show the child of the selected tab
-				)
-				.expect(DONTFAIL);
+			self.resize_child_container(item.hwnd());
 		}
+	}
+
+	fn resize_child_container(&self, hchild: &HWND) {
+		let mut rc = self.hwnd().GetWindowRect().expect(DONTFAIL);
+		rc = self
+			.hwnd()
+			.GetParent()
+			.expect(DONTFAIL)
+			.ScreenToClientRc(rc)
+			.expect(DONTFAIL);
+
+		unsafe {
+			self.hwnd().SendMessage(msg::TcmAdjustRect {
+				display_rect: false,
+				rect: &mut rc, // ideal size of the child
+			});
+		}
+
+		hchild
+			.SetWindowPos(
+				HwndPlace::None,
+				POINT::with(rc.left, rc.top),
+				SIZE::with(rc.right - rc.left, rc.bottom - rc.top),
+				co::SWP::NOZORDER | co::SWP::SHOWWINDOW, // show the child
+			)
+			.expect(DONTFAIL);
 	}
 
 	/// Retrieves one of the associated image lists by sending a
