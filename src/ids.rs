@@ -1,6 +1,6 @@
 use winsafe::seq_ids;
 
-pub const ROOT_DIR: &str = "D:\\Stuff\\Core\\rs\\winsafe";
+pub const ROOT_DIR: &str = "E:\\rs\\winsafe";
 
 seq_ids! {
 	ICO_MAIN = 101;

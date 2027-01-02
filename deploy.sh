@@ -1,7 +1,7 @@
 set -e
 
 EXE=stats-winsafe.exe
-TARGET_DIR=/d/Stuff/Core/rs/_target
+TARGET_DIR=/e/rs/_target
 
 T0=$(date +%s%N)
 
