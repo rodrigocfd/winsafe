@@ -1,5 +1,7 @@
 #![allow(non_camel_case_types, non_snake_case)]
 
+use std::mem::MaybeUninit;
+
 use crate::advapi::ffi;
 use crate::co;
 use crate::decl::*;
@@ -166,122 +168,123 @@ impl HACCESSTOKEN {
 			Ok(_) => return Err(co::ERROR::UNIDENTIFIED_ERROR), // should never happen
 		};
 
-		let mut buf = vec![0u8; num_bytes as usize].into_boxed_slice();
+		match information_class {
+			co::TOKEN_INFORMATION_CLASS::User => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::User(buf)),
+			co::TOKEN_INFORMATION_CLASS::Groups => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Groups(buf)),
+			co::TOKEN_INFORMATION_CLASS::Privileges => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Privileges(buf)),
+			co::TOKEN_INFORMATION_CLASS::Owner => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Owner(buf)),
+			co::TOKEN_INFORMATION_CLASS::PrimaryGroup => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::PrimaryGroup(buf)),
+			co::TOKEN_INFORMATION_CLASS::DefaultDacl => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::DefaultDacl(buf)),
+			co::TOKEN_INFORMATION_CLASS::Source => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Source(buf)),
+			co::TOKEN_INFORMATION_CLASS::Type => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Type(buf)),
+			co::TOKEN_INFORMATION_CLASS::ImpersonationLevel => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::ImpersonationLevel(buf)),
+			co::TOKEN_INFORMATION_CLASS::Statistics => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Statistics(buf)),
+			co::TOKEN_INFORMATION_CLASS::RestrictedSids => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::RestrictedSids(buf)),
+			co::TOKEN_INFORMATION_CLASS::SessionId => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::SessionId(buf)),
+			co::TOKEN_INFORMATION_CLASS::GroupsAndPrivileges => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::GroupsAndPrivileges(buf)),
+			co::TOKEN_INFORMATION_CLASS::SandBoxInert => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::SandBoxInert(buf)),
+			co::TOKEN_INFORMATION_CLASS::Origin => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Origin(buf)),
+			co::TOKEN_INFORMATION_CLASS::ElevationType => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::ElevationType(buf)),
+			co::TOKEN_INFORMATION_CLASS::LinkedToken => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::LinkedToken(buf)),
+			co::TOKEN_INFORMATION_CLASS::Elevation => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Elevation(buf)),
+			co::TOKEN_INFORMATION_CLASS::HasRestrictions => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::HasRestrictions(buf)),
+			co::TOKEN_INFORMATION_CLASS::AccessInformation => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::AccessInformation(buf)),
+			co::TOKEN_INFORMATION_CLASS::VirtualizationAllowed => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::VirtualizationAllowed(buf)),
+			co::TOKEN_INFORMATION_CLASS::VirtualizationEnabled => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::VirtualizationEnabled(buf)),
+			co::TOKEN_INFORMATION_CLASS::IntegrityLevel => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::IntegrityLevel(buf)),
+			co::TOKEN_INFORMATION_CLASS::UIAccess => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::UIAccess(buf)),
+			co::TOKEN_INFORMATION_CLASS::MandatoryPolicy => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::MandatoryPolicy(buf)),
+			co::TOKEN_INFORMATION_CLASS::LogonSid => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::LogonSid(buf)),
+			co::TOKEN_INFORMATION_CLASS::IsAppContainer => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::IsAppContainer(buf)),
+			co::TOKEN_INFORMATION_CLASS::Capabilities => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::Capabilities(buf)),
+			co::TOKEN_INFORMATION_CLASS::AppContainerNumber => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::AppContainerNumber(buf)),
+			co::TOKEN_INFORMATION_CLASS::DeviceClaimAttributes => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::DeviceClaimAttributes(buf)),
+			co::TOKEN_INFORMATION_CLASS::DeviceGroups => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::DeviceGroups(buf)),
+			co::TOKEN_INFORMATION_CLASS::RestrictedDeviceGroups => self
+				.get_token_information_raw(&mut num_bytes, information_class)
+				.map(|buf| TokenInfo::RestrictedDeviceGroups(buf)),
+			_ => panic!("co::TOKEN_INFORMATION_CLASS not implemented yet: {}", information_class),
+		}
+	}
 
+	fn get_token_information_raw<T>(
+		&self,
+		num_bytes: &mut u32,
+		information_class: co::TOKEN_INFORMATION_CLASS,
+	) -> SysResult<T> {
+		let mut buf = MaybeUninit::<T>::uninit();
 		unsafe {
 			BoolRet(ffi::GetTokenInformation(
 				self.ptr(),
 				information_class.raw(),
 				buf.as_mut_ptr() as _,
+				std::mem::size_of::<T>() as _,
 				num_bytes,
-				&mut num_bytes,
 			))
 			.to_sysresult()
-			.map(|_| match information_class {
-				co::TOKEN_INFORMATION_CLASS::User => {
-					TokenInfo::User(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_USER))
-				},
-				co::TOKEN_INFORMATION_CLASS::Groups => {
-					TokenInfo::Groups(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_GROUPS))
-				},
-				co::TOKEN_INFORMATION_CLASS::Privileges => TokenInfo::Privileges(Box::from_raw(
-					Box::into_raw(buf) as *mut TOKEN_PRIVILEGES,
-				)),
-				co::TOKEN_INFORMATION_CLASS::Owner => {
-					TokenInfo::Owner(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_OWNER))
-				},
-				co::TOKEN_INFORMATION_CLASS::PrimaryGroup => TokenInfo::PrimaryGroup(
-					Box::from_raw(Box::into_raw(buf) as *mut TOKEN_PRIMARY_GROUP),
-				),
-				co::TOKEN_INFORMATION_CLASS::DefaultDacl => TokenInfo::DefaultDacl(Box::from_raw(
-					Box::into_raw(buf) as *mut TOKEN_DEFAULT_DACL,
-				)),
-				co::TOKEN_INFORMATION_CLASS::Source => {
-					TokenInfo::Source(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_SOURCE))
-				},
-				co::TOKEN_INFORMATION_CLASS::Type => {
-					TokenInfo::Type(Box::from_raw(Box::into_raw(buf) as *mut co::TOKEN_TYPE))
-				},
-				co::TOKEN_INFORMATION_CLASS::ImpersonationLevel => TokenInfo::ImpersonationLevel(
-					Box::from_raw(Box::into_raw(buf) as *mut co::SECURITY_IMPERSONATION),
-				),
-				co::TOKEN_INFORMATION_CLASS::Statistics => TokenInfo::Statistics(Box::from_raw(
-					Box::into_raw(buf) as *mut TOKEN_STATISTICS,
-				)),
-				co::TOKEN_INFORMATION_CLASS::RestrictedSids => TokenInfo::RestrictedSids(
-					Box::from_raw(Box::into_raw(buf) as *mut TOKEN_GROUPS),
-				),
-				co::TOKEN_INFORMATION_CLASS::SessionId => {
-					TokenInfo::SessionId(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::GroupsAndPrivileges => TokenInfo::GroupsAndPrivileges(
-					Box::from_raw(Box::into_raw(buf) as *mut TOKEN_GROUPS_AND_PRIVILEGES),
-				),
-				co::TOKEN_INFORMATION_CLASS::SandBoxInert => {
-					TokenInfo::SandBoxInert(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::Origin => {
-					TokenInfo::Origin(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_ORIGIN))
-				},
-				co::TOKEN_INFORMATION_CLASS::ElevationType => TokenInfo::ElevationType(
-					Box::from_raw(Box::into_raw(buf) as *mut co::TOKEN_ELEVATION_TYPE),
-				),
-				co::TOKEN_INFORMATION_CLASS::LinkedToken => TokenInfo::LinkedToken(Box::from_raw(
-					Box::into_raw(buf) as *mut TOKEN_LINKED_TOKEN,
-				)),
-				co::TOKEN_INFORMATION_CLASS::Elevation => {
-					TokenInfo::Elevation(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_ELEVATION))
-				},
-				co::TOKEN_INFORMATION_CLASS::HasRestrictions => {
-					TokenInfo::HasRestrictions(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::AccessInformation => TokenInfo::AccessInformation(
-					Box::from_raw(Box::into_raw(buf) as *mut TOKEN_ACCESS_INFORMATION),
-				),
-				co::TOKEN_INFORMATION_CLASS::VirtualizationAllowed => {
-					TokenInfo::VirtualizationAllowed(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::VirtualizationEnabled => {
-					TokenInfo::VirtualizationEnabled(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::IntegrityLevel => TokenInfo::IntegrityLevel(
-					Box::from_raw(Box::into_raw(buf) as *mut TOKEN_MANDATORY_LABEL),
-				),
-				co::TOKEN_INFORMATION_CLASS::UIAccess => {
-					TokenInfo::UIAccess(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::MandatoryPolicy => TokenInfo::MandatoryPolicy(
-					Box::from_raw(Box::into_raw(buf) as *mut TOKEN_MANDATORY_POLICY),
-				),
-				co::TOKEN_INFORMATION_CLASS::LogonSid => {
-					TokenInfo::LogonSid(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_GROUPS))
-				},
-				co::TOKEN_INFORMATION_CLASS::IsAppContainer => {
-					TokenInfo::IsAppContainer(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::Capabilities => {
-					TokenInfo::Capabilities(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_GROUPS))
-				},
-				co::TOKEN_INFORMATION_CLASS::AppContainerNumber => {
-					TokenInfo::AppContainerNumber(Box::from_raw(Box::into_raw(buf) as *mut u32))
-				},
-				co::TOKEN_INFORMATION_CLASS::DeviceClaimAttributes => {
-					TokenInfo::DeviceClaimAttributes(Box::from_raw(
-						Box::into_raw(buf) as *mut CLAIM_SECURITY_ATTRIBUTES_INFORMATION
-					))
-				},
-				co::TOKEN_INFORMATION_CLASS::DeviceGroups => {
-					TokenInfo::DeviceGroups(Box::from_raw(Box::into_raw(buf) as *mut TOKEN_GROUPS))
-				},
-				co::TOKEN_INFORMATION_CLASS::RestrictedDeviceGroups => {
-					TokenInfo::RestrictedDeviceGroups(Box::from_raw(
-						Box::into_raw(buf) as *mut TOKEN_GROUPS
-					))
-				},
-				_ => {
-					panic!("co::TOKEN_INFORMATION_CLASS not implemented yet: {}", information_class)
-				},
-			})
+			.map(|_| buf.assume_init())
 		}
 	}
 
